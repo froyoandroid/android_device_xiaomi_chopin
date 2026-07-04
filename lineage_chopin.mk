@@ -9,6 +9,11 @@ $(call inherit-product, device/xiaomi/chopin/device.mk)
 # Inherit LineageOS product
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
+# Built-in GApps (MindTheGapps, vendor/gapps @ baklava). Baked in because on a
+# user build + Virtual A/B, recovery-sideloaded GApps neither prompt past
+# signature verification nor persist to /product. rn10pro inherits this too.
+$(call inherit-product, vendor/gapps/arm64/arm64-vendor.mk)
+
 PRODUCT_NAME := lineage_chopin
 PRODUCT_DEVICE := chopin
 PRODUCT_MANUFACTURER := Xiaomi
