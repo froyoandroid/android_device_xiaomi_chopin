@@ -13,7 +13,10 @@ PRODUCT_NAME := lineage_chopin
 PRODUCT_DEVICE := chopin
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := POCO
-PRODUCT_MODEL := 21061110AG
+# Marketing name, LOS convention (stock keeps the code in ro.product.model and
+# shows ro.product.marketname instead, but LOS UI/USB/BT all read ro.product.model).
+# The per-SKU code models stay intact at vendor level via the runtime sku import.
+PRODUCT_MODEL := POCO X3 GT
 
 PRODUCT_CHARACTERISTICS := nosdcard
 
