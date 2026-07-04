@@ -27,3 +27,9 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 
 PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/lineage-priv/keys/releasekey
 PRODUCT_EXTRA_RECOVERY_KEYS := vendor/lineage-priv/keys/releasekey
+# The Bluetooth app is signed with our private "bluetooth" key (via the default
+# cert dir above). On A16 the bluetooth SELinux domain is gated by
+# seinfo=bluetooth (seapp_contexts), which requires the @BLUETOOTH mac_permissions
+# cert to match the app's signer. That cert defaults to the AOSP test dir unless
+# com.google.android.bt is built, so point it at our keys or BT breaks at runtime.
+PRODUCT_MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES := vendor/lineage-priv/keys
