@@ -4,4 +4,5 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_chopin.mk
+    $(LOCAL_DIR)/lineage_chopin.mk \
+    $(LOCAL_DIR)/lineage_chopin_rn10pro.mk
