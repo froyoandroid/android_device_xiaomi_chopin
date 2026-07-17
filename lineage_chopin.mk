@@ -26,9 +26,17 @@ PRODUCT_MODEL := POCO X3 GT
 PRODUCT_CHARACTERISTICS := nosdcard
 
 PRODUCT_BUILD_PROP_OVERRIDES += \
-    BuildFingerprint= POCO/chopin_global/chopin:12/SP1A.210812.016/V14.0.6.0.TKPMIXM:user/release-keys \
     DeviceProduct=chopin \
     SystemName=chopin
+
+# BuildFingerprint is a list entry, so an inheriting product cannot replace
+# it (inherited values are appended and the last assignment wins when the
+# list is evaluated). Guard it so lineage_chopin_rn10pro can set the stock
+# CN Redmi fingerprint instead.
+ifneq ($(TARGET_PRODUCT),lineage_chopin_rn10pro)
+PRODUCT_BUILD_PROP_OVERRIDES += \
+    BuildFingerprint=POCO/chopin_global/chopin:12/SP1A.210812.016/V14.0.6.0.TKPMIXM:user/release-keys
+endif
 
 PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/lineage-priv/keys/releasekey
 PRODUCT_EXTRA_RECOVERY_KEYS := vendor/lineage-priv/keys/releasekey
