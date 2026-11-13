@@ -6,13 +6,19 @@
 # Inherit from device makefile.
 $(call inherit-product, device/xiaomi/chopin/device.mk)
 
-# Inherit LineageOS product
+# Evolution X. These must be set before common_full_phone.mk, which reads
+# them with ?= / ifeq. GApps are built in from vendor/gms; pick per build:
+#   WITH_GMS=false                 vanilla
+#   TARGET_USES_MINI_GAPPS=true    mini   (with WITH_GMS=true)
+#   TARGET_USES_PICO_GAPPS=true    pico   (with WITH_GMS=true)
+WITH_GMS ?= true
+EVO_BUILD_TYPE ?= Unofficial
+# Columbus (Quick Tap) is tuned for Pixel back-tap sensors.
+TARGET_SUPPORTS_QUICK_TAP := false
+
+# Inherit LineageOS / Evolution X product
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-# Built-in GApps (MindTheGapps, vendor/gapps @ baklava). Baked in because on a
-# user build + Virtual A/B, recovery-sideloaded GApps neither prompt past
-# signature verification nor persist to /product. rn10pro inherits this too.
-$(call inherit-product, vendor/gapps/arm64/arm64-vendor.mk)
 
 PRODUCT_NAME := lineage_chopin
 PRODUCT_DEVICE := chopin
@@ -38,6 +44,8 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=POCO/chopin_global/chopin:12/SP1A.210812.016/V14.0.6.0.TKPMIXM:user/release-keys
 endif
 
+# Private release keys, only when present (otherwise AOSP test-keys).
+ifneq ($(wildcard vendor/lineage-priv/keys/releasekey.x509.pem),)
 PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/lineage-priv/keys/releasekey
 PRODUCT_EXTRA_RECOVERY_KEYS := vendor/lineage-priv/keys/releasekey
 # The Bluetooth app is signed with our private "bluetooth" key (via the default
@@ -46,3 +54,4 @@ PRODUCT_EXTRA_RECOVERY_KEYS := vendor/lineage-priv/keys/releasekey
 # cert to match the app's signer. That cert defaults to the AOSP test dir unless
 # com.google.android.bt is built, so point it at our keys or BT breaks at runtime.
 PRODUCT_MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES := vendor/lineage-priv/keys
+endif
