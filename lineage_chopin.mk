@@ -44,14 +44,8 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=POCO/chopin_global/chopin:12/SP1A.210812.016/V14.0.6.0.TKPMIXM:user/release-keys
 endif
 
-# Private release keys, only when present (otherwise AOSP test-keys).
-ifneq ($(wildcard vendor/lineage-priv/keys/releasekey.x509.pem),)
-PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/lineage-priv/keys/releasekey
-PRODUCT_EXTRA_RECOVERY_KEYS := vendor/lineage-priv/keys/releasekey
-# The Bluetooth app is signed with our private "bluetooth" key (via the default
-# cert dir above). On A16 the bluetooth SELinux domain is gated by
-# seinfo=bluetooth (seapp_contexts), which requires the @BLUETOOTH mac_permissions
-# cert to match the app's signer. That cert defaults to the AOSP test dir unless
-# com.google.android.bt is built, so point it at our keys or BT breaks at runtime.
-PRODUCT_MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES := vendor/lineage-priv/keys
-endif
+# Release signing: vendor/lineage/config/evolution.mk includes
+# vendor/evolution-priv/keys/keys.mk (private keys, never in git). It sets
+# PRODUCT_DEFAULT_DEV_CERTIFICATE, the APEX/APK certificate overrides and
+# PRODUCT_MAINLINE_BLUETOOTH_SEPOLICY_DEV_CERTIFICATES (needed so the bluetooth
+# SELinux domain matches the app signer). Without that dir: AOSP test-keys.
