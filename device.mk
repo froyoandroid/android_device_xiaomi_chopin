@@ -35,6 +35,12 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     init.project.rc
 
+# MIUI Camera (vendor/xiaomi/miuicamera-chopin). Set to false for Aperture.
+TARGET_SHIPS_MIUICAMERA ?= true
+ifeq ($(TARGET_SHIPS_MIUICAMERA),true)
+$(call inherit-product, vendor/xiaomi/miuicamera-chopin/miuicamera.mk)
+endif
+
 # Inherit from mt6893-common
 $(call inherit-product, device/xiaomi/mt6893-common/mt6893.mk)
 
