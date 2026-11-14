@@ -8,7 +8,7 @@ DEVICE_PATH := device/xiaomi/chopin
 # Inherit from mt6893-common
 include device/xiaomi/mt6893-common/BoardConfigCommon.mk
 
-# Kernel (prebuilt 4.14, matches the stock MIUI userspace)
+# Kernel (prebuilt project-hail-mary 4.19.325, see prebuilts/kernel/xiaomi/chopin)
 KERNEL_PATH := prebuilts/kernel/xiaomi/chopin
 TARGET_FORCE_PREBUILT_KERNEL := true
 TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/kernel
