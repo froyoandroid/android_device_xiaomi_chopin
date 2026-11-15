@@ -30,3 +30,4 @@ VENDOR_SECURITY_PATCH := 2023-10-01
 
 # Inherit the proprietary files
 include vendor/xiaomi/chopin/BoardConfigVendor.mk
+-include vendor/xiaomi/miuicamera-chopin/BoardConfigVendor.mk

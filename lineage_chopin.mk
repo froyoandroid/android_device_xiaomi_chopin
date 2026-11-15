@@ -3,9 +3,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# AOSP camera (Aperture) for now; MIUI Camera port is parked.
-# Must be set before device.mk, which reads it.
-TARGET_SHIPS_MIUICAMERA := false
+# MIUI Camera by default (device.mk). Set TARGET_SHIPS_MIUICAMERA := false
+# here, before device.mk, to fall back to Aperture.
 
 # Inherit from device makefile.
 $(call inherit-product, device/xiaomi/chopin/device.mk)
