@@ -8,6 +8,9 @@ DEVICE_PATH := device/xiaomi/chopin
 # Inherit from mt6893-common
 include device/xiaomi/mt6893-common/BoardConfigCommon.mk
 
+# Bootloader (Build.BOARD / ro.product.board, matches stock sku props)
+TARGET_BOOTLOADER_BOARD_NAME := chopin
+
 # Kernel (prebuilt project-hail-mary 4.19.325, see prebuilts/kernel/xiaomi/chopin)
 KERNEL_PATH := prebuilts/kernel/xiaomi/chopin
 TARGET_FORCE_PREBUILT_KERNEL := true
