@@ -27,6 +27,27 @@ lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
 }
 
+def graphicbuffer_size_fixup(offsets: list[int]):
+    # A13 MTK camera blobs allocate `new GraphicBuffer(...)` with sizeof == 0x100.
+    # A17 libui GraphicBuffer is 0xd30 bytes (DependencyMonitor, frameworks/native
+    # df868baf2a), so the ctor overflows the chunk and corrupts the HAL heap.
+    # Patch the operator new size: movz w0, #0x100 -> movz w0, #0xd30.
+    def impl(ctx, file, file_path, *args, **kwargs):
+        with open(file_path, 'rb') as f:
+            data = bytearray(f.read())
+        for off in offsets:
+            ins = bytes(data[off:off + 4])
+            if ins == b'\x00\xa6\x81\x52':
+                continue
+            if ins != b'\x00\x20\x80\x52':
+                raise ValueError(f'{file_path}: unexpected insn at {off:#x}: {ins.hex()}')
+            data[off:off + 4] = b'\x00\xa6\x81\x52'
+        with open(file_path, 'wb') as f:
+            f.write(data)
+
+    return impl
+
+
 blob_fixups: blob_fixups_user_type = {
     'vendor/lib/hw/audio.primary.mt6893.so': blob_fixup()
         .replace_needed('libalsautils.so', 'libalsautils-v30.so')
@@ -37,6 +58,12 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('liblog.so'),
     'vendor/bin/hw/camerahalserver': blob_fixup()
         .binary_regex_replace(b'/system/lib64', b'/vendor/lib64'),
+    'vendor/lib64/libcam.halisp.so': blob_fixup()
+        .call(graphicbuffer_size_fixup([0x1b070]), need_tmp_dir=False),
+    'vendor/lib64/libcam.isptuning.so': blob_fixup()
+        .call(graphicbuffer_size_fixup([0xb220c]), need_tmp_dir=False),
+    'vendor/lib64/libmtkcam_3rdparty.customer.so': blob_fixup()
+        .call(graphicbuffer_size_fixup([0x86f18, 0x87008, 0x87400]), need_tmp_dir=False),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
