@@ -36,6 +36,9 @@ PRODUCT_PACKAGES += \
     init.project.rc
 
 # MIUI Camera (vendor/xiaomi/miuicamera-chopin). Set to false for Aperture.
+# Face unlock (crDroid FaceUnlock / Paranoid Sense, front camera)
+TARGET_FACE_UNLOCK_SUPPORTED := true
+
 TARGET_SHIPS_MIUICAMERA ?= true
 ifeq ($(TARGET_SHIPS_MIUICAMERA),true)
 $(call inherit-product, vendor/xiaomi/miuicamera-chopin/miuicamera.mk)
