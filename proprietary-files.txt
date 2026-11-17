@@ -726,6 +726,28 @@ vendor/etc/camera/sr_params.xml
 vendor/etc/camera/video_bokeh_apu_front_20210413.bin
 vendor/etc/camera/vidhance_calibration
 
+# Camera-video-filters
+vendor/etc/102_SummerDay.png
+vendor/etc/103_Fantasy.png
+vendor/etc/104_Meet.png
+vendor/etc/105_WindSing.png
+vendor/etc/106_Lost.png
+vendor/etc/107_Central.png
+vendor/etc/108_NorthernEurope.png
+vendor/etc/109_Rome.png
+vendor/etc/110_BlackGold.png
+vendor/etc/111_GreenOrange.png
+vendor/etc/112_CyberPunk.png
+vendor/etc/113_BlackIce.png
+vendor/etc/121_Bleach.png
+vendor/etc/122_Thriller.png
+vendor/etc/123_TealOrange.png
+vendor/etc/124_JapaneseStyle.png
+vendor/etc/125_Latin.png
+vendor/etc/126_Fantasy2.png
+vendor/etc/127_Creamy.png
+vendor/etc/128_Sepia.png
+
 # Display configs
 vendor/etc/cust_color_36_02_0a.xml
 vendor/etc/cust_color_42_02_0b.xml
