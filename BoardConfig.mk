@@ -27,6 +27,7 @@ TARGET_SCREEN_DENSITY := 440
 
 # Properties
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
+TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
 
 # Security Patch Level
 VENDOR_SECURITY_PATCH := 2023-10-01

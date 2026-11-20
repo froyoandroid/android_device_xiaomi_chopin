@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-# Cosmetic variant of lineage_chopin. Identical build in every way (same
+# Cosmetic variant of infinity_chopin. Identical build in every way (same
 # device and blobs) EXCEPT the identity props: model reads "Redmi Note 10
 # Pro" instead of "POCO X3 GT" (Settings > About, USB gadget iProduct,
 # Bluetooth/hotspot names -- everything that reads ro.product.model), brand
@@ -17,26 +17,27 @@
 # Redmi -- the device's actual brand and stock's effective ro.product.brand
 # -- everywhere rather than emulating the missi split.
 #
-# Build this variant with:  lunch lineage_chopin_rn10pro-bp4a-userdebug
-# (the default POCO X3 GT variant stays  lunch lineage_chopin-bp4a-userdebug)
-# A16 requires the <product>-<release>-<variant> form; the 2-part legacy
-# combo is rejected. `breakfast chopin` still selects the default product.
+# Build this variant with:  lunch infinity_chopin_rn10pro-user
+# (the default POCO X3 GT variant stays  lunch infinity_chopin-user)
+# Infinity's lunch forces TARGET_RELEASE from BUILD_ID, so the 2-part
+# <product>-<variant> form is used. Don't use breakfast/brunch: Infinity's
+# breakfast still lunches lineage_<device>.
 # NOTE: both products target device "chopin", so they share the same
 # out/target/product/chopin/ tree and produce a like-named zip -- build
 # them one at a time and move/rename each zip before building the other.
 
 # Inherit the whole standard chopin product...
-$(call inherit-product, device/xiaomi/chopin/lineage_chopin.mk)
+$(call inherit-product, device/xiaomi/chopin/infinity_chopin.mk)
 
 # ...then override the product name (to make a distinct lunch target) and
 # the stock-CN identity props.
-PRODUCT_NAME := lineage_chopin_rn10pro
+PRODUCT_NAME := infinity_chopin_rn10pro
 PRODUCT_MODEL := Redmi Note 10 Pro
 PRODUCT_BRAND := Redmi
 
 # Stock CN chopin fingerprint (the odm sku fingerprint from the
 # V14.0.8.0.TKPCNXM factory images). The inherited POCO fingerprint is
-# guarded out in lineage_chopin.mk for this product; DeviceProduct and
+# guarded out in infinity_chopin.mk for this product; DeviceProduct and
 # SystemName (ro.product.*.name = chopin) are still inherited from there.
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=Redmi/chopin/chopin:12/SP1A.210812.016/V14.0.8.0.TKPCNXM:user/release-keys

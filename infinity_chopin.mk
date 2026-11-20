@@ -9,14 +9,25 @@
 # Inherit from device makefile.
 $(call inherit-product, device/xiaomi/chopin/device.mk)
 
-# Inherit LineageOS product
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# Inherit Project Infinity X product
+$(call inherit-product, vendor/infinity/config/common_full_phone.mk)
 
-# GApps: Evolution X ships its own vendor/gms (WITH_GMS=true). mt6893.mk
-# switches system/system_ext/product to erofs for these builds.
+# GApps: Infinity X ships Pixel GMS from vendor/pixel/gms when
+# WITH_GAPPS=true (vendor/infinity/config/common.mk). Set explicitly here so
+# it is already defined when mt6893.mk (inherited first, via device.mk) picks
+# erofs for GApps builds. ?= keeps it overridable: a vanilla build is
+# WITH_GAPPS=false in the environment (zip name then says VANILLA).
+WITH_GAPPS ?= true
 
+# Infinity X flags
+INFINITY_MAINTAINER := FIRENZA
+# No Columbus (quick tap) sensor model on chopin.
+TARGET_SUPPORTS_QUICK_TAP := false
 
-PRODUCT_NAME := lineage_chopin
+# Settings > About SoC/camera strings (ro.infinity.soc/camera) are in
+# product.prop: values with spaces can't go through PRODUCT_*_PROPERTIES.
+
+PRODUCT_NAME := infinity_chopin
 PRODUCT_DEVICE := chopin
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := POCO
@@ -33,14 +44,14 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
 
 # BuildFingerprint is a list entry, so an inheriting product cannot replace
 # it (inherited values are appended and the last assignment wins when the
-# list is evaluated). Guard it so lineage_chopin_rn10pro can set the stock
+# list is evaluated). Guard it so infinity_chopin_rn10pro can set the stock
 # CN Redmi fingerprint instead.
-ifneq ($(TARGET_PRODUCT),lineage_chopin_rn10pro)
+ifneq ($(TARGET_PRODUCT),infinity_chopin_rn10pro)
 PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildFingerprint=POCO/chopin_global/chopin:12/SP1A.210812.016/V14.0.6.0.TKPMIXM:user/release-keys
 endif
 
-# Private release keys (FIRENZA), never in git. vendor/lineage/config
-# includes vendor/lineage-priv/keys/keys.mk when present; it sets the default
+# Private release keys (FIRENZA), never in git. vendor/infinity/config
+# includes vendor/infinity-priv/keys/keys.mk when present; it sets the default
 # cert, APEX/APK overrides and the Bluetooth sepolicy certs. Without it:
 # AOSP test-keys.
