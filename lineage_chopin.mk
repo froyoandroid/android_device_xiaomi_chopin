@@ -12,12 +12,8 @@ $(call inherit-product, device/xiaomi/chopin/device.mk)
 # Inherit LineageOS product
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-# GApps (MindTheGapps, vendor/gapps) only when WITH_GMS=true
-# (los-build.sh --gapps). mt6893.mk switches system/system_ext/product to
-# erofs for these builds.
-ifeq ($(WITH_GMS),true)
-$(call inherit-product, vendor/gapps/arm64/arm64-vendor.mk)
-endif
+# GApps: Evolution X ships its own vendor/gms (WITH_GMS=true). mt6893.mk
+# switches system/system_ext/product to erofs for these builds.
 
 
 PRODUCT_NAME := lineage_chopin
