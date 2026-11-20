@@ -16,13 +16,6 @@ TARGET_USES_MINI_GAPPS := true
 # Inherit LineageOS product
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
-# Mini GApps drops Google Photos, and common_mobile.mk adds Glimpse only
-# for WITH_GMS=false, so ship Glimpse as the gallery.
-ifeq ($(TARGET_USES_MINI_GAPPS),true)
-PRODUCT_PACKAGES += \
-    Glimpse
-endif
-
 # GApps: Evolution X ships its own vendor/gms (WITH_GMS=true). mt6893.mk
 # switches system/system_ext/product to erofs for these builds.
 
