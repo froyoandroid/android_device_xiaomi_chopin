@@ -9,6 +9,10 @@
 # Inherit from device makefile.
 $(call inherit-product, device/xiaomi/chopin/device.mk)
 
+# GApps size: Evolution X mini set (vendor/gms/gms_mini.mk). Must be set
+# before common_full_phone.mk, which picks the gms makefile.
+TARGET_USES_MINI_GAPPS := true
+
 # Inherit LineageOS product
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
