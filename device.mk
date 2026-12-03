@@ -4,6 +4,12 @@
 #
 
 
+# Audio
+# audio_device.xml: MTK audio HAL card name and mixer paths, stock V14.0.6.0
+# base (chopin docs/2026-12-03-audio-hal-config-6.12.md).
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/audio/audio_device.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_device.xml
+
 # Display
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display_id_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_0.xml

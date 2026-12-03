@@ -22,7 +22,6 @@ vendor/lib/libmisound.so
 vendor/lib/libmisoundcrossfade.so
 
 # Audio Configs
-vendor/etc/audio_device.xml
 vendor/etc/audio_param/AudioParamOptions.xml
 vendor/etc/audio_param/AudioParamOptions_vext.xml
 vendor/etc/audio_param/PlaybackACF_AudioParam.xml
