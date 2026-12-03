@@ -8,6 +8,16 @@
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/display_id_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_0.xml
 
+# Touch firmware for recovery (GKI 6.12, Hark decision 2026-12-03).
+# nt36672c_spi loads from vendor_ramdisk in recovery, where /vendor is not
+# mounted, and the NT36672C has no flash: it downloads this FW on every probe
+# and resume. The 6.12 firmware loader also searches /lib/firmware after
+# firmware_class.path (kernel-6.12 drivers/base/firmware_loader/main.c fw_path).
+# Names: novatek,fw-name in chopin-touch.dtsi (cfg_0 panel 36, cfg_1 panel 42).
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/chopin/proprietary/vendor/firmware/novatek_nt36672c_k10a_fw01.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/novatek_nt36672c_k10a_fw01.bin \
+    vendor/xiaomi/chopin/proprietary/vendor/firmware/novatek_nt36672c_k10a_fw02.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/novatek_nt36672c_k10a_fw02.bin
+
 # NFC
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.hcef.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/$(PRODUCT_DEVICE)/android.hardware.nfc.hcef.xml \
