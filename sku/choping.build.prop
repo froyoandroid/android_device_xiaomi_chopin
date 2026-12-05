@@ -8,5 +8,6 @@ ro.product.vendor.marketname=POCO X3 GT
 ro.product.marketname=POCO X3 GT
 ro.product.odm.marketname=POCO X3 GT
 ro.product.vendor.cert=21061110AG
+ro.product.odm.cert=21061110AG
 ro.product.board=chopin
 
