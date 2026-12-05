@@ -163,6 +163,7 @@ PRODUCT_PACKAGES += \
     init.connectivity.common.rc \
     init_conninfra.rc \
     init.recovery.mt6893.rc \
+    init.modem.rc \
     init.mt6893.usb.rc \
     init.mt6893.rc \
     init.mtkgki.rc \
