@@ -1,3 +1,4 @@
 allow fsck sysfs_power_supply:dir search;
 
+# TODO(Trustonic): lyriq tzapp partitions (sdc43/69); the label is disabled in file_contexts on chopin.
 allow fsck vendor_tzapp_block_device:blk_file rw_file_perms;

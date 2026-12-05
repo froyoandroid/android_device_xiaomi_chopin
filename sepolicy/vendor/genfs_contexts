@@ -27,6 +27,13 @@ genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/power_supply/bms/
 # Input Devices
 genfscon sysfs /devices/virtual/input u:object_r:vendor_sysfs_input:s0
 
+# Microtrust (chopin)
+# On the 6.6 tree utos is a child of /soc (kernel_device_modules mt6893.dtsi: soc { utos { compatible =
+# "microtrust,utos" } }), so its sysfs node is /devices/platform/soc/utos. sepolicy_vndr only labels the
+# 4.14/4.19 location /devices/platform/utos (stock vendor_sepolicy.cil has the same two lines).
+# microtrust.rc chowns /sys/bus/platform/devices/utos/* and teei_daemon (domain tee) uses them.
+genfscon sysfs /devices/platform/soc/utos u:object_r:teei_control_file:s0
+
 # Motorola Specific filesystem entries
 genfscon proc /bootinfo u:object_r:vendor_proc_hw:s0
 genfscon proc /config u:object_r:vendor_proc_hw:s0

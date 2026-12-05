@@ -1,4 +1,7 @@
-# /mnt/vendor/persist/goodix
+# Domain tee = teei_daemon on chopin (Microtrust, /vendor/bin/teei_daemon -> tee_exec in sepolicy_vndr).
+# The Microtrust rules (teei_* devices, teei_data_file, teei_control_file, rpmb) are in sepolicy_vndr tee.te.
+# TODO(Moto): /mnt/vendor/persist/goodix is the lyriq Goodix fingerprint store read by the Trustonic TA;
+# chopin fingerprint goes through Microtrust teei_fp (fingerprint port is a later unit).
 r_dir_file(tee, vendor_persist_fingerprint_file)
 
 binder_use(tee)
