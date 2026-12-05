@@ -30,7 +30,7 @@ genfscon sysfs /devices/platform/soc/11f00000.i2c/i2c-5/5-0034/mt6360-chg.1.auto
 #genfscon sysfs /devices/platform/soc/11d03000.i2c/i2c-7/7-0065/power_supply/cp-master/type u:object_r:sysfs_batteryinfo:s0
 #genfscon sysfs /devices/platform/soc/11d03000.i2c/i2c-7/7-0067/power_supply/cp-slave/type u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc/11f00000.i2c/i2c-5/5-0034/mt6360-chg.1.auto/power_supply/primary_chg/type u:object_r:sysfs_batteryinfo:s0
-#genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/power_supply/bms/type u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/power_supply/bms/type u:object_r:sysfs_batteryinfo:s0
 
 # Input Devices
 genfscon sysfs /devices/virtual/input u:object_r:vendor_sysfs_input:s0
@@ -75,8 +75,8 @@ genfscon sysfs /devices/platform/soc/10027000.spmi/spmi-0/0-07/wakeup u:object_r
 genfscon sysfs /devices/platform/soc/10800000.adsp_common/wakeup u:object_r:sysfs_wakeup:s0
 #genfscon sysfs /devices/platform/soc/11010000.spi1/spi_master/spi1/spi1.0/wakeup u:object_r:sysfs_wakeup:s0
 #genfscon sysfs /devices/platform/soc/11013000.spi3/spi_master/spi3/spi3.0/wakeup u:object_r:sysfs_wakeup:s0
-#genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/power_supply/bms/wakeup u:object_r:sysfs_wakeup:s0
-#genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/power_supply/bms/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/wakeup u:object_r:sysfs_wakeup:s0
 #genfscon sysfs /devices/platform/soc/11d02000.i2c/i2c-4/4-0028/wakeup u:object_r:sysfs_wakeup:s0
 #genfscon sysfs /devices/platform/soc/11d02000.i2c/i2c-4/4-0038/power_supply/wireless/wakeup u:object_r:sysfs_wakeup:s0
 #genfscon sysfs /devices/platform/soc/11d03000.i2c/i2c-7/7-0065/power_supply/cp-master/wakeup u:object_r:sysfs_wakeup:s0
