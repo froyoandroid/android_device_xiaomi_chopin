@@ -1295,10 +1295,12 @@ vendor/etc/virtual-spn-conf-by-imsi.xml
 vendor/lib64/hw/sensors.mediatek.V2.0.so
 # TODO(chopin): chopin copy wins, listed in chopin-proprietary-files.txt (vendor/xiaomi/chopin)
 #vendor/lib64/hw/sensors.mt6893.so
-#vendor/lib64/libhfmanager.so
+# Exception to chopin wins (frye 2026-12-06): lyriq libhfmanager matches the 6.6 kernel hf_manager ABI
+vendor/lib64/libhfmanager.so
 vendor/lib64/libhfmanagerwrapper.so
+# NVRAM unit stays lyriq (Hark 2026-12-06): libhwm with nvram_daemon/libnvram/libfile_op/libcustom_nvram
+vendor/lib64/libhwm.so
 # TODO(chopin): chopin copy wins, listed in chopin-proprietary-files.txt (vendor/xiaomi/chopin)
-#vendor/lib64/libhwm.so
 #vendor/lib64/libksensor.so
 #vendor/lib64/libsensor_custom.so
 # TODO(chopin): Moto-only (Moto sensors subhal), not installed in vendor/motorola/lyriq-chopin
