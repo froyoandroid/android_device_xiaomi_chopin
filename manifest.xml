@@ -77,14 +77,18 @@
         <version>2</version>
         <fqname>ISoundTriggerHw/default</fqname>
     </hal>
+    <!-- TODO(apmonitor): no server installed (lyriq-chopin ships only the apmonitor interface/client libs, no consumer), and no service_contexts entry; restore with its blob.
     <hal format="aidl">
         <name>vendor.mediatek.hardware.apmonitor</name>
         <fqname>IApmService/default</fqname>
     </hal>
+    -->
+    <!-- TODO(atci): no blob carries IAtcid, and no service_contexts entry; restore with its blob.
     <hal format="aidl">
         <name>vendor.mediatek.hardware.atci</name>
         <fqname>IAtcid/default</fqname>
     </hal>
+    -->
     <hal format="aidl">
         <name>vendor.mediatek.hardware.audio</name>
         <fqname>IMtkAudio/default</fqname>
@@ -114,10 +118,12 @@
         <name>vendor.mediatek.hardware.composer_ext</name>
         <fqname>IComposerExt/default</fqname>
     </hal>
+    <!-- TODO(dmc): no blob carries IDmcService, and no service_contexts entry; restore with its blob.
     <hal format="aidl">
         <name>vendor.mediatek.hardware.dmc</name>
         <fqname>IDmcService/default</fqname>
     </hal>
+    -->
     <hal format="aidl">
         <name>vendor.mediatek.hardware.mmagent</name>
         <fqname>IMMAgent/default</fqname>
@@ -208,10 +214,12 @@
         <transport>hwbinder</transport>
         <fqname>@2.0::IThhDevice/default</fqname>
     </hal>
+    <!-- TODO(hdcp): no blob carries IHDCPInterface, and no service_contexts entry; restore with its blob.
     <hal format="aidl">
         <name>vendor.tsa.hdcp</name>
         <fqname>IHDCPInterface/default</fqname>
     </hal>
+    -->
     <!-- Xiaomi Microtrust (isee) services and the Microtrust soter HAL, blobs from vendor/xiaomi/chopin
          (chopin stock V14.0.6.0 manifest.xml, Hark decision 2026-12-06). -->
     <hal format="hidl">
