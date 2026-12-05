@@ -1,3 +1,11 @@
+# chopin note (Hark 2026-12-06): lines commented out with a leading "#genfscon" are lyriq board paths
+# (Moto panel attributes, Moto /proc/hw, lyriq charger/fuel-gauge/wireless/charge-pump I2C clients,
+# lyriq SPI clients, Moto touchscreen class). TODO(chopin): re-derive each one from the chopin 6.6 DT
+# once those board nodes are ported (the 6.6 chopin overlay has no charger/fuel-gauge nodes yet); the
+# SoC/PMIC entries (mali, extcon_usb, pwrap RTC, spmi, adsp, consys, MT6360 charger/TCPC on i2c5) stay:
+# chopin has the MT6360 PMU (4.19 xiaomi-mt6893-common.dtsi &mt6360_pmu, &mt6360_typec). Vibrator 9-005a is kept:
+# chopin has aw8697 at i2c9 0x5a (4.19 xiaomi-mt6893-common.dtsi), path UNVERIFIED on 6.6.
+
 # Extcon
 genfscon sysfs /devices/platform/extcon_usb/extcon/extcon0/cable.0/name                          u:object_r:sysfs_extcon:s0
 genfscon sysfs /devices/platform/extcon_usb/extcon/extcon0/cable.1/name                          u:object_r:sysfs_extcon:s0
@@ -8,21 +16,21 @@ genfscon sysfs /devices/platform/soc/13000000.mali/js_scheduling_period         
 genfscon sysfs /devices/platform/soc/13000000.mali/dvfs_period                                       u:object_r:sysfs_gpu:s0
 
 # Hardware revision
-genfscon sysfs /devices/platform/soc/14116000.dispsys_config/drm/card0/card0-DSI-1/panelName u:object_r:vendor_sysfs_hw_revisions:s0
-genfscon sysfs /devices/platform/soc/14116000.dispsys_config/drm/card0/card0-DSI-1/panelSupplier u:object_r:vendor_sysfs_hw_revisions:s0
-genfscon sysfs /devices/platform/soc/14116000.dispsys_config/drm/card0/card0-DSI-1/panelVer u:object_r:vendor_sysfs_hw_revisions:s0
-genfscon sysfs /ram u:object_r:vendor_sysfs_hw_revisions:s0
-genfscon sysfs /storage u:object_r:vendor_sysfs_hw_revisions:s0
+#genfscon sysfs /devices/platform/soc/14116000.dispsys_config/drm/card0/card0-DSI-1/panelName u:object_r:vendor_sysfs_hw_revisions:s0
+#genfscon sysfs /devices/platform/soc/14116000.dispsys_config/drm/card0/card0-DSI-1/panelSupplier u:object_r:vendor_sysfs_hw_revisions:s0
+#genfscon sysfs /devices/platform/soc/14116000.dispsys_config/drm/card0/card0-DSI-1/panelVer u:object_r:vendor_sysfs_hw_revisions:s0
+#genfscon sysfs /ram u:object_r:vendor_sysfs_hw_revisions:s0
+#genfscon sysfs /storage u:object_r:vendor_sysfs_hw_revisions:s0
 
 # Health
 genfscon sysfs /devices/platform/soc/11f00000.i2c/i2c-5/5-0034/mt6360-chg.1.auto/power_supply/primary_chg/current_max u:object_r:sysfs_batteryinfo:s0
-genfscon sysfs /devices/platform/soc/11d02000.i2c/i2c-4/4-0038/power_supply/wireless/online u:object_r:sysfs_batteryinfo:s0
+#genfscon sysfs /devices/platform/soc/11d02000.i2c/i2c-4/4-0038/power_supply/wireless/online u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc/11f00000.i2c/i2c-5/5-0034/mt6360-chg.1.auto/power_supply/primary_chg/online u:object_r:sysfs_batteryinfo:s0
-genfscon sysfs /devices/platform/soc/11d02000.i2c/i2c-4/4-0038/power_supply/wireless/type u:object_r:sysfs_batteryinfo:s0
-genfscon sysfs /devices/platform/soc/11d03000.i2c/i2c-7/7-0065/power_supply/cp-master/type u:object_r:sysfs_batteryinfo:s0
-genfscon sysfs /devices/platform/soc/11d03000.i2c/i2c-7/7-0067/power_supply/cp-slave/type u:object_r:sysfs_batteryinfo:s0
+#genfscon sysfs /devices/platform/soc/11d02000.i2c/i2c-4/4-0038/power_supply/wireless/type u:object_r:sysfs_batteryinfo:s0
+#genfscon sysfs /devices/platform/soc/11d03000.i2c/i2c-7/7-0065/power_supply/cp-master/type u:object_r:sysfs_batteryinfo:s0
+#genfscon sysfs /devices/platform/soc/11d03000.i2c/i2c-7/7-0067/power_supply/cp-slave/type u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc/11f00000.i2c/i2c-5/5-0034/mt6360-chg.1.auto/power_supply/primary_chg/type u:object_r:sysfs_batteryinfo:s0
-genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/power_supply/bms/type u:object_r:sysfs_batteryinfo:s0
+#genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/power_supply/bms/type u:object_r:sysfs_batteryinfo:s0
 
 # Input Devices
 genfscon sysfs /devices/virtual/input u:object_r:vendor_sysfs_input:s0
@@ -35,16 +43,16 @@ genfscon sysfs /devices/virtual/input u:object_r:vendor_sysfs_input:s0
 genfscon sysfs /devices/platform/soc/utos u:object_r:teei_control_file:s0
 
 # Motorola Specific filesystem entries
-genfscon proc /bootinfo u:object_r:vendor_proc_hw:s0
-genfscon proc /config u:object_r:vendor_proc_hw:s0
-genfscon proc /hw u:object_r:vendor_proc_hw:s0
+#genfscon proc /bootinfo u:object_r:vendor_proc_hw:s0
+#genfscon proc /config u:object_r:vendor_proc_hw:s0
+#genfscon proc /hw u:object_r:vendor_proc_hw:s0
 
 # Sensors
 genfscon sysfs /bus/platform/drivers/mtk_nanohub/algo_params u:object_r:sysfs_sensor:s0
 
 # Touchpanel
-genfscon sysfs /class/touchscreen u:object_r:vendor_sysfs_touchpanel:s0
-genfscon sysfs /devices/virtual/touchscreen u:object_r:vendor_sysfs_touchpanel:s0
+#genfscon sysfs /class/touchscreen u:object_r:vendor_sysfs_touchpanel:s0
+#genfscon sysfs /devices/virtual/touchscreen u:object_r:vendor_sysfs_touchpanel:s0
 
 # Vibrator
 genfscon sysfs /devices/platform/soc/11cb1000.i2c/i2c-9/9-005a/leds/vibrator/state u:object_r:sysfs_vibrator:s0
@@ -65,14 +73,14 @@ genfscon sysfs /devices/platform/soc/10027000.spmi/spmi-0/0-03/wakeup u:object_r
 genfscon sysfs /devices/platform/soc/10027000.spmi/spmi-0/0-06/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/10027000.spmi/spmi-0/0-07/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/10800000.adsp_common/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/11010000.spi1/spi_master/spi1/spi1.0/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/11013000.spi3/spi_master/spi3/spi3.0/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/power_supply/bms/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/11d02000.i2c/i2c-4/4-0028/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/11d02000.i2c/i2c-4/4-0038/power_supply/wireless/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/11d03000.i2c/i2c-7/7-0065/power_supply/cp-master/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/11d03000.i2c/i2c-7/7-0067/power_supply/cp-slave/wakeup u:object_r:sysfs_wakeup:s0
+#genfscon sysfs /devices/platform/soc/11010000.spi1/spi_master/spi1/spi1.0/wakeup u:object_r:sysfs_wakeup:s0
+#genfscon sysfs /devices/platform/soc/11013000.spi3/spi_master/spi3/spi3.0/wakeup u:object_r:sysfs_wakeup:s0
+#genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/power_supply/bms/wakeup u:object_r:sysfs_wakeup:s0
+#genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/wakeup u:object_r:sysfs_wakeup:s0
+#genfscon sysfs /devices/platform/soc/11d02000.i2c/i2c-4/4-0028/wakeup u:object_r:sysfs_wakeup:s0
+#genfscon sysfs /devices/platform/soc/11d02000.i2c/i2c-4/4-0038/power_supply/wireless/wakeup u:object_r:sysfs_wakeup:s0
+#genfscon sysfs /devices/platform/soc/11d03000.i2c/i2c-7/7-0065/power_supply/cp-master/wakeup u:object_r:sysfs_wakeup:s0
+#genfscon sysfs /devices/platform/soc/11d03000.i2c/i2c-7/7-0067/power_supply/cp-slave/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11f00000.i2c/i2c-5/5-0034/mt6360-chg.1.auto/power_supply/primary_chg/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11f00000.i2c/i2c-5/5-0034/mt6360-chg.1.auto/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11f00000.i2c/i2c-5/5-0034/wakeup u:object_r:sysfs_wakeup:s0
