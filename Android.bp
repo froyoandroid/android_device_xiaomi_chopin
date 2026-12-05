@@ -6,3 +6,58 @@
 
 soong_namespace {
 }
+
+// HIDL interfaces of the stock Xiaomi / Microtrust isee services that vendor/xiaomi/chopin
+// ships as prebuilts (interface libs byte-identical to stock V14.0.6.0.TKPMIXM vendor_a).
+// Their rc files declare these as `interface` lines (on-demand start, extract-files.py
+// blob_fixups_chopin), and host_init_verifier only accepts interfaces it finds in
+// hidl_metadata_json: hidl_interface or prebuilt_hidl_interfaces modules in an exported
+// namespace. No .hal sources on purpose: the LineageOS hardware/xiaomi .hal files for
+// mlipay/mtdservice differ from chopin's stock ABI (docs/2026-12-06-xiaomi-hidl-ifaces-66.md).
+// Inheritance is not checked for prebuilt interfaces; the rc files list each full chain.
+
+prebuilt_hidl_interfaces {
+    name: "hidl_chopin_vendor_microtrust_hardware_soter_interface",
+    interfaces: [
+        "vendor.microtrust.hardware.soter@1.0::ISoter",
+    ],
+}
+
+prebuilt_hidl_interfaces {
+    name: "hidl_chopin_vendor_xiaomi_hardware_mfidoca_interface",
+    interfaces: [
+        "vendor.xiaomi.hardware.mfidoca@1.0::IFidoService",
+    ],
+}
+
+prebuilt_hidl_interfaces {
+    name: "hidl_chopin_vendor_xiaomi_hardware_mlipay_interface",
+    interfaces: [
+        "vendor.xiaomi.hardware.mlipay@1.0::IMlipayService",
+        "vendor.xiaomi.hardware.mlipay@1.1::IMlipayService",
+    ],
+}
+
+prebuilt_hidl_interfaces {
+    name: "hidl_chopin_vendor_xiaomi_hardware_mtdservice_interface",
+    interfaces: [
+        "vendor.xiaomi.hardware.mtdservice@1.0::IMTService",
+        "vendor.xiaomi.hardware.mtdservice@1.1::IMTService",
+        "vendor.xiaomi.hardware.mtdservice@1.2::IMTService",
+    ],
+}
+
+prebuilt_hidl_interfaces {
+    name: "hidl_chopin_vendor_xiaomi_hardware_tidaservice_interface",
+    interfaces: [
+        "vendor.xiaomi.hardware.tidaservice@1.0::ITidaService",
+        "vendor.xiaomi.hardware.tidaservice@1.1::ITidaService",
+    ],
+}
+
+prebuilt_hidl_interfaces {
+    name: "hidl_chopin_vendor_xiaomi_hardware_vsimapp_interface",
+    interfaces: [
+        "vendor.xiaomi.hardware.vsimapp@1.0::IVSIMService",
+    ],
+}
