@@ -189,9 +189,10 @@ PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-service
 
 # Keymaster: android.hardware.keymaster@4.0-service.beanpod is a chopin blob
-# (chopin-proprietary-files.txt, TEE section). The lyriq Trustonic KeyMint
-# support libs (libkeymint.vendor, libpuresoftkeymasterdevice.vendor) were
-# removed. TODO(P7): install the chopin TEE blobs (vendor/xiaomi/chopin).
+# (chopin-proprietary-files.txt, TEE section), installed by
+# vendor/xiaomi/chopin/chopin-vendor.mk (inherited below). The lyriq Trustonic
+# KeyMint support libs (libkeymint.vendor, libpuresoftkeymasterdevice.vendor)
+# were removed.
 
 # Keystore
 PRODUCT_PACKAGES += \
@@ -342,3 +343,5 @@ PRODUCT_COPY_FILES += \
 
 # Inherit the proprietary files
 $(call inherit-product, vendor/motorola/lyriq-chopin/lyriq-chopin-vendor.mk)
+# chopin-only blobs (second extract-utils module, chopin-proprietary-files.txt)
+$(call inherit-product, vendor/xiaomi/chopin/chopin-vendor.mk)

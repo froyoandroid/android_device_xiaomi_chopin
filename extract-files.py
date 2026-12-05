@@ -154,6 +154,19 @@ module = ExtractUtilsModule(
     add_firmware_proprietary_file=False,
 )
 
+# Second module: chopin-only blobs (Microtrust/beanpod TEE, later units) from
+# chopin-proprietary-files.txt into vendor/xiaomi/chopin
+# (froyoandroid/android_vendor_xiaomi_chopin, lyriq-6.6). It only reads the
+# chopin list, never proprietary-files.txt. Extract it alone with
+# `./extract-files.py --only-name chopin <dump>`.
+module_chopin = ExtractUtilsModule(
+    'chopin',
+    'xiaomi',
+    device_rel_path='device/xiaomi/chopin',
+    skip_main_proprietary_file=True,
+)
+module_chopin.add_proprietary_file('chopin-proprietary-files.txt')
+
 if __name__ == '__main__':
-    utils = ExtractUtils.device(module)
+    utils = ExtractUtils(module, [module_chopin])
     utils.run()

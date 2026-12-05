@@ -1,6 +1,7 @@
 # chopin-only blobs for the lyriq-6.6 line, extracted from the chopin stock
-# dump (V14.0.6.0.TKPMIXM). Second extract-utils module, wiring TODO(P7)
-# (docs/2026-12-05-rebase-lyriq-6.6-plan.md 2.3). Source lists: chopin
+# dump (V14.0.6.0.TKPMIXM). Second extract-utils module (extract-files.py
+# module_chopin -> vendor/xiaomi/chopin, inherited in device.mk/BoardConfig.mk;
+# docs/2026-12-05-rebase-lyriq-6.6-plan.md 2.3). Source lists: chopin
 # gki-porting device/xiaomi/mt6893-common proprietary-files.txt.
 # 64-bit only (lyriq userspace is 64-bit only): the vendor/lib copies and the
 # MITEE (tee_type=1) entries are left out, see docs/2026-12-05-boot-dt-66.md.

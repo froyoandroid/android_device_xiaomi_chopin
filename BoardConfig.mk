@@ -220,3 +220,4 @@ WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 
 # Inherit the proprietary files
 include vendor/motorola/lyriq-chopin/BoardConfigVendor.mk
+include vendor/xiaomi/chopin/BoardConfigVendor.mk
