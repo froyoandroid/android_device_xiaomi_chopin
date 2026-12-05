@@ -55,3 +55,15 @@ vendor/thh/ta/d91f322ad5a441d5955110eda3272fc0.ta
 vendor/thh/ta/e5140b3376fa4c63ab18062caab2fb5c.ta
 vendor/thh/ta/e97c270ea5c44c58bcd3384a2fa2539e.ta
 vendor/thh/ta/isee_model.json
+
+# NVRAM (chopin libhwm; libnvram/libfile_op from lyriq-chopin)
+vendor/lib64/libhwm.so
+
+# SCP firmware (chopin copy; 32 zero bytes, same as lyriq's)
+vendor/firmware/remoteproc_scp
+
+# Sensors (chopin copies win over lyriq's; sensors.mt6893 needs libaedv from lyriq-chopin)
+vendor/lib64/hw/sensors.mt6893.so
+vendor/lib64/libhfmanager.so
+vendor/lib64/libksensor.so
+vendor/lib64/libsensor_custom.so

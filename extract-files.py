@@ -22,6 +22,7 @@ from extract_utils.main import (
 
 namespace_imports = [
     'device/xiaomi/chopin',
+    'vendor/xiaomi/chopin',
     'hardware/mediatek',
     'hardware/mediatek/libmtkperf_client',
     'hardware/mediatek/libion_mtk',
@@ -164,6 +165,7 @@ module_chopin = ExtractUtilsModule(
     'xiaomi',
     device_rel_path='device/xiaomi/chopin',
     skip_main_proprietary_file=True,
+    namespace_imports=['vendor/motorola/lyriq-chopin'],
 )
 module_chopin.add_proprietary_file('chopin-proprietary-files.txt')
 

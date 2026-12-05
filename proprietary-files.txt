@@ -752,7 +752,8 @@ vendor/bin/conninfra_loader
 vendor/etc/init/init.connfem.rc
 vendor/firmware/connfem.cfg
 vendor/firmware/conninfra.cfg
-vendor/firmware/remoteproc_scp
+# TODO(chopin): chopin copy wins, listed in chopin-proprietary-files.txt (vendor/xiaomi/chopin)
+#vendor/firmware/remoteproc_scp
 vendor/firmware/soc3_0_patch_wmmcu_1a_1_hdr.bin
 vendor/firmware/soc3_0_ram_mcu_1_1_hdr.bin
 vendor/firmware/soc3_0_ram_mcu_1a_1_hdr.bin
@@ -1253,12 +1254,14 @@ vendor/etc/virtual-spn-conf-by-imsi.xml
 
 # Sensors
 vendor/lib64/hw/sensors.mediatek.V2.0.so
-vendor/lib64/hw/sensors.mt6893.so
-vendor/lib64/libhfmanager.so
+# TODO(chopin): chopin copy wins, listed in chopin-proprietary-files.txt (vendor/xiaomi/chopin)
+#vendor/lib64/hw/sensors.mt6893.so
+#vendor/lib64/libhfmanager.so
 vendor/lib64/libhfmanagerwrapper.so
-vendor/lib64/libhwm.so
-vendor/lib64/libksensor.so
-vendor/lib64/libsensor_custom.so
+# TODO(chopin): chopin copy wins, listed in chopin-proprietary-files.txt (vendor/xiaomi/chopin)
+#vendor/lib64/libhwm.so
+#vendor/lib64/libksensor.so
+#vendor/lib64/libsensor_custom.so
 vendor/lib64/sensors.moto.so
 
 # TEE
