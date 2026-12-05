@@ -1,6 +1,6 @@
-# Project Infinity X: Settings > About (AboutPhoneData).
-# MT6893 is marketed as Dimensity 1100 on chopin.
-ro.infinity.soc=MediaTek Dimensity 1100
-# Rear: OV64B40 64MP main + IMX355 8MP ultrawide + GC02M1 2MP macro
-# (sensor tuning blobs in proprietary-files.txt).
-ro.infinity.camera=64MP + 8MP + 2MP
+# Esim
+masterclear.allow_retain_esim_profiles_after_fdr=true
+
+# Bluetooth
+bluetooth.device_id.vendor_id=0x0046
+bluetooth.device.class_of_device=90,2,12
