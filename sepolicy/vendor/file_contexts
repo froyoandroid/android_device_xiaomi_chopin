@@ -59,3 +59,7 @@
 /vendor/bin/mtd_isee@1\.2                                    u:object_r:hal_mtdservice_default_exec:s0
 /vendor/bin/tidad_isee@1\.1                                  u:object_r:hal_tidaservice_default_exec:s0
 /vendor/bin/vsimd_isee                                       u:object_r:hal_vsimapp_default_exec:s0
+
+# GenieZone FF-A transport (6.6 kernel gz_ffa.c, CONFIG_ARM_FFA_TRANSPORT=m): same label as /dev/gz_kree in
+# device/mediatek/sepolicy_vndr (Hark decision 2026-12-06).
+/dev/gz_ffa_dev                                              u:object_r:gz_device:s0
