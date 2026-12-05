@@ -12,3 +12,8 @@ vendor_internal_prop(vendor_nfc_prop);
 
 # TEE storage readiness
 vendor_internal_prop(vendor_tee_storage_prop)
+
+# Xiaomi Microtrust (isee) services (chopin stock, Hark decision 2026-12-06)
+vendor_public_prop(vendor_payment_security_prop)
+vendor_public_prop(vendor_fp_prop)
+vendor_internal_prop(vendor_cpuid_prop)

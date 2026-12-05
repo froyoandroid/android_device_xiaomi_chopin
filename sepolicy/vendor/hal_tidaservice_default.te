@@ -1,0 +1,23 @@
+# Ported from chopin stock V14.0.6.0 vendor_sepolicy.cil and the 4.19 gki-porting device/xiaomi/mt6893-common
+# sepolicy (Hark decision 2026-12-06). Microtrust isee only: the MiTEE rules (mitee_client_device, mitee_sfs_file,
+# ta_data_file, vendor_persist_drm_file, vendor_mtk_mitee_prop) are not ported.
+type hal_tidaservice_default, domain;
+type hal_tidaservice_default_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(hal_tidaservice_default)
+hwbinder_use(hal_tidaservice_default)
+hal_server_domain(hal_tidaservice_default, hal_tidaservice)
+
+allow hal_tidaservice_default ion_device:chr_file rw_file_perms;
+allow hal_tidaservice_default tee_device:chr_file rw_file_perms;
+allow hal_tidaservice_default teei_client_device:chr_file rw_file_perms;
+
+hal_client_domain(hal_tidaservice_default, hal_mtdservice)
+
+# /mnt/vendor/persist
+allow hal_tidaservice_default mnt_vendor_file:dir r_dir_perms;
+allow hal_tidaservice_default persist_data_file:dir create_dir_perms;
+allow hal_tidaservice_default persist_data_file:file create_file_perms;
+
+get_prop(hal_tidaservice_default, vendor_fp_prop)
+get_prop(hal_tidaservice_default, vendor_payment_security_prop)

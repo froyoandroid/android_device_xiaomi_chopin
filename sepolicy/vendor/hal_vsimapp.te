@@ -1,0 +1,4 @@
+binder_call(hal_vsimapp_client, hal_vsimapp_server)
+binder_call(hal_vsimapp_server, hal_vsimapp_client)
+
+hal_attribute_hwservice(hal_vsimapp, hal_vsimapp_hwservice)

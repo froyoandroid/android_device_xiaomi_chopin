@@ -37,3 +37,15 @@ vendor.hw.touch.status u:object_r:vendor_mot_prop:s0 exact string
 # TEE storage readiness
 vendor.mtk.ufs.trustonic.ta.ready u:object_r:vendor_tee_storage_prop:s0 exact string
 vendor.mtk.ufs.gz.com.android.trusty.storage.proxy.ready u:object_r:vendor_tee_storage_prop:s0 exact string
+
+# Xiaomi Microtrust (isee) services (chopin stock vendor_property_contexts, Hark decision 2026-12-06)
+persist.vendor.sys.attestation.status      u:object_r:vendor_payment_security_prop:s0
+persist.vendor.sys.pay.fido                u:object_r:vendor_payment_security_prop:s0
+persist.vendor.sys.pay.ifaa                u:object_r:vendor_payment_security_prop:s0
+persist.vendor.sys.pay.soter               u:object_r:vendor_payment_security_prop:s0
+persist.vendor.sys.pay.widevine            u:object_r:vendor_payment_security_prop:s0
+persist.vendor.sys.provision.status        u:object_r:vendor_payment_security_prop:s0
+vendor.sys.feature_state                   u:object_r:vendor_payment_security_prop:s0
+vendor.sys.rpmb_state                      u:object_r:vendor_payment_security_prop:s0
+persist.vendor.sys.fp.                     u:object_r:vendor_fp_prop:s0
+ro.boot.cpuid                              u:object_r:vendor_cpuid_prop:s0

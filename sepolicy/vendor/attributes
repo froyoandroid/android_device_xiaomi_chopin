@@ -1,2 +1,18 @@
 attribute vendor_persist_type;
 
+# Xiaomi Microtrust (isee) services (Hark decision 2026-12-06)
+attribute hal_mfidoca;
+attribute hal_mfidoca_client;
+attribute hal_mfidoca_server;
+attribute hal_mlipay;
+attribute hal_mlipay_client;
+attribute hal_mlipay_server;
+attribute hal_mtdservice;
+attribute hal_mtdservice_client;
+attribute hal_mtdservice_server;
+attribute hal_tidaservice;
+attribute hal_tidaservice_client;
+attribute hal_tidaservice_server;
+attribute hal_vsimapp;
+attribute hal_vsimapp_client;
+attribute hal_vsimapp_server;

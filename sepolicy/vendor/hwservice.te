@@ -1,0 +1,6 @@
+# Xiaomi Microtrust (isee) services (Hark decision 2026-12-06)
+type hal_mfidoca_hwservice, hwservice_manager_type;
+type hal_mlipay_hwservice, hwservice_manager_type;
+type hal_mtdservice_hwservice, hwservice_manager_type;
+type hal_tidaservice_hwservice, hwservice_manager_type;
+type hal_vsimapp_hwservice, hwservice_manager_type;

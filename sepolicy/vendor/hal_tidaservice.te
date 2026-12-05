@@ -1,0 +1,4 @@
+binder_call(hal_tidaservice_client, hal_tidaservice_server)
+binder_call(hal_tidaservice_server, hal_tidaservice_client)
+
+hal_attribute_hwservice(hal_tidaservice, hal_tidaservice_hwservice)

@@ -51,3 +51,11 @@
 /sys/devices/platform/soc/[^*]+/wakeup/wakeup[0-9]+(/.*)?                              u:object_r:sysfs_wakeup:s0
 /sys/devices/virtual/input/input[0-9]+/wakeup[0-9]+(/.*)?                              u:object_r:sysfs_wakeup:s0
 /sys/devices/virtual/misc/[^*]+/wakeup[0-9]+(/.*)?                                     u:object_r:sysfs_wakeup:s0
+
+# Xiaomi Microtrust (isee) services (chopin stock vendor_file_contexts, Hark decision 2026-12-06).
+# The Microtrust soter HAL (teei_hal_wechat_exec) is labelled in device/mediatek/sepolicy_vndr.
+/vendor/bin/fidoca_isee                                      u:object_r:hal_mfidoca_default_exec:s0
+/vendor/bin/mlipayd_isee@1\.1                                u:object_r:hal_mlipay_default_exec:s0
+/vendor/bin/mtd_isee@1\.2                                    u:object_r:hal_mtdservice_default_exec:s0
+/vendor/bin/tidad_isee@1\.1                                  u:object_r:hal_tidaservice_default_exec:s0
+/vendor/bin/vsimd_isee                                       u:object_r:hal_vsimapp_default_exec:s0
