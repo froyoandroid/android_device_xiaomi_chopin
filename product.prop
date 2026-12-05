@@ -4,3 +4,7 @@ ro.infinity.soc=MediaTek Dimensity 1100
 # Rear: OV64B40 64MP main + IMX355 8MP ultrawide + GC02M1 2MP macro
 # (sensor tuning blobs in proprietary-files.txt).
 ro.infinity.camera=64MP + 8MP + 2MP
+
+# SoC information
+ro.soc.manufacturer=MediaTek
+ro.soc.model=MediaTek Dimensity 1100
