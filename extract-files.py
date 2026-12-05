@@ -21,6 +21,7 @@ namespace_imports = [
     'hardware/mediatek',
     'hardware/mediatek/libion_mtk',
     'hardware/xiaomi',
+    'vendor/motorola/lyriq-chopin',
     'vendor/xiaomi/mt6893-common',
 ]
 
