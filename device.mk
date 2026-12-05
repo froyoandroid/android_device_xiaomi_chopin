@@ -182,10 +182,15 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.example \
     android.hardware.health-service.example_recovery
 
-# Keymint
+# Gatekeeper (chopin Microtrust: HIDL impl loads gatekeeper.beanpod.so)
 PRODUCT_PACKAGES += \
-    libkeymint.vendor \
-    libpuresoftkeymasterdevice.vendor
+    android.hardware.gatekeeper@1.0-impl \
+    android.hardware.gatekeeper@1.0-service
+
+# Keymaster: android.hardware.keymaster@4.0-service.beanpod is a chopin blob
+# (chopin-proprietary-files.txt, TEE section). The lyriq Trustonic KeyMint
+# support libs (libkeymint.vendor, libpuresoftkeymasterdevice.vendor) were
+# removed. TODO(P7): install the chopin TEE blobs (vendor/xiaomi/chopin).
 
 # Keystore
 PRODUCT_PACKAGES += \

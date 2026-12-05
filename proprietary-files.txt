@@ -874,9 +874,10 @@ vendor/lib64/hw/fingerprint.goodix.default.so
 vendor/lib64/libgf_hal.so
 
 # Gatekeeper
-vendor/bin/hw/android.hardware.gatekeeper-service.trustonic
-vendor/etc/init/android.hardware.gatekeeper-service.trustonic.rc
-vendor/etc/vintf/manifest/android.hardware.gatekeeper-service.trustonic.xml
+# TODO(P7/TEE): lyriq Trustonic, disabled for chopin (Microtrust, chopin-proprietary-files.txt)
+#vendor/bin/hw/android.hardware.gatekeeper-service.trustonic
+#vendor/etc/init/android.hardware.gatekeeper-service.trustonic.rc
+#vendor/etc/vintf/manifest/android.hardware.gatekeeper-service.trustonic.xml
 
 # GNSS
 vendor/bin/hw/android.hardware.gnss-service.mediatek
@@ -972,13 +973,14 @@ vendor/lib64/vendor.mediatek.hardware.lbs-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.videotelephony-V1-ndk.so;MODULE_SUFFIX=_vendor
 
 # Keymint
-vendor/bin/hw/android.hardware.security.keymint@3.0-service.trustonic_norkp
-vendor/etc/init/android.hardware.security.keymint@3.0-service.trustonic_norkp.rc
-vendor/etc/vintf/manifest/android.hardware.security.keymint-service.trustonic_norkp.xml
-vendor/etc/vintf/manifest/android.hardware.security.secureclock-service.trustonic.xml
-vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.trustonic.xml
-vendor/lib64/libdecrypt.so
-vendor/lib64/libkmsetkey.so
+# TODO(P7/TEE): lyriq Trustonic, disabled for chopin (Microtrust, chopin-proprietary-files.txt)
+#vendor/bin/hw/android.hardware.security.keymint@3.0-service.trustonic_norkp
+#vendor/etc/init/android.hardware.security.keymint@3.0-service.trustonic_norkp.rc
+#vendor/etc/vintf/manifest/android.hardware.security.keymint-service.trustonic_norkp.xml
+#vendor/etc/vintf/manifest/android.hardware.security.secureclock-service.trustonic.xml
+#vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.trustonic.xml
+#vendor/lib64/libdecrypt.so
+#vendor/lib64/libkmsetkey.so
 
 # Kernel
 vendor/bin/init.insmod.sh
@@ -1260,54 +1262,55 @@ vendor/lib64/libsensor_custom.so
 vendor/lib64/sensors.moto.so
 
 # TEE
-vendor/app/mcRegistry/020f0000000000000000000000000000.drbin
-vendor/app/mcRegistry/020f0000000000000000000000000000.tlbin
-vendor/app/mcRegistry/031c0000000000000000000000000000.drbin
-vendor/app/mcRegistry/031c0000000000000000000000000000.tlbin
-vendor/app/mcRegistry/05060000000000000000000000000000.tabin
-vendor/app/mcRegistry/05070000000000000000000000000000.drbin
-vendor/app/mcRegistry/05070000000000000000000000000000.tlbin
-vendor/app/mcRegistry/05120000000000000000000000000001.drbin
-vendor/app/mcRegistry/05120000000000000000000000000001.tlbin
-vendor/app/mcRegistry/06090000000000000000000000000000.drbin
-vendor/app/mcRegistry/06090000000000000000000000000000.tlbin
-vendor/app/mcRegistry/07010000000000000000000000000000.tlbin
-vendor/app/mcRegistry/0706000000000000000000000000004d.tlbin
-vendor/app/mcRegistry/07061000000000000000000000000000.tlbin
-vendor/app/mcRegistry/07150000000000000000000000000000.drbin
-vendor/app/mcRegistry/07150000000000000000000000000000.tlbin
-vendor/app/mcRegistry/07170000000000000000000000000000.drbin
-vendor/app/mcRegistry/07170000000000000000000000000000.tlbin
-vendor/app/mcRegistry/07210000000000000000000000000000.drbin
-vendor/app/mcRegistry/07210000000000000000000000000000.tlbin
-vendor/app/mcRegistry/08030000000000000000000000000000.tabin
-vendor/app/mcRegistry/08040000000000000000000000003419.tabin
-vendor/app/mcRegistry/08050000000000000000000000003419.drbin
-vendor/app/mcRegistry/08050000000000000000000000003419.tlbin
-vendor/app/mcRegistry/08110000000000000000000000000000.tabin
-vendor/app/mcRegistry/40188311faf343488db888ad39496f9a.drbin
-vendor/app/mcRegistry/40188311faf343488db888ad39496f9a.tlbin
-vendor/app/mcRegistry/5020170115e016302017012521300000.drbin
-vendor/app/mcRegistry/5020170115e016302017012521300000.tlbin
-vendor/app/mcRegistry/6b3f5fa0f8cf55a7be2582587d62d63a.drbin
-vendor/app/mcRegistry/9073f03a9618383bb1856eb3f990babd.drbin
-vendor/app/mcRegistry/9073f03a9618383bb1856eb3f990babd.tlbin
-vendor/app/mcRegistry/98fb95bcb4bf42d26473eae48690d7ea.tabin
-vendor/app/mcRegistry/e97c270ea5c44c58bcd3384a2fa2539e.tabin
-vendor/app/mcRegistry/ffffffff000000000000000000000003.tabin
-vendor/bin/hw/vendor.trustonic.tee-service
-vendor/bin/mcDriverDaemon
-vendor/bin/mtk_storageproxyd
-vendor/etc/init/mtk_storageproxyd.rc
-vendor/etc/init/tee.rc
-vendor/etc/init/trustonic.rc
-vendor/etc/init/vendor.trustonic.tee-service.rc
-vendor/lib64/libMcClient.so
-vendor/lib64/libTEECommon.so
-vendor/lib64/libmtk_bsg.so
-vendor/lib64/libthha.so;DISABLE_CHECKELF
-vendor/lib64/vendor.trustonic.tee-V1-ndk.so
-vendor/lib64/vendor.trustonic.tui-V1-ndk.so
+# TODO(P7/TEE): lyriq Trustonic, disabled for chopin (Microtrust, chopin-proprietary-files.txt)
+#vendor/app/mcRegistry/020f0000000000000000000000000000.drbin
+#vendor/app/mcRegistry/020f0000000000000000000000000000.tlbin
+#vendor/app/mcRegistry/031c0000000000000000000000000000.drbin
+#vendor/app/mcRegistry/031c0000000000000000000000000000.tlbin
+#vendor/app/mcRegistry/05060000000000000000000000000000.tabin
+#vendor/app/mcRegistry/05070000000000000000000000000000.drbin
+#vendor/app/mcRegistry/05070000000000000000000000000000.tlbin
+#vendor/app/mcRegistry/05120000000000000000000000000001.drbin
+#vendor/app/mcRegistry/05120000000000000000000000000001.tlbin
+#vendor/app/mcRegistry/06090000000000000000000000000000.drbin
+#vendor/app/mcRegistry/06090000000000000000000000000000.tlbin
+#vendor/app/mcRegistry/07010000000000000000000000000000.tlbin
+#vendor/app/mcRegistry/0706000000000000000000000000004d.tlbin
+#vendor/app/mcRegistry/07061000000000000000000000000000.tlbin
+#vendor/app/mcRegistry/07150000000000000000000000000000.drbin
+#vendor/app/mcRegistry/07150000000000000000000000000000.tlbin
+#vendor/app/mcRegistry/07170000000000000000000000000000.drbin
+#vendor/app/mcRegistry/07170000000000000000000000000000.tlbin
+#vendor/app/mcRegistry/07210000000000000000000000000000.drbin
+#vendor/app/mcRegistry/07210000000000000000000000000000.tlbin
+#vendor/app/mcRegistry/08030000000000000000000000000000.tabin
+#vendor/app/mcRegistry/08040000000000000000000000003419.tabin
+#vendor/app/mcRegistry/08050000000000000000000000003419.drbin
+#vendor/app/mcRegistry/08050000000000000000000000003419.tlbin
+#vendor/app/mcRegistry/08110000000000000000000000000000.tabin
+#vendor/app/mcRegistry/40188311faf343488db888ad39496f9a.drbin
+#vendor/app/mcRegistry/40188311faf343488db888ad39496f9a.tlbin
+#vendor/app/mcRegistry/5020170115e016302017012521300000.drbin
+#vendor/app/mcRegistry/5020170115e016302017012521300000.tlbin
+#vendor/app/mcRegistry/6b3f5fa0f8cf55a7be2582587d62d63a.drbin
+#vendor/app/mcRegistry/9073f03a9618383bb1856eb3f990babd.drbin
+#vendor/app/mcRegistry/9073f03a9618383bb1856eb3f990babd.tlbin
+#vendor/app/mcRegistry/98fb95bcb4bf42d26473eae48690d7ea.tabin
+#vendor/app/mcRegistry/e97c270ea5c44c58bcd3384a2fa2539e.tabin
+#vendor/app/mcRegistry/ffffffff000000000000000000000003.tabin
+#vendor/bin/hw/vendor.trustonic.tee-service
+#vendor/bin/mcDriverDaemon
+#vendor/bin/mtk_storageproxyd
+#vendor/etc/init/mtk_storageproxyd.rc
+#vendor/etc/init/tee.rc
+#vendor/etc/init/trustonic.rc
+#vendor/etc/init/vendor.trustonic.tee-service.rc
+#vendor/lib64/libMcClient.so
+#vendor/lib64/libTEECommon.so
+#vendor/lib64/libmtk_bsg.so
+#vendor/lib64/libthha.so;DISABLE_CHECKELF
+#vendor/lib64/vendor.trustonic.tee-V1-ndk.so
+#vendor/lib64/vendor.trustonic.tui-V1-ndk.so
 
 # Tether offload
 vendor/bin/hw/tetheroffloadservice

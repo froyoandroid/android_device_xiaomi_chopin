@@ -172,7 +172,9 @@ ro.netflix.bsp_rev=MTK6893-32816-1
 ro.frp.pst=/dev/block/by-name/frp
 
 # Gatekeeper
-ro.hardware.gatekeeper=trustonic
+# chopin: HIDL gatekeeper@1.0-impl + gatekeeper.beanpod.so (Microtrust). The
+# lyriq ro.hardware.gatekeeper=trustonic was removed; the chopin gki-porting
+# tree and stock set no ro.hardware.gatekeeper (module selection UNVERIFIED).
 
 # GPS
 ro.vendor.gps.chrdev=gps_drv_dl_v010
@@ -228,7 +230,7 @@ ro.vendor.mtk_nn_baseline_support=1
 ro.vendor.mtk_nn_quant_preferred=1
 
 # Keystore
-ro.hardware.kmsetkey=trustonic
+ro.hardware.kmsetkey=beanpod
 
 # Picture Quality
 debug.mediatek.appgamepq_compress=1
@@ -358,10 +360,10 @@ ro.surface_flinger.has_wide_color_display=true
 ro.surface_flinger.protected_contents=true
 ro.surface_flinger.use_color_management=true
 
-# TEE
+# TEE (chopin stock vendor build.prop: Microtrust)
 ro.mtk_key_manager_support=1
+ro.vendor.mtk_microtrust_tee_support=1
 ro.vendor.mtk_tee_gp_support=1
-ro.vendor.mtk_trustonic_tee_support=1
 
 # USB
 vendor.usb.vid=0x0E8D

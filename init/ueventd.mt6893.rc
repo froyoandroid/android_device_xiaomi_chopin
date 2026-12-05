@@ -85,10 +85,11 @@
 # RPMB (for Trusty)
 /dev/block/mmcblk0rpmb    0660   root       system
 
-# TrustonicTEE driver
-/dev/mobicore             0600   system     system
-/dev/mobicore-user        0666   system     system
-/dev/t-base-tui           0666   system     system
+# TrustonicTEE driver: not used on chopin (Microtrust). TODO(TEE): drop for good
+# once the teei device nodes are checked against the kdm66 isee driver.
+#/dev/mobicore             0600   system     system
+#/dev/mobicore-user        0666   system     system
+#/dev/t-base-tui           0666   system     system
 
 #v4l2 device
 /dev/video*      0660 camera system

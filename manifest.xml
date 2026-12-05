@@ -177,18 +177,23 @@
         <name>vendor.mediatek.hardware.videotelephony</name>
         <fqname>IVideoTelephony/default</fqname>
     </hal>
-    <hal format="aidl">
-        <name>android.hardware.security.keymint</name>
-        <version>3</version>
-        <fqname>IRemotelyProvisionedComponent/default</fqname>
+    <!-- TEE: chopin = Microtrust/beanpod (ro.boot.tee_type=2). The lyriq
+         Trustonic KeyMint RKP, vendor.trustonic.tee and .tui entries were
+         removed (Hark decision 2026-12-05). -->
+    <hal format="hidl">
+        <name>android.hardware.gatekeeper</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.0::IGatekeeper/default</fqname>
     </hal>
-    <hal format="aidl">
-        <name>vendor.trustonic.tee</name>
-        <fqname>ITee/default</fqname>
+    <hal format="hidl">
+        <name>android.hardware.keymaster</name>
+        <transport>hwbinder</transport>
+        <fqname>@4.0::IKeymasterDevice/default</fqname>
     </hal>
-    <hal format="aidl">
-        <name>vendor.trustonic.tui</name>
-        <fqname>ITui/default</fqname>
+    <hal format="hidl">
+        <name>vendor.microtrust.hardware.thh</name>
+        <transport>hwbinder</transport>
+        <fqname>@2.0::IThhDevice/default</fqname>
     </hal>
     <hal format="aidl">
         <name>vendor.tsa.hdcp</name>
