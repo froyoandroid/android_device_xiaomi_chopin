@@ -1,18 +1,24 @@
+# DISABLED for chopin (Hark decision 2026-12-05): these are lyriq (Motorola Edge 40)
+# bootloader / TEE / modem images. Shipping them in a chopin OTA would flash
+# lyriq preloader, lk, tee and md1img onto chopin = hard brick. chopin keeps its
+# own stock firmware (V14.0.6.0). TODO(frye): ship chopin firmware images in
+# the OTA (a chopin list as on gki-porting) or flash firmware out of band.
+
 # All unpinned blobs below are extracted from the release mentioned in proprietary-files.txt
 
-audio_dsp.img;AB
-cam_vpu1.img;AB
-cam_vpu2.img;AB
-cam_vpu3.img;AB
-dpm.img;AB
-gz.img;AB
-lk.img;AB|f062b4d1efcb486dd220b24636ee5c5dc46e179a
-logo.img;AB
-mcupm.img;AB
-md1img.img;AB
-pi_img.img;AB
-preloader.img;AB|6b5576e2483933a07cca621c6c25279b7fffa61a
-scp.img;AB
-spmfw.img;AB
-sspm.img;AB
-tee.img;AB
+#audio_dsp.img;AB
+#cam_vpu1.img;AB
+#cam_vpu2.img;AB
+#cam_vpu3.img;AB
+#dpm.img;AB
+#gz.img;AB
+#lk.img;AB|f062b4d1efcb486dd220b24636ee5c5dc46e179a
+#logo.img;AB
+#mcupm.img;AB
+#md1img.img;AB
+#pi_img.img;AB
+#preloader.img;AB|6b5576e2483933a07cca621c6c25279b7fffa61a
+#scp.img;AB
+#spmfw.img;AB
+#sspm.img;AB
+#tee.img;AB

@@ -150,7 +150,8 @@ module = ExtractUtilsModule(
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
-    add_firmware_proprietary_file=True,
+    # lyriq firmware images must never reach chopin (proprietary-firmware.txt).
+    add_firmware_proprietary_file=False,
 )
 
 if __name__ == '__main__':
