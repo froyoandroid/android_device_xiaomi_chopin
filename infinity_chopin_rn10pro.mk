@@ -35,9 +35,10 @@ PRODUCT_NAME := infinity_chopin_rn10pro
 PRODUCT_MODEL := Redmi Note 10 Pro
 PRODUCT_BRAND := Redmi
 
-# Stock CN chopin fingerprint (the odm sku fingerprint from the
-# V14.0.8.0.TKPCNXM factory images). The inherited POCO fingerprint is
-# guarded out in infinity_chopin.mk for this product; DeviceProduct and
-# SystemName (ro.product.*.name = chopin) are still inherited from there.
+# Stock CN chopin identity (from V14.0.8.0.TKPCNXM factory images). The
+# global POCO values are guarded out in infinity_chopin.mk for this product.
 PRODUCT_BUILD_PROP_OVERRIDES += \
+    DeviceProduct=chopin \
+    SystemName=chopin \
+    BuildDesc="chopin-user 12 SP1A.210812.016 V14.0.8.0.TKPCNXM release-keys" \
     BuildFingerprint=Redmi/chopin/chopin:12/SP1A.210812.016/V14.0.8.0.TKPCNXM:user/release-keys

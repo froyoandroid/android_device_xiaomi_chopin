@@ -38,16 +38,14 @@ PRODUCT_MODEL := POCO X3 GT
 
 PRODUCT_CHARACTERISTICS := nosdcard
 
-PRODUCT_BUILD_PROP_OVERRIDES += \
-    DeviceProduct=chopin \
-    SystemName=chopin
-
-# BuildFingerprint is a list entry, so an inheriting product cannot replace
-# it (inherited values are appended and the last assignment wins when the
-# list is evaluated). Guard it so infinity_chopin_rn10pro can set the stock
-# CN Redmi fingerprint instead.
+# BuildFingerprint/BuildDesc/DeviceProduct/SystemName are list entries, so an
+# inheriting product cannot replace them cleanly if already set. Guard global
+# values so infinity_chopin_rn10pro sets the stock CN Redmi identity instead.
 ifneq ($(TARGET_PRODUCT),infinity_chopin_rn10pro)
 PRODUCT_BUILD_PROP_OVERRIDES += \
+    DeviceProduct=chopin_global \
+    SystemName=chopin_global \
+    BuildDesc="chopin_global-user 12 SP1A.210812.016 V14.0.6.0.TKPMIXM release-keys" \
     BuildFingerprint=POCO/chopin_global/chopin:12/SP1A.210812.016/V14.0.6.0.TKPMIXM:user/release-keys
 endif
 
