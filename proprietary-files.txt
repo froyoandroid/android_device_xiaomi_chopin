@@ -85,137 +85,146 @@ vendor/etc/aualgo/aualgo_arp.conf
 vendor/etc/aualgo/aualgo_azp.conf
 vendor/etc/audio_device.xml
 vendor/etc/audio_em.xml
-vendor/etc/audio_param/AudioParamOptions.xml
-vendor/etc/audio_param/AudioParamOptions_vext.xml
-vendor/etc/audio_param/BtInfo_AudioParam.xml
-vendor/etc/audio_param/BtInfo_ParamUnitDesc.xml
+# TODO(chopin): chopin wins on name (Xiaomi layer audio-xiaomi (same path)), lyriq copy not installed; chopin copy not imported yet
+#vendor/etc/audio_param/AudioParamOptions.xml
+#vendor/etc/audio_param/AudioParamOptions_vext.xml
+#vendor/etc/audio_param/BtInfo_AudioParam.xml
+#vendor/etc/audio_param/BtInfo_ParamUnitDesc.xml
 vendor/etc/audio_param/CRSVolUI_AudioParam.xml
 vendor/etc/audio_param/CRSVolUI_ParamUnitDesc.xml
 vendor/etc/audio_param/CRSVol_AudioParam.xml
 vendor/etc/audio_param/CRSVol_ParamUnitDesc.xml
 vendor/etc/audio_param/Codec_AudioParam.xml
 vendor/etc/audio_param/Codec_ParamUnitDesc.xml
-vendor/etc/audio_param/HpImpedance_AudioParam.xml
-vendor/etc/audio_param/HpImpedance_ParamUnitDesc.xml
-vendor/etc/audio_param/MicInfo_AudioParam.xml
-vendor/etc/audio_param/MicInfo_ParamUnitDesc.xml
-vendor/etc/audio_param/PlaybackACF_AudioParam.xml
-vendor/etc/audio_param/PlaybackACF_ParamUnitDesc.xml
-vendor/etc/audio_param/PlaybackDRC_AudioParam.xml
-vendor/etc/audio_param/PlaybackDRC_ParamUnitDesc.xml
-vendor/etc/audio_param/PlaybackHCF_AudioParam.xml
-vendor/etc/audio_param/PlaybackHCF_ParamUnitDesc.xml
-vendor/etc/audio_param/PlaybackVolAna_AudioParam.xml
-vendor/etc/audio_param/PlaybackVolAna_ParamUnitDesc.xml
-vendor/etc/audio_param/PlaybackVolDigi_AudioParam.xml
-vendor/etc/audio_param/PlaybackVolDigi_ParamUnitDesc.xml
-vendor/etc/audio_param/PlaybackVolUI_AudioParam.xml
-vendor/etc/audio_param/PlaybackVolUI_ParamUnitDesc.xml
-vendor/etc/audio_param/Playback_AudioParam.xml
-vendor/etc/audio_param/Playback_ParamTreeView.xml
-vendor/etc/audio_param/Playback_ParamUnitDesc.xml
+# TODO(chopin): chopin wins on name (Xiaomi layer audio-xiaomi (same path)), lyriq copy not installed; chopin copy not imported yet
+#vendor/etc/audio_param/HpImpedance_AudioParam.xml
+#vendor/etc/audio_param/HpImpedance_ParamUnitDesc.xml
+#vendor/etc/audio_param/MicInfo_AudioParam.xml
+#vendor/etc/audio_param/MicInfo_ParamUnitDesc.xml
+#vendor/etc/audio_param/PlaybackACF_AudioParam.xml
+#vendor/etc/audio_param/PlaybackACF_ParamUnitDesc.xml
+#vendor/etc/audio_param/PlaybackDRC_AudioParam.xml
+#vendor/etc/audio_param/PlaybackDRC_ParamUnitDesc.xml
+#vendor/etc/audio_param/PlaybackHCF_AudioParam.xml
+#vendor/etc/audio_param/PlaybackHCF_ParamUnitDesc.xml
+#vendor/etc/audio_param/PlaybackVolAna_AudioParam.xml
+#vendor/etc/audio_param/PlaybackVolAna_ParamUnitDesc.xml
+#vendor/etc/audio_param/PlaybackVolDigi_AudioParam.xml
+#vendor/etc/audio_param/PlaybackVolDigi_ParamUnitDesc.xml
+#vendor/etc/audio_param/PlaybackVolUI_AudioParam.xml
+#vendor/etc/audio_param/PlaybackVolUI_ParamUnitDesc.xml
+#vendor/etc/audio_param/Playback_AudioParam.xml
+#vendor/etc/audio_param/Playback_ParamTreeView.xml
+#vendor/etc/audio_param/Playback_ParamUnitDesc.xml
 vendor/etc/audio_param/Power_AudioParam.xml
 vendor/etc/audio_param/Power_ParamUnitDesc.xml
-vendor/etc/audio_param/RecordDMNR_AudioParam.xml
-vendor/etc/audio_param/RecordDMNR_ParamUnitDesc.xml
-vendor/etc/audio_param/RecordFIR_AudioParam.xml
-vendor/etc/audio_param/RecordFIR_ParamUnitDesc.xml
+# TODO(chopin): chopin wins on name (Xiaomi layer audio-xiaomi (same path)), lyriq copy not installed; chopin copy not imported yet
+#vendor/etc/audio_param/RecordDMNR_AudioParam.xml
+#vendor/etc/audio_param/RecordDMNR_ParamUnitDesc.xml
+#vendor/etc/audio_param/RecordFIR_AudioParam.xml
+#vendor/etc/audio_param/RecordFIR_ParamUnitDesc.xml
 vendor/etc/audio_param/RecordGainBoost_AudioParam.xml
 vendor/etc/audio_param/RecordGainBoost_ParamUnitDesc.xml
-vendor/etc/audio_param/RecordUI_AudioParam.xml
-vendor/etc/audio_param/RecordUI_ParamUnitDesc.xml
-vendor/etc/audio_param/RecordVolUI_AudioParam.xml
-vendor/etc/audio_param/RecordVolUI_ParamUnitDesc.xml
-vendor/etc/audio_param/RecordVol_AudioParam.xml
-vendor/etc/audio_param/RecordVol_ParamUnitDesc.xml
-vendor/etc/audio_param/Record_AudioParam.xml
-vendor/etc/audio_param/Record_ParamTreeView.xml
-vendor/etc/audio_param/Record_ParamUnitDesc.xml
-vendor/etc/audio_param/RingbackVolUI_AudioParam.xml
-vendor/etc/audio_param/RingbackVolUI_ParamUnitDesc.xml
-vendor/etc/audio_param/RingbackVol_AudioParam.xml
-vendor/etc/audio_param/RingbackVol_ParamUnitDesc.xml
-vendor/etc/audio_param/SmartPa_AudioParam.xml
-vendor/etc/audio_param/SmartPa_ParamUnitDesc.xml
-vendor/etc/audio_param/SoundEnhancement_AudioParam.xml
-vendor/etc/audio_param/SoundEnhancement_ParamUnitDesc.xml
+# TODO(chopin): chopin wins on name (Xiaomi layer audio-xiaomi (same path)), lyriq copy not installed; chopin copy not imported yet
+#vendor/etc/audio_param/RecordUI_AudioParam.xml
+#vendor/etc/audio_param/RecordUI_ParamUnitDesc.xml
+#vendor/etc/audio_param/RecordVolUI_AudioParam.xml
+#vendor/etc/audio_param/RecordVolUI_ParamUnitDesc.xml
+#vendor/etc/audio_param/RecordVol_AudioParam.xml
+#vendor/etc/audio_param/RecordVol_ParamUnitDesc.xml
+#vendor/etc/audio_param/Record_AudioParam.xml
+#vendor/etc/audio_param/Record_ParamTreeView.xml
+#vendor/etc/audio_param/Record_ParamUnitDesc.xml
+#vendor/etc/audio_param/RingbackVolUI_AudioParam.xml
+#vendor/etc/audio_param/RingbackVolUI_ParamUnitDesc.xml
+#vendor/etc/audio_param/RingbackVol_AudioParam.xml
+#vendor/etc/audio_param/RingbackVol_ParamUnitDesc.xml
+#vendor/etc/audio_param/SmartPa_AudioParam.xml
+#vendor/etc/audio_param/SmartPa_ParamUnitDesc.xml
+#vendor/etc/audio_param/SoundEnhancement_AudioParam.xml
+#vendor/etc/audio_param/SoundEnhancement_ParamUnitDesc.xml
 vendor/etc/audio_param/SpeechAcousticShock_AudioParam.xml
 vendor/etc/audio_param/SpeechAcousticShock_ParamUnitDesc.xml
-vendor/etc/audio_param/SpeechDMNR_AudioParam.xml
-vendor/etc/audio_param/SpeechDMNR_ParamUnitDesc.xml
-vendor/etc/audio_param/SpeechEchoRef_AudioParam.xml
-vendor/etc/audio_param/SpeechEchoRef_ParamUnitDesc.xml
+# TODO(chopin): chopin wins on name (Xiaomi layer audio-xiaomi (same path)), lyriq copy not installed; chopin copy not imported yet
+#vendor/etc/audio_param/SpeechDMNR_AudioParam.xml
+#vendor/etc/audio_param/SpeechDMNR_ParamUnitDesc.xml
+#vendor/etc/audio_param/SpeechEchoRef_AudioParam.xml
+#vendor/etc/audio_param/SpeechEchoRef_ParamUnitDesc.xml
 vendor/etc/audio_param/SpeechGainBoost_AudioParam.xml
 vendor/etc/audio_param/SpeechGainBoost_ParamUnitDesc.xml
-vendor/etc/audio_param/SpeechGeneral_AudioParam.xml
-vendor/etc/audio_param/SpeechGeneral_ParamUnitDesc.xml
-vendor/etc/audio_param/SpeechMagiClarity_AudioParam.xml
-vendor/etc/audio_param/SpeechMagiClarity_ParamUnitDesc.xml
-vendor/etc/audio_param/SpeechNetwork_AudioParam.xml
-vendor/etc/audio_param/SpeechNetwork_ParamUnitDesc.xml
-vendor/etc/audio_param/SpeechUI_AudioParam.xml
-vendor/etc/audio_param/SpeechUI_ParamUnitDesc.xml
-vendor/etc/audio_param/SpeechVolUI_AudioParam.xml
-vendor/etc/audio_param/SpeechVolUI_ParamUnitDesc.xml
-vendor/etc/audio_param/SpeechVol_AudioParam.xml
-vendor/etc/audio_param/SpeechVol_ParamUnitDesc.xml
-vendor/etc/audio_param/Speech_AudioParam.xml
-vendor/etc/audio_param/Speech_ParamTreeView.xml
-vendor/etc/audio_param/Speech_ParamUnitDesc.xml
-vendor/etc/audio_param/USBCall_AudioParam.xml
-vendor/etc/audio_param/USBCall_ParamUnitDesc.xml
-vendor/etc/audio_param/USBDevice_AudioParam.xml
-vendor/etc/audio_param/USBDevice_ParamUnitDesc.xml
-vendor/etc/audio_param/Ultrasound_AudioParam.xml
-vendor/etc/audio_param/Ultrasound_ParamUnitDesc.xml
-vendor/etc/audio_param/UplinkConfiguration_AudioParam.xml
-vendor/etc/audio_param/UplinkConfiguration_ParamUnitDesc.xml
-vendor/etc/audio_param/VoIPDMNR_AudioParam.xml
-vendor/etc/audio_param/VoIPDMNR_ParamUnitDesc.xml
-vendor/etc/audio_param/VoIPGeneral_AudioParam.xml
-vendor/etc/audio_param/VoIPGeneral_ParamUnitDesc.xml
-vendor/etc/audio_param/VoIPUI_AudioParam.xml
-vendor/etc/audio_param/VoIPUI_ParamUnitDesc.xml
-vendor/etc/audio_param/VoIPVolUI_AudioParam.xml
-vendor/etc/audio_param/VoIPVolUI_ParamUnitDesc.xml
-vendor/etc/audio_param/VoIPVol_AudioParam.xml
-vendor/etc/audio_param/VoIPVol_ParamUnitDesc.xml
-vendor/etc/audio_param/VoIP_AudioParam.xml
-vendor/etc/audio_param/VoIP_ParamTreeView.xml
-vendor/etc/audio_param/VoIP_ParamUnitDesc.xml
-vendor/etc/audio_param/VoIPv2DMNR_AudioParam.xml
-vendor/etc/audio_param/VoIPv2DMNR_ParamUnitDesc.xml
+# TODO(chopin): chopin wins on name (Xiaomi layer audio-xiaomi (same path)), lyriq copy not installed; chopin copy not imported yet
+#vendor/etc/audio_param/SpeechGeneral_AudioParam.xml
+#vendor/etc/audio_param/SpeechGeneral_ParamUnitDesc.xml
+#vendor/etc/audio_param/SpeechMagiClarity_AudioParam.xml
+#vendor/etc/audio_param/SpeechMagiClarity_ParamUnitDesc.xml
+#vendor/etc/audio_param/SpeechNetwork_AudioParam.xml
+#vendor/etc/audio_param/SpeechNetwork_ParamUnitDesc.xml
+#vendor/etc/audio_param/SpeechUI_AudioParam.xml
+#vendor/etc/audio_param/SpeechUI_ParamUnitDesc.xml
+#vendor/etc/audio_param/SpeechVolUI_AudioParam.xml
+#vendor/etc/audio_param/SpeechVolUI_ParamUnitDesc.xml
+#vendor/etc/audio_param/SpeechVol_AudioParam.xml
+#vendor/etc/audio_param/SpeechVol_ParamUnitDesc.xml
+#vendor/etc/audio_param/Speech_AudioParam.xml
+#vendor/etc/audio_param/Speech_ParamTreeView.xml
+#vendor/etc/audio_param/Speech_ParamUnitDesc.xml
+#vendor/etc/audio_param/USBCall_AudioParam.xml
+#vendor/etc/audio_param/USBCall_ParamUnitDesc.xml
+#vendor/etc/audio_param/USBDevice_AudioParam.xml
+#vendor/etc/audio_param/USBDevice_ParamUnitDesc.xml
+#vendor/etc/audio_param/Ultrasound_AudioParam.xml
+#vendor/etc/audio_param/Ultrasound_ParamUnitDesc.xml
+#vendor/etc/audio_param/UplinkConfiguration_AudioParam.xml
+#vendor/etc/audio_param/UplinkConfiguration_ParamUnitDesc.xml
+#vendor/etc/audio_param/VoIPDMNR_AudioParam.xml
+#vendor/etc/audio_param/VoIPDMNR_ParamUnitDesc.xml
+#vendor/etc/audio_param/VoIPGeneral_AudioParam.xml
+#vendor/etc/audio_param/VoIPGeneral_ParamUnitDesc.xml
+#vendor/etc/audio_param/VoIPUI_AudioParam.xml
+#vendor/etc/audio_param/VoIPUI_ParamUnitDesc.xml
+#vendor/etc/audio_param/VoIPVolUI_AudioParam.xml
+#vendor/etc/audio_param/VoIPVolUI_ParamUnitDesc.xml
+#vendor/etc/audio_param/VoIPVol_AudioParam.xml
+#vendor/etc/audio_param/VoIPVol_ParamUnitDesc.xml
+#vendor/etc/audio_param/VoIP_AudioParam.xml
+#vendor/etc/audio_param/VoIP_ParamTreeView.xml
+#vendor/etc/audio_param/VoIP_ParamUnitDesc.xml
+#vendor/etc/audio_param/VoIPv2DMNR_AudioParam.xml
+#vendor/etc/audio_param/VoIPv2DMNR_ParamUnitDesc.xml
 vendor/etc/audio_param/VoIPv2GainBoost_AudioParam.xml
 vendor/etc/audio_param/VoIPv2GainBoost_ParamUnitDesc.xml
-vendor/etc/audio_param/VoIPv2General_AudioParam.xml
-vendor/etc/audio_param/VoIPv2General_ParamUnitDesc.xml
-vendor/etc/audio_param/VoIPv2UI_AudioParam.xml
-vendor/etc/audio_param/VoIPv2UI_ParamUnitDesc.xml
-vendor/etc/audio_param/VoIPv2_AudioParam.xml
-vendor/etc/audio_param/VoIPv2_ParamTreeView.xml
-vendor/etc/audio_param/VoIPv2_ParamUnitDesc.xml
+# TODO(chopin): chopin wins on name (Xiaomi layer audio-xiaomi (same path)), lyriq copy not installed; chopin copy not imported yet
+#vendor/etc/audio_param/VoIPv2General_AudioParam.xml
+#vendor/etc/audio_param/VoIPv2General_ParamUnitDesc.xml
+#vendor/etc/audio_param/VoIPv2UI_AudioParam.xml
+#vendor/etc/audio_param/VoIPv2UI_ParamUnitDesc.xml
+#vendor/etc/audio_param/VoIPv2_AudioParam.xml
+#vendor/etc/audio_param/VoIPv2_ParamTreeView.xml
+#vendor/etc/audio_param/VoIPv2_ParamUnitDesc.xml
 vendor/etc/audio_param/VoWCommonSetting_AudioParam.xml
 vendor/etc/audio_param/VoWCommonSetting_ParamUnitDesc.xml
 vendor/etc/audio_param/VoWCompatibilityCode_AudioParam.xml
 vendor/etc/audio_param/VoWCompatibilityCode_ParamUnitDesc.xml
-vendor/etc/audio_param/VoWDspAec_AudioParam.xml
-vendor/etc/audio_param/VoWDspAec_ParamUnitDesc.xml
-vendor/etc/audio_param/VoWEngineFeature_AudioParam.xml
-vendor/etc/audio_param/VoWEngineFeature_ParamUnitDesc.xml
-vendor/etc/audio_param/VoWHwVad_AudioParam.xml
-vendor/etc/audio_param/VoWHwVad_ParamUnitDesc.xml
-vendor/etc/audio_param/VoWMicSetting_AudioParam.xml
-vendor/etc/audio_param/VoWMicSetting_ParamUnitDesc.xml
-vendor/etc/audio_param/VoWVoiceCommand_AudioParam.xml
-vendor/etc/audio_param/VoWVoiceCommand_ParamUnitDesc.xml
-vendor/etc/audio_param/VolumeGainMapUL_AudioParam.xml
-vendor/etc/audio_param/VolumeGainMapUL_ParamUnitDesc.xml
-vendor/etc/audio_param/VolumeGainMap_AudioParam.xml
-vendor/etc/audio_param/VolumeGainMap_ParamUnitDesc.xml
-vendor/etc/audio_param/Volume_AudioParam.xml
-vendor/etc/audio_param/Volume_ParamUnitDesc.xml
+# TODO(chopin): chopin wins on name (Xiaomi layer audio-xiaomi (same path)), lyriq copy not installed; chopin copy not imported yet
+#vendor/etc/audio_param/VoWDspAec_AudioParam.xml
+#vendor/etc/audio_param/VoWDspAec_ParamUnitDesc.xml
+#vendor/etc/audio_param/VoWEngineFeature_AudioParam.xml
+#vendor/etc/audio_param/VoWEngineFeature_ParamUnitDesc.xml
+#vendor/etc/audio_param/VoWHwVad_AudioParam.xml
+#vendor/etc/audio_param/VoWHwVad_ParamUnitDesc.xml
+#vendor/etc/audio_param/VoWMicSetting_AudioParam.xml
+#vendor/etc/audio_param/VoWMicSetting_ParamUnitDesc.xml
+#vendor/etc/audio_param/VoWVoiceCommand_AudioParam.xml
+#vendor/etc/audio_param/VoWVoiceCommand_ParamUnitDesc.xml
+#vendor/etc/audio_param/VolumeGainMapUL_AudioParam.xml
+#vendor/etc/audio_param/VolumeGainMapUL_ParamUnitDesc.xml
+#vendor/etc/audio_param/VolumeGainMap_AudioParam.xml
+#vendor/etc/audio_param/VolumeGainMap_ParamUnitDesc.xml
+#vendor/etc/audio_param/Volume_AudioParam.xml
+#vendor/etc/audio_param/Volume_ParamUnitDesc.xml
 vendor/etc/aurisys_config.xml
-vendor/etc/aurisys_config_hifi3.xml
+# TODO(chopin): chopin wins on name (Xiaomi layer audio-xiaomi (same path)), lyriq copy not installed; chopin copy not imported yet
+#vendor/etc/aurisys_config_hifi3.xml
 vendor/etc/aurisys_config_hifi3_B100.xml
 vendor/etc/aurisys_config_rv.xml
 vendor/etc/smartpa_param/AW_DSP.bin
@@ -535,7 +544,8 @@ vendor/lib64/libapu_mdw_batch.so
 vendor/lib64/libapusys.so
 vendor/lib64/libarcsoft_portrait_distortion_correction.so
 vendor/lib64/libarcsoft_portrait_super_night_se_raw.so
-vendor/lib64/libarcsoft_super_night_raw.so
+# TODO(chopin): chopin wins on name (Xiaomi layer camera-miui (same path)), lyriq copy not installed; chopin copy not imported yet
+#vendor/lib64/libarcsoft_super_night_raw.so
 vendor/lib64/libarcsoft_super_night_raw_bin.so
 vendor/lib64/libarcsoft_super_night_se_raw.so
 vendor/lib64/libcam.afhal.so
@@ -617,7 +627,8 @@ vendor/lib64/libjpeg-alpha-oal_vendor.so
 vendor/lib64/libjpeg-alpha_vendor.so
 vendor/lib64/liblpcnr.so
 vendor/lib64/libmfllcore.so
-vendor/lib64/libmpbase.so
+# TODO(chopin): chopin wins on name (Xiaomi layer camera-miui (same path)), lyriq copy not installed; chopin copy not imported yet
+#vendor/lib64/libmpbase.so
 vendor/lib64/libmsnr.so
 vendor/lib64/libmtkcam.atmseventmgr.so
 vendor/lib64/libmtkcam.debugwrapper.so
@@ -695,7 +706,8 @@ vendor/lib64/libneuron_wrapper.so
 vendor/lib64/libsdrparser.so
 vendor/lib64/libstereoinfoaccessor_vsdof.so
 vendor/lib64/libudf.so
-vendor/lib64/libvidhance.so
+# TODO(chopin): chopin wins on name (Xiaomi layer camera-miui (same path)), lyriq copy not installed; chopin copy not imported yet
+#vendor/lib64/libvidhance.so
 vendor/lib64/mot_lyriq_hi1336_mipi_raw_IdxMgr.so
 vendor/lib64/mot_lyriq_hi1336_mipi_raw_row_IdxMgr.so
 vendor/lib64/mot_lyriq_hi1336_mipi_raw_row_tuning.so
@@ -732,7 +744,8 @@ vendor/lib64/vendor.mediatek.hardware.power@2.0.so
 # Camera configs
 vendor/etc/arcsoft_calibration_u_dc.bin
 vendor/etc/camera/vidhance.lic
-vendor/etc/camera/vidhance_calibration
+# TODO(chopin): chopin wins on name (Xiaomi layer camera-tuning (same path)), lyriq copy not installed; chopin copy not imported yet
+#vendor/etc/camera/vidhance_calibration
 vendor/etc/dual_golden_wide.bin
 vendor/etc/jiigan/jiigan_model.data
 vendor/etc/tetras/portrait_repair_composite.model
@@ -742,10 +755,11 @@ vendor/etc/vhw.xml
 vendor/firmware/lib3a.ccu
 
 # Charger firmware
-vendor/firmware/cps4038.bin
-vendor/firmware/mm8013c_fw.hex
-vendor/firmware/mm8013c_parameter_0101.hex
-vendor/firmware/mm8013c_parameter_0103.hex
+# TODO(chopin): Moto-only (powershare), not installed in vendor/motorola/lyriq-chopin
+#vendor/firmware/cps4038.bin
+#vendor/firmware/mm8013c_fw.hex
+#vendor/firmware/mm8013c_parameter_0101.hex
+#vendor/firmware/mm8013c_parameter_0103.hex
 
 # Connectivity
 vendor/bin/conninfra_loader
@@ -770,7 +784,8 @@ vendor/bin/hw/vendor.mediatek.hardware.mmlpq@V1-service
 vendor/bin/hw/vendor.mediatek.hardware.pq_aidl-service
 vendor/etc/cust_color_0.xml
 vendor/etc/cust_color_1.xml
-vendor/etc/cust_silky_brightness.xml
+# TODO(chopin): chopin wins on name (Xiaomi layer display-mi (same path)), lyriq copy not installed; chopin copy not imported yet
+#vendor/etc/cust_silky_brightness.xml
 vendor/etc/gralloc/cam.xml
 vendor/etc/gralloc/dpu.xml
 vendor/etc/gralloc/dpu_aeu.xml
@@ -780,7 +795,8 @@ vendor/etc/init/android.hardware.graphics.allocator-V2-service-mediatek.rc
 vendor/etc/init/android.hardware.graphics.composer@3.3-service.rc
 vendor/etc/init/arm.mali.platform-mediatek.rc
 vendor/etc/init/gpuserv-default.rc
-vendor/etc/init/init.touch.rc
+# TODO(chopin): Moto-only (Moto touch), not installed in vendor/motorola/lyriq-chopin
+#vendor/etc/init/init.touch.rc
 vendor/etc/init/vendor.mediatek.hardware.pq_aidl-service.rc
 vendor/etc/mali_platform.config
 vendor/etc/pq_flag.xml
@@ -844,12 +860,13 @@ vendor/lib64/vendor.mediatek.hardware.pq_aidl-V4-ndk.so
 vendor/lib64/vendor.mediatek.hardware.pq_aidl-V7-ndk.so
 
 # Display (Firmware)
-vendor/firmware/boe_goodix_cfg_group.bin
-vendor/firmware/boe_goodix_firmware.bin
-vendor/firmware/boe_goodix_test_limits_255.csv
-vendor/firmware/tm_goodix_cfg_group.bin
-vendor/firmware/tm_goodix_firmware.bin
-vendor/firmware/tm_goodix_test_limits_255.csv
+# TODO(chopin): Moto-only (Moto touch), not installed in vendor/motorola/lyriq-chopin
+#vendor/firmware/boe_goodix_cfg_group.bin
+#vendor/firmware/boe_goodix_firmware.bin
+#vendor/firmware/boe_goodix_test_limits_255.csv
+#vendor/firmware/tm_goodix_cfg_group.bin
+#vendor/firmware/tm_goodix_firmware.bin
+#vendor/firmware/tm_goodix_test_limits_255.csv
 
 # DRM (Widevine)
 vendor/apex/com.google.android.widevine.nonupdatable.apex
@@ -869,10 +886,11 @@ product/etc/felica/mfs.cfg
 product/priv-app/MobileFeliCaClient/MobileFeliCaClient.apk;PRESIGNED
 
 # Fingerprint
-vendor/lib64/com.motorola.hardware.display.panel-V1-ndk.so
-vendor/lib64/com.motorola.hardware.display.panel@1.0.so
-vendor/lib64/hw/fingerprint.goodix.default.so
-vendor/lib64/libgf_hal.so
+# TODO(chopin): Moto-only (Moto FP/UDFPS), not installed in vendor/motorola/lyriq-chopin
+#vendor/lib64/com.motorola.hardware.display.panel-V1-ndk.so
+#vendor/lib64/com.motorola.hardware.display.panel@1.0.so
+#vendor/lib64/hw/fingerprint.goodix.default.so
+#vendor/lib64/libgf_hal.so
 
 # Gatekeeper
 # TODO(P7/TEE): lyriq Trustonic, disabled for chopin (Microtrust, chopin-proprietary-files.txt)
@@ -1021,17 +1039,18 @@ vendor/lib64/libformatter.so:vendor/lib64/libformatter-mtk.so;FIX_SONAME
 vendor/lib64/mt6893/libmtk_drvb.so;SYMLINK=vendor/lib64/libmtk_drvb.so
 
 # Motorola (scripts)
-vendor/bin/hardware_revisions.sh
-vendor/bin/init.oem.hw.sh
-vendor/bin/init.mmi.attest_model.sh
-vendor/bin/init.mmi.backup.trustlet.sh
-vendor/bin/init.mmi.block_perm.sh
-vendor/bin/init.mmi.boot.sh
-vendor/bin/init.mmi.shutdown.sh
-vendor/bin/init.mmi.touch.sh
-vendor/bin/motobox;SYMLINK=vendor/bin/expat
-vendor/etc/init/hw/init.mmi.backup.trustlet.rc
-vendor/etc/init/vendor.mmi.carrier.rc
+# TODO(chopin): Moto-only (mmi), not installed in vendor/motorola/lyriq-chopin
+#vendor/bin/hardware_revisions.sh
+#vendor/bin/init.oem.hw.sh
+#vendor/bin/init.mmi.attest_model.sh
+#vendor/bin/init.mmi.backup.trustlet.sh
+#vendor/bin/init.mmi.block_perm.sh
+#vendor/bin/init.mmi.boot.sh
+#vendor/bin/init.mmi.shutdown.sh
+#vendor/bin/init.mmi.touch.sh
+#vendor/bin/motobox;SYMLINK=vendor/bin/expat
+#vendor/etc/init/hw/init.mmi.backup.trustlet.rc
+#vendor/etc/init/vendor.mmi.carrier.rc
 
 # MMAgent
 vendor/bin/hw/vendor.mediatek.hardware.mmagent-service
@@ -1133,22 +1152,25 @@ vendor/lib64/vendor.mediatek.hardware.apuware.utils-V1-ndk.so;MODULE_SUFFIX=_ven
 vendor/lib64/vendor.mediatek.hardware.apuware.xrp-V1-ndk.so;MODULE_SUFFIX=_vendor
 
 # NFC
-vendor/bin/nxpnfcinfo
-vendor/etc/init/init.lyriq.nfc.conf.rc
-vendor/etc/init/init.lyriq.nfc.rc
-vendor/etc/init/init.lyriq.se.rc
-vendor/lib64/ese_teq1_nxp_snxxx.so
+# TODO(chopin): Moto-only (NXP NFC/SE), not installed in vendor/motorola/lyriq-chopin
+#vendor/bin/nxpnfcinfo
+#vendor/etc/init/init.lyriq.nfc.conf.rc
+#vendor/etc/init/init.lyriq.nfc.rc
+#vendor/etc/init/init.lyriq.se.rc
+#vendor/lib64/ese_teq1_nxp_snxxx.so
 vendor/lib64/libnxp_extamp_intf.so
-vendor/lib64/libpn560_fw.so
-vendor/lib64/libsn220u_fw.so
+# TODO(chopin): Moto-only (NXP NFC/SE), not installed in vendor/motorola/lyriq-chopin
+#vendor/lib64/libpn560_fw.so
+#vendor/lib64/libsn220u_fw.so
 
 # NFC (configs)
-vendor/etc/libese-nxp.conf
-vendor/etc/libnfc-nci.conf
-vendor/etc/libnfc-nxp-PN560.conf
-vendor/etc/libnfc-nxp-SN220E.conf
-vendor/etc/libnfc-nxp-SN220P.conf
-vendor/etc/libnfc-nxp.conf
+# TODO(chopin): Moto-only (NXP NFC/SE), not installed in vendor/motorola/lyriq-chopin
+#vendor/etc/libese-nxp.conf
+#vendor/etc/libnfc-nci.conf
+#vendor/etc/libnfc-nxp-PN560.conf
+#vendor/etc/libnfc-nxp-SN220E.conf
+#vendor/etc/libnfc-nxp-SN220P.conf
+#vendor/etc/libnfc-nxp.conf
 
 # NVRAM
 vendor/bin/hw/vendor.mediatek.hardware.nvram-service
@@ -1262,7 +1284,8 @@ vendor/lib64/libhfmanagerwrapper.so
 #vendor/lib64/libhwm.so
 #vendor/lib64/libksensor.so
 #vendor/lib64/libsensor_custom.so
-vendor/lib64/sensors.moto.so
+# TODO(chopin): Moto-only (Moto sensors subhal), not installed in vendor/motorola/lyriq-chopin
+#vendor/lib64/sensors.moto.so
 
 # TEE
 # TODO(P7/TEE): lyriq Trustonic, disabled for chopin (Microtrust, chopin-proprietary-files.txt)
