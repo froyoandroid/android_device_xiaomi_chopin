@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  chopin (POCO X3 GT) on the lyriq 6.6 base, LineageOS lineage-24.0.
+  Copy to .repo/local_manifests/chopin.xml. Remote "private" (ssh://git@github.com) is defined in
+  LineageOS android default.xml; every repo below is a private froyoandroid repo, branch lyriq-6.6.
+  The lyriq-style lineage.dependencies cannot be used for them: vendor/lineage roomservice.py always
+  fetches "LineageOS/<repository>" from the github remote.
+  hardware/mediatek and device/mediatek/sepolicy_vndr are not in the LineageOS core manifest; the froyo
+  forks replace LineageOS android_hardware_mediatek / android_device_mediatek_sepolicy_vndr here.
+  hardware/lineage/compat (libtinyxml2-v34, lib*_shim) and system/media / external/tinyalsa_new
+  (libalsautilsv2, libtinyalsav2) come from the core manifest.
+  The kernel manifest (android_kernel_xiaomi_chopin_manifest) is separate and not listed here.
+  Hark 2026-12-06, UNCOMPILED / not synced (no repo sync on the VPS).
+-->
+<manifest>
+  <project path="device/xiaomi/chopin" name="froyoandroid/android_device_xiaomi_chopin" remote="private" revision="lyriq-6.6" />
+  <project path="device/xiaomi/chopin-kernels" name="froyoandroid/android_device_xiaomi_chopin-kernels" remote="private" revision="lyriq-6.6" />
+  <project path="vendor/motorola/lyriq-chopin" name="froyoandroid/android_vendor_motorola_lyriq-chopin-private" remote="private" revision="lyriq-6.6" />
+  <project path="vendor/xiaomi/chopin" name="froyoandroid/android_vendor_xiaomi_chopin" remote="private" revision="lyriq-6.6" />
+  <project path="hardware/mediatek" name="froyoandroid/android_hardware_mediatek" remote="private" revision="lyriq-6.6" />
+  <project path="device/mediatek/sepolicy_vndr" name="froyoandroid/android_device_mediatek_sepolicy_vndr" remote="private" revision="lyriq-6.6" />
+</manifest>

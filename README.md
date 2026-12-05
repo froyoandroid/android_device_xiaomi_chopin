@@ -13,6 +13,12 @@ AOSP Device Tree for POCO X3 GT (chopin), based on the Motorola Edge 40 (lyriq) 
 | Camera (Back)(Main)     | 50 MP, f/1.4, (wide), 1/1.55", 1.0µm, multi-directional PDAF, OIS                                                                                 |
 | Camera (Front)          | 32 MP, f/2.4, (wide), 0.7µm                                                                                                                          |
 
+## Sources (lyriq-6.6 line)
+Repo list for the build: local_manifests/chopin.xml (copy it to .repo/local_manifests/). hardware/mediatek
+is the froyoandroid fork on lyriq-6.6 (LineageOS android_hardware_mediatek parts the lyriq blobs and this
+tree need were ported verbatim on 2026-12-06), not LineageOS's own; there is no lineage.dependencies on
+purpose (roomservice only fetches LineageOS repos). UNCOMPILED.
+
 ## Device picture
 ![chopin](https://fdn2.gsmarena.com/vv/pics/motorola/motorola-edge40-5.jpg)
 
