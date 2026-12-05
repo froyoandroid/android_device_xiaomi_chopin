@@ -55,6 +55,7 @@ vendor/etc/misound_res_spk.bin
 vendor/bin/batterysecret
 
 # Camera
+# ION-only on 6.12: replace with lyriq vendor/bin/hw/camerahalserver (sha1 10afd2e110de). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/bin/hw/camerahalserver
 vendor/bin/lib3a.ccu.ddr
 vendor/bin/lib3a.ccu.dm
@@ -65,6 +66,7 @@ vendor/lib64/hw/android.hardware.camera.provider@2.6-impl-mediatek.so
 vendor/lib64/hw/vendor.mediatek.hardware.camera.atms@1.0-impl.so
 vendor/lib64/hw/vendor.mediatek.hardware.camera.bgservice@1.1-impl.so
 vendor/lib64/hw/vendor.mediatek.hardware.camera.isphal@1.0-impl.so
+# ION-only on 6.12: no lyriq equivalent (MIUI camera algo, frye question). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/hw/vendor.mediatek.hardware.camera.lomoeffect@1.0-impl.so
 vendor/lib64/mtkcam/libmtkcam_streaminfo_plugin-p1stt.so
 vendor/lib64/com.xiaomi.plugin.capbokeh.so
@@ -75,17 +77,21 @@ vendor/lib64/com.xiaomi.plugin.ldc.so
 vendor/lib64/com.xiaomi.plugin.memcpy.so
 vendor/lib64/com.xiaomi.plugin.miaideblur.so
 vendor/lib64/com.xiaomi.plugin.miaihdr.so
+# ION-only on 6.12: no lyriq equivalent (MIUI camera algo, frye question). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/com.xiaomi.plugin.miaiie.so
 vendor/lib64/com.xiaomi.plugin.mibokeh.so
 vendor/lib64/com.xiaomi.plugin.mifragment.so
 vendor/lib64/com.xiaomi.plugin.misegment.so
+# ION-only on 6.12: no lyriq equivalent (MIUI camera algo, frye question). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/com.xiaomi.plugin.rawsuperlight.so
+# ION-only on 6.12: no lyriq equivalent (MIUI camera algo, frye question). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/com.xiaomi.plugin.skinbeautifier.so
 vendor/lib64/com.xiaomi.plugin.sr.so
 vendor/lib64/com.xiaomi.plugin.superlowlight.so
 vendor/lib64/com.xiaomi.plugin.supernight.so
 vendor/lib64/com.xiaomi.plugin.swflip.so
 vendor/lib64/com.xiaomi.plugin.tetrassr.so
+# ION-only on 6.12: no lyriq equivalent (MIUI camera algo, frye question). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/com.xiaomi.plugin.uwfusion.so
 vendor/lib64/gc02m1sunny_mipi_raw_IdxMgr.so
 vendor/lib64/gc02m1sunny_mipi_raw_tuning.so
@@ -102,6 +108,7 @@ vendor/lib64/lib3a.af.so
 vendor/lib64/lib3a.aishutter.models.so
 vendor/lib64/lib3a.alsflicker.so
 vendor/lib64/lib3a.awb.core.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/lib3a.ccudrv.so (sha1 47e1f544e606). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/lib3a.ccudrv.so
 vendor/lib64/lib3a.ccuif.so
 vendor/lib64/lib3a.custom.ae.so
@@ -455,8 +462,10 @@ vendor/lib64/libSonyIMX386PdafLibrary.so
 vendor/lib64/libSonyIMX386PdafLibraryWrapper.so
 vendor/lib64/libSonyIMX519PdafLibrary.so
 vendor/lib64/libSonyIMX519PdafLibraryWrapper.so
+# ION-only on 6.12: no lyriq equivalent (MIUI camera algo, frye question). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libSuperSensor.so
 vendor/lib64/libSuperSensorCPU.so
+# ION-only on 6.12: no lyriq equivalent (MIUI camera algo, frye question). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libSuperSensorProcessor.so
 vendor/lib64/lib_bsscore.so
 vendor/lib64/lib_sr_models.so
@@ -485,7 +494,9 @@ vendor/lib64/libarcsoft_high_dynamic_range.so
 vendor/lib64/libarcsoft_low_light_hdr.so
 vendor/lib64/libarcsoft_portrait_lighting.so
 vendor/lib64/libarcsoft_portrait_lighting_c.so
+# ION-only on 6.12: no lyriq equivalent (MIUI ArcSoft super night (APU); no lyriq equivalent; camera Q8). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libarcsoft_sn_mtk_apu.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/libarcsoft_super_night_raw.so (sha1 b652c53c9d28). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libarcsoft_super_night_raw.so;DISABLE_CHECKELF
 vendor/lib64/libarcsoft_supernight.so
 vendor/lib64/libbeauty_face_interface.so
@@ -504,6 +515,7 @@ vendor/lib64/libcam.hal3a.v3.fsmgr.so
 vendor/lib64/libcam.hal3a.v3.lscMgr.so
 vendor/lib64/libcam.hal3a.v3.lsctbl.50.so
 vendor/lib64/libcam.hal3a.v3.nvram.50.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/libcam.hal3a.v3.platform.so (sha1 3c95e4d2ada6). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libcam.hal3a.v3.platform.so
 vendor/lib64/libcam.hal3a.v3.resultpool.so
 vendor/lib64/libcam.hal3a.v3.so
@@ -542,7 +554,9 @@ vendor/lib64/libcamalgo.utility.so
 vendor/lib64/libcamalgo.vaidepth.so
 vendor/lib64/libcamalgo.vsf.so
 vendor/lib64/libcamalgo.warp.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/libmtkcam_imem.so (sha1 ac4eb14a29f4); candidate only (UNVERIFIED): lyriq imem lib has dma-heap path; whole camera stack swap. TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libcamdrv_imem.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/libcamdrv_isp.so (sha1 f3b30c567dc3). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libcamdrv_isp.so
 vendor/lib64/libcamdrv_tuning_mgr.so
 vendor/lib64/libcamdrv_twin.so
@@ -551,6 +565,7 @@ vendor/lib64/libcameracustom.eis.so
 vendor/lib64/libcameracustom.so
 vendor/lib64/libcom.xiaomi.pluginutils.so
 vendor/lib64/libdip_drv.so
+# ION-only on 6.12: replace with lyriq vendor/lib64/libmtkcam_imem.so (sha1 ac4eb14a29f4); candidate only (UNVERIFIED): see libcamdrv_imem. TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libdip_imem.so
 vendor/lib64/libdip_postproc.so
 vendor/lib64/libdualcam_optical_zoom_control.so
@@ -575,11 +590,15 @@ vendor/lib64/liblpcnr.so
 vendor/lib64/libmfllcore.so
 vendor/lib64/libmiai_deblur.so
 vendor/lib64/libmiai_portraitsupernight.so
+# ION-only on 6.12: no lyriq equivalent (MIUI camera algo, frye question). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libmialgo_ie_capture.so
 vendor/lib64/libmialgo_sd.so
 vendor/lib64/libmialgo_utils.so
+# ION-only on 6.12: no lyriq equivalent (MIUI camera algo, frye question). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libmialgo_video_enhance.so
+# ION-only on 6.12: no lyriq equivalent (MIUI camera algo, frye question). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libmialgoengine.so;DISABLE_CHECKELF
+# ION-only on 6.12: no lyriq equivalent (MIUI camera algo, frye question). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libmialgoengine2.so
 vendor/lib64/libmibokeh_845_video.so
 vendor/lib64/libmibokeh_mt6873.so
@@ -668,6 +687,7 @@ vendor/lib64/libvidhance_ldc.so
 vendor/lib64/libvidhance_stabilizer.so
 vendor/lib64/libvidhance_super_stabilization.so
 vendor/lib64/libwa_opticalzoom_fusion.so
+# ION-only on 6.12: no lyriq equivalent (MIUI camera algo, frye question). TODO(ion-lyriq) see docs/2026-12-05-ion-lyriq-blob-map.md
 vendor/lib64/libxmi_high_dynamic_range.so
 vendor/lib64/ov16a1qofilm_mipi_raw_IdxMgr.so
 vendor/lib64/ov16a1qofilm_mipi_raw_tuning.so
