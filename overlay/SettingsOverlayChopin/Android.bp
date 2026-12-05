@@ -4,8 +4,8 @@
 //
 
 runtime_resource_overlay {
-    name: "SystemUIOverlayLyriq",
-    theme: "SystemUIOverlay",
+    name: "SettingsOverlayChopin",
+    theme: "SettingsOverlay",
     certificate: "platform",
     product_specific: true,
 }

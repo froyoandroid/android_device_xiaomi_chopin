@@ -1,4 +1,4 @@
-AOSP Device Tree for Motorola Edge 40 (lyriq)
+AOSP Device Tree for POCO X3 GT (chopin), based on the Motorola Edge 40 (lyriq) tree
 
 | Basic                   | Spec Sheet                                                                                                                     |
 | -----------------------:|:------------------------------------------------------------------------------------------------------------------------------ |
@@ -14,7 +14,7 @@ AOSP Device Tree for Motorola Edge 40 (lyriq)
 | Camera (Front)          | 32 MP, f/2.4, (wide), 0.7µm                                                                                                                          |
 
 ## Device picture
-![lyriq](https://fdn2.gsmarena.com/vv/pics/motorola/motorola-edge40-5.jpg)
+![chopin](https://fdn2.gsmarena.com/vv/pics/motorola/motorola-edge40-5.jpg)
 
 ```
 #

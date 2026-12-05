@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/motorola/lyriq
+DEVICE_PATH := device/xiaomi/chopin
 
 # Enforce generic ramdisk allow list
 $(call inherit-product, $(SRC_TARGET_DIR)/product/generic_ramdisk.mk)
@@ -209,7 +209,7 @@ PRODUCT_COPY_FILES += \
 
 # MotoActions
 PRODUCT_PACKAGES += \
-    MotoActionsLyriq
+    MotoActionsChopin
 
 # NFC
 PRODUCT_PACKAGES += \
@@ -238,16 +238,16 @@ PRODUCT_COPY_FILES += \
 $(call inherit-product, hardware/mediatek/overlay/mssi.mk)
 
 PRODUCT_PACKAGES += \
-    CarrierConfigOverlayLyriq \
-    FrameworkOverlayLyriq \
-    SettingsOverlayLyriq \
-    SystemUIOverlayLyriq \
+    CarrierConfigOverlayChopin \
+    FrameworkOverlayChopin \
+    SettingsOverlayChopin \
+    SystemUIOverlayChopin \
     Launcher3DeviceOverlay \
-    EuiccOverlayLyriq \
-    NfcOverlayLyriq
+    EuiccOverlayChopin \
+    NfcOverlayChopin
 
 PRODUCT_PACKAGES += \
-    LineageApertureOverlayLyriq
+    LineageApertureOverlayChopin
 
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
@@ -302,7 +302,7 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors-service.multihal \
     android.hardware.sensors@2.0-subhal-impl-1.0 \
     sensors.dynamic_sensor_hal \
-    sensors.lyriq
+    sensors.chopin
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf \
@@ -371,4 +371,4 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.wifi.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.wifi.xml
 
 # Inherit the proprietary files
-$(call inherit-product, vendor/motorola/lyriq/lyriq-vendor.mk)
+$(call inherit-product, vendor/motorola/lyriq-chopin/lyriq-chopin-vendor.mk)

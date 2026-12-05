@@ -4,7 +4,7 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
-DEVICE_PATH := device/motorola/lyriq
+DEVICE_PATH := device/xiaomi/chopin
 KERNEL_PATH := $(DEVICE_PATH)-kernels
 
 # A/B
@@ -30,7 +30,7 @@ TARGET_CPU_ABI2 :=
 TARGET_CPU_VARIANT := cortex-a76
 
 # Bootloader
-TARGET_BOOTLOADER_BOARD_NAME := lyriq
+TARGET_BOOTLOADER_BOARD_NAME := chopin
 TARGET_NO_BOOTLOADER := true
 
 # Display
@@ -66,6 +66,9 @@ BOARD_KERNEL_CMDLINE += androidboot.bootdevice=11270000.ufshci
 
 TARGET_KERNEL_DEVICE := mgk_64_k66
 TARGET_KERNEL_DIR := $(KERNEL_PATH)/6.6
+# TODO(P6): lyriq kernel platform source name; the chopin kernel manifest
+# (android_kernel_xiaomi_chopin_manifest) still has the lyriq layout. Unchanged
+# until the chopin kernel build is wired (UNVERIFIED which tool reads it).
 TARGET_KERNEL_PLATFORM_SOURCE := motorola_lyriq
 TARGET_PROVIDES_STATIC_MODULE_LISTS := true
 
@@ -211,4 +214,4 @@ WIFI_HAL_INTERFACE_COMBINATIONS += ,{{{STA}, 1}, {{NAN}, 1}}
 WIFI_HIDL_UNIFIED_SUPPLICANT_SERVICE_RC_ENTRY := true
 
 # Inherit the proprietary files
-include vendor/motorola/lyriq/BoardConfigVendor.mk
+include vendor/motorola/lyriq-chopin/BoardConfigVendor.mk

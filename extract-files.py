@@ -21,7 +21,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'device/motorola/lyriq',
+    'device/xiaomi/chopin',
     'hardware/mediatek',
     'hardware/mediatek/libmtkperf_client',
     'hardware/mediatek/libion_mtk',
@@ -141,9 +141,12 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('vendor.mediatek.hardware.bluetooth.audio-V1-ndk.so', 'vendor.mediatek.hardware.bluetooth.audio-V3-ndk.so'),
 }  # fmt: skip
 
+# Generates vendor/motorola/lyriq-chopin (froyoandroid/android_vendor_motorola_lyriq-chopin-private)
+# from the chopin dump; the device dir is device/xiaomi/chopin.
 module = ExtractUtilsModule(
-    'lyriq',
+    'lyriq-chopin',
     'motorola',
+    device_rel_path='device/xiaomi/chopin',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
