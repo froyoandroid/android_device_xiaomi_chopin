@@ -130,12 +130,9 @@ PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
 
 # Fingerprint
-PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint-service.motorola \
-    libudfpshandler
-
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml
+# TODO(X2, device-layer map section 5): chopin FPC1022/Goodix side-mounted FP
+# HAL (MIUI FP HAL + TA) after the TEE unit. The Moto UDFPS HAL
+# (fingerprint/, udfps/) was removed (Hark decision 2026-12-05).
 
 # GNSS
 PRODUCT_COPY_FILES += \
@@ -165,8 +162,6 @@ PRODUCT_PACKAGES += \
     init.connectivity.rc \
     init.connectivity.common.rc \
     init_conninfra.rc \
-    init.mmi.rc \
-    init.mmi.overlay.rc \
     init.recovery.mt6893.rc \
     init.mt6893.usb.rc \
     init.mt6893.rc \
@@ -207,32 +202,10 @@ PRODUCT_VENDOR_LINKER_CONFIG_FRAGMENTS += \
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(DEVICE_PATH)/configs/media,$(TARGET_COPY_OUT_VENDOR)/etc)
 
-# MotoActions
-PRODUCT_PACKAGES += \
-    MotoActionsChopin
-
 # NFC
-PRODUCT_PACKAGES += \
-    android.hardware.nfc-service.nxp \
-    android.hardware.secure_element-service.nxp
-
-PRODUCT_PACKAGES += \
-    com.android.nfc_extras \
-    libchrome.vendor \
-    Tag
-
-PRODUCT_COPY_FILES += \
-    frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
-    frameworks/native/data/etc/android.hardware.nfc.hcef.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hcef.xml \
-    frameworks/native/data/etc/android.hardware.nfc.uicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.uicc.xml \
-    frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml
-
-DEVICE_NFC_SKUS := de
-
-PRODUCT_COPY_FILES += \
-    $(foreach DEVICE_NFC_SKU, $(DEVICE_NFC_SKUS), \
-    frameworks/native/data/etc/android.hardware.nfc.ese.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_$(DEVICE_NFC_SKU)/android.hardware.nfc.ese.xml \
-    frameworks/native/data/etc/android.hardware.se.omapi.ese.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_$(DEVICE_NFC_SKU)/android.hardware.se.omapi.ese.xml)
+# TODO(X1): ST21NFC + ST54 eSE (chopin) HALs and permissions. The lyriq NXP
+# NFC/SE services, SKU de eSE permissions and NFC permission files were
+# removed (Hark decision 2026-12-05).
 
 # Overlays
 $(call inherit-product, hardware/mediatek/overlay/mssi.mk)
@@ -243,8 +216,7 @@ PRODUCT_PACKAGES += \
     SettingsOverlayChopin \
     SystemUIOverlayChopin \
     Launcher3DeviceOverlay \
-    EuiccOverlayChopin \
-    NfcOverlayChopin
+    EuiccOverlayChopin
 
 PRODUCT_PACKAGES += \
     LineageApertureOverlayChopin
@@ -271,12 +243,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
-# Powershare
-PRODUCT_PACKAGES += \
-    vendor.lineage.powershare-service.default
-
-$(call soong_config_set,lineage_powershare,powershare_path,/sys/class/power_supply/wireless/device/tx_mode)
-
 # Properties
 include hardware/mediatek/configs/properties/vendor_logtag.mk
 
@@ -301,8 +267,9 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.multihal \
     android.hardware.sensors@2.0-subhal-impl-1.0 \
-    sensors.dynamic_sensor_hal \
-    sensors.chopin
+    sensors.dynamic_sensor_hal
+# TODO(X1): chopin sensor sub-HAL (xiaomi-multihal / stock SCP sensor list);
+# the Moto sensors.chopin sub-HAL (sensors/) was removed (Hark decision 2026-12-05).
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/hals.conf:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/hals.conf \
@@ -321,7 +288,6 @@ PRODUCT_SHIPPING_API_LEVEL := 35
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(DEVICE_PATH) \
-    hardware/motorola \
     hardware/mediatek/libmtkperf_client \
     hardware/mediatek/libion_mtk \
     hardware/mediatek \
@@ -337,10 +303,8 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
 
 # Touch
-PRODUCT_PACKAGES += \
-    vendor.lineage.touch-service.motorola
-
-$(call soong_config_set, MOTOROLA_TOUCH, HIGH_TOUCH_POLLING_PATH, /sys/class/touchscreen/primary/interpolation)
+# TODO(P3/X1): xiaomi_touch (/dev/xiaomi-touch) + touch HAL; the Moto
+# touch HAL (vendor.lineage.touch-service.motorola) was removed.
 
 # USB
 PRODUCT_PACKAGES += \

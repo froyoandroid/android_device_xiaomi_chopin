@@ -88,24 +88,10 @@ BOARD_SYSTEM_KERNEL_MODULES := $(addprefix $(BOARD_KERNEL_MODULE_DIR)/,$(BOARD_S
 BOARD_VENDOR_KERNEL_MODULES := $(addprefix $(BOARD_KERNEL_MODULE_DIR)/,$(BOARD_VENDOR_KERNEL_MODULES_LOAD))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES := $(addprefix $(BOARD_KERNEL_MODULE_DIR)/,$(ALL_VENDOR_RAMDISK_MODULES))
 
-BOARD_VENDOR_KERNEL_MODULES += \
-    $(BOARD_KERNEL_MODULE_DIR)/aw862x_v.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/bq25980_mmi.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/cps_wls_charger_4038.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/goodix_brl_u_mmi.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/goodix_fod_mmi_u.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/mm8013c_battery.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/mmi_info.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/mmi_relay.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/moto_chg_tcmd.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/moto_wlc_alg.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/nxp_ese.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/nxp_i2c.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/qpnp_adaptive_charge.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/sensors_class.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/sx937x_sar.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/touchscreen_u_mmi.ko \
-    $(BOARD_KERNEL_MODULE_DIR)/utags.ko
+# The lyriq Moto-only vendor modules (aw862x_v, bq25980_mmi, cps_wls_charger_4038,
+# goodix_*_mmi, mm8013c_battery, mmi_*, moto_*, nxp_*, qpnp_adaptive_charge,
+# sensors_class, sx937x_sar, touchscreen_u_mmi, utags) were removed.
+# TODO(P5): chopin modules come only from the chopin-kernels 6.6/ lists.
 
 BOARD_MKBOOTIMG_ARGS += \
     --dtb_offset $(BOARD_TAGS_OFFSET) \
@@ -165,19 +151,14 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
 
 # SKU
-ODM_MANIFEST_SKUS += b d bn de dn
-ODM_MANIFEST_B_FILES := $(DEVICE_PATH)/sku/manifest_b.xml
-ODM_MANIFEST_D_FILES := $(DEVICE_PATH)/sku/manifest_d.xml
-ODM_MANIFEST_BN_FILES := $(DEVICE_PATH)/sku/manifest_bn.xml
-ODM_MANIFEST_DE_FILES := $(DEVICE_PATH)/sku/manifest_de.xml
-ODM_MANIFEST_DN_FILES := $(DEVICE_PATH)/sku/manifest_dn.xml
+# The lyriq ODM SKU manifests (sku/, radio slot overrides b/d/bn/de/dn) were
+# removed. TODO(radio): chopin SIM/SKU handling (stock ro.boot.hwc / sku props).
 
 # VINTF
 DEVICE_MANIFEST_FILE += $(DEVICE_PATH)/manifest.xml
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/compatibility_matrix.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
     $(DEVICE_PATH)/framework_compatibility_matrix.xml \
-    hardware/motorola/vintf/device_framework_matrix.xml \
     hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml
 
 # Verified Boot
