@@ -70,3 +70,39 @@ vendor/lib64/hw/sensors.mt6893.so
 #vendor/lib64/libhfmanager.so
 vendor/lib64/libksensor.so
 vendor/lib64/libsensor_custom.so
+
+# Xiaomi Microtrust (isee) services, ro.boot.tee_type=2 variants only (Hark decision 2026-12-06, frye 00:45 "do mlipayd and
+# microtrust service"): mlipay 1.1, mtdservice 1.2, tidaservice 1.1, vsimapp 1.0, mfidoca 1.0 and the Microtrust soter HAL.
+# Their TAs (14498ace fido, 3d08821c vsim, 86f623f6 mt, e5140b33 tida, d78d338b wechat/soter, 08010203 teeclientjni) are
+# listed in the TEE section. MITEE (*_mitee) variants and soterd (MiTEE client: libteecli opens /dev/tee%zu,
+# service vendor.mitee.soterservice) are not installed: TODO(MiTEE), docs/2026-12-06-boot-mtee-svcs-66.md.
+vendor/bin/fidoca_isee
+vendor/bin/hw/vendor.microtrust.hardware.soter@1.0-service
+vendor/bin/mlipayd_isee@1.1
+vendor/bin/mtd_isee@1.2
+vendor/bin/tidad_isee@1.1
+vendor/bin/vsimd_isee
+vendor/etc/init/vendor.microtrust.hardware.soter@1.0-service.rc
+vendor/etc/init/vendor.xiaomi.hardware.mfidoca@1.0-iseeservice.rc
+vendor/etc/init/vendor.xiaomi.hardware.mlipay@1.1-iseeservice.rc
+vendor/etc/init/vendor.xiaomi.hardware.mtdservice@1.2-iseeservice.rc
+vendor/etc/init/vendor.xiaomi.hardware.tidaservice@1.1-iseeservice.rc
+vendor/etc/init/vendor.xiaomi.hardware.vsimapp@1.0-iseeservice.rc
+vendor/lib64/libmfido_isee.so
+vendor/lib64/libmlipay_isee.so
+vendor/lib64/libmlipay_isee@1.1.so
+vendor/lib64/libmt_isee.so
+vendor/lib64/libmt_isee@1.2.so
+vendor/lib64/libtida_isee@1.1.so
+vendor/lib64/libvsim_isee.so
+vendor/lib64/libwvkeybox.so
+vendor/lib64/vendor.microtrust.hardware.soter@1.0.so
+vendor/lib64/vendor.xiaomi.hardware.mfidoca@1.0.so
+vendor/lib64/vendor.xiaomi.hardware.mlipay@1.0.so
+vendor/lib64/vendor.xiaomi.hardware.mlipay@1.1.so
+vendor/lib64/vendor.xiaomi.hardware.mtdservice@1.0.so
+vendor/lib64/vendor.xiaomi.hardware.mtdservice@1.1.so
+vendor/lib64/vendor.xiaomi.hardware.mtdservice@1.2.so
+vendor/lib64/vendor.xiaomi.hardware.tidaservice@1.0.so
+vendor/lib64/vendor.xiaomi.hardware.tidaservice@1.1.so
+vendor/lib64/vendor.xiaomi.hardware.vsimapp@1.0.so
