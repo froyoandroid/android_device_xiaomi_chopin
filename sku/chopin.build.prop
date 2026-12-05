@@ -5,6 +5,8 @@ ro.product.vendor.device=chopin
 ro.product.vendor.brand=Redmi
 ro.product.vendor.model=M2104K10AC
 ro.product.vendor.marketname=Redmi Note 10 Pro
+ro.product.marketname=Redmi Note 10 Pro
+ro.product.odm.marketname=Redmi Note 10 Pro
 ro.product.vendor.cert=M2104K10AC
 ro.product.board=chopin
 

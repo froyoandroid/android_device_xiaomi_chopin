@@ -31,10 +31,10 @@ PRODUCT_NAME := infinity_chopin
 PRODUCT_DEVICE := chopin
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := POCO
-# Marketing name, LOS convention (stock keeps the code in ro.product.model and
-# shows ro.product.marketname instead, but LOS UI/USB/BT all read ro.product.model).
-# The per-SKU code models stay intact at vendor level via the runtime sku import.
-PRODUCT_MODEL := POCO X3 GT
+# Stock MIUI model ID for POCO X3 GT (matches sku/choping.build.prop so apps
+# and hardware DBs identify the device as 21061110AG; marketing name is set in
+# ro.product.marketname / ro.product.odm.marketname via sku/*.build.prop).
+PRODUCT_MODEL := 21061110AG
 
 PRODUCT_CHARACTERISTICS := nosdcard
 
