@@ -76,6 +76,8 @@ vendor/lib64/libsensor_custom.so
 # Their TAs (14498ace fido, 3d08821c vsim, 86f623f6 mt, e5140b33 tida, d78d338b wechat/soter, 08010203 teeclientjni) are
 # listed in the TEE section. MITEE (*_mitee) variants and soterd (MiTEE client: libteecli opens /dev/tee%zu,
 # service vendor.mitee.soterservice) are not installed: TODO(MiTEE), docs/2026-12-06-boot-mtee-svcs-66.md.
+# The six rc files are fixed up by extract-files.py (blob_fixups_chopin): start on demand only (disabled + interface
+# lines, hwservicemanager ctl.interface_start), no boot trigger. docs/2026-12-06-mtee-ondemand-66.md.
 vendor/bin/fidoca_isee
 vendor/bin/hw/vendor.microtrust.hardware.soter@1.0-service
 vendor/bin/mlipayd_isee@1.1

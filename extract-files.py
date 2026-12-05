@@ -154,6 +154,55 @@ module = ExtractUtilsModule(
     add_firmware_proprietary_file=False,
 )
 
+# Xiaomi Microtrust (isee) services in vendor/xiaomi/chopin start on demand only
+# (frye 2026-12-06: "wait until someone calls it"; docs/2026-12-06-mtee-ondemand-66.md).
+# The stock rc files start them on sys.boot_completed && ro.boot.tee_type=2 (soter
+# on class hal). The fixups drop that trigger, add `disabled` and declare every
+# interface each binary registers (registerAsService("default") of the interface
+# and its whole inheritance chain), so hwservicemanager starts them through
+# ctl.interface_start when a client calls getService(). The stock binaries are
+# not lazy HALs (no LazyServiceRegistrar), so once started they keep running.
+def blob_fixup_hidl_on_demand(*fqnames: str) -> blob_fixup:
+    interfaces = ''.join(f'    interface {fqname} default\n' for fqname in fqnames)
+    return (
+        blob_fixup()
+        .regex_replace(
+            r'\n\non property:sys\.boot_completed=1 && property:ro\.boot\.tee_type=2\n    start \S+\n',
+            '\n',
+        )
+        .regex_replace(r'    disabled\n', interfaces + '    disabled\n')
+    )
+
+
+blob_fixups_chopin: blob_fixups_user_type = {
+    'vendor/etc/init/vendor.microtrust.hardware.soter@1.0-service.rc': blob_fixup()
+        .regex_replace(
+            r'    group system\n',
+            '    group system\n'
+            '    interface vendor.microtrust.hardware.soter@1.0::ISoter default\n'
+            '    disabled\n',
+        ),
+    'vendor/etc/init/vendor.xiaomi.hardware.mfidoca@1.0-iseeservice.rc': blob_fixup_hidl_on_demand(
+        'vendor.xiaomi.hardware.mfidoca@1.0::IFidoService',
+    ),
+    'vendor/etc/init/vendor.xiaomi.hardware.mlipay@1.1-iseeservice.rc': blob_fixup_hidl_on_demand(
+        'vendor.xiaomi.hardware.mlipay@1.0::IMlipayService',
+        'vendor.xiaomi.hardware.mlipay@1.1::IMlipayService',
+    ),
+    'vendor/etc/init/vendor.xiaomi.hardware.mtdservice@1.2-iseeservice.rc': blob_fixup_hidl_on_demand(
+        'vendor.xiaomi.hardware.mtdservice@1.0::IMTService',
+        'vendor.xiaomi.hardware.mtdservice@1.1::IMTService',
+        'vendor.xiaomi.hardware.mtdservice@1.2::IMTService',
+    ),
+    'vendor/etc/init/vendor.xiaomi.hardware.tidaservice@1.1-iseeservice.rc': blob_fixup_hidl_on_demand(
+        'vendor.xiaomi.hardware.tidaservice@1.0::ITidaService',
+        'vendor.xiaomi.hardware.tidaservice@1.1::ITidaService',
+    ),
+    'vendor/etc/init/vendor.xiaomi.hardware.vsimapp@1.0-iseeservice.rc': blob_fixup_hidl_on_demand(
+        'vendor.xiaomi.hardware.vsimapp@1.0::IVSIMService',
+    ),
+}  # fmt: skip
+
 # Second module: chopin-only blobs (Microtrust/beanpod TEE, later units) from
 # chopin-proprietary-files.txt into vendor/xiaomi/chopin
 # (froyoandroid/android_vendor_xiaomi_chopin, lyriq-6.6). It only reads the
@@ -164,6 +213,7 @@ module_chopin = ExtractUtilsModule(
     'xiaomi',
     device_rel_path='device/xiaomi/chopin',
     skip_main_proprietary_file=True,
+    blob_fixups=blob_fixups_chopin,
     namespace_imports=['vendor/motorola/lyriq-chopin'],
 )
 module_chopin.add_proprietary_file('chopin-proprietary-files.txt')
