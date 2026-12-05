@@ -1,9 +1,13 @@
 <manifest version="8.0" type="device" target-level="7">
+    <!-- TODO(camera): android.hardware.camera.provider ICameraProvider/internal/0 (version 3) is served by
+         camerahalserver, which is not installed on lyriq-6.6 until the camera phase (boot-fix-libs-66).
+         Restore this entry together with the camera HAL.
     <hal format="aidl">
         <name>android.hardware.camera.provider</name>
         <version>3</version>
         <fqname>ICameraProvider/internal/0</fqname>
     </hal>
+    -->
     <hal format="aidl">
         <name>android.hardware.radio.config</name>
         <version>3</version>
@@ -93,10 +97,13 @@
         <name>vendor.mediatek.hardware.camera.bgservice</name>
         <fqname>IBGService/default</fqname>
     </hal>
+    <!-- TODO(camera): vendor.mediatek.hardware.camera.isphal IISPModule/internal/1 is also served by
+         camerahalserver (not installed until the camera phase). Restore with the camera HAL.
     <hal format="aidl">
         <name>vendor.mediatek.hardware.camera.isphal</name>
         <fqname>IISPModule/internal/1</fqname>
     </hal>
+    -->
     <hal format="aidl">
         <name>vendor.mediatek.hardware.composer_ext</name>
         <fqname>IComposerExt/default</fqname>
