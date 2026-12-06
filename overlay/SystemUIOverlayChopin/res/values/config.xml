@@ -5,5 +5,6 @@
 -->
 <resources>
     <!-- Preferred max refresh rate at keyguard, if supported by the display. -->
-    <integer name="config_keyguardMaxRefreshRate">144</integer>
+    <!-- chopin panel modes are 120 and 60 Hz (stock device_features/chopin.xml fpsList). -->
+    <integer name="config_keyguardMaxRefreshRate">120</integer>
 </resources>
