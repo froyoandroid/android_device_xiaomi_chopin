@@ -1,3 +1,4 @@
-get_prop(hal_secure_element_default, vendor_nfc_prop)
-
-get_prop(hal_secure_element_default, vendor_persist_nfc_prop)
+# hal_secure_element_default: no chopin service runs in this domain on lyriq-6.6.
+# The lyriq NXP eSE leftovers get_prop(vendor_nfc_prop) / get_prop(vendor_persist_nfc_prop) were
+# removed (frye decision 2026-12-06 17:15 WIB). The AIDL MediaTek UICC SE service runs as
+# mtk_hal_secure_element (sepolicy_vndr file_contexts) and reads no NFC property.
