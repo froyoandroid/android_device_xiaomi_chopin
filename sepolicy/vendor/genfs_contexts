@@ -46,6 +46,11 @@ genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0066/power_supply/bq25
 genfscon sysfs /devices/platform/soc/11cb1000.i2c/i2c-9/9-0065/power_supply/bq2597x-master u:object_r:sysfs_power_supply:s0
 genfscon sysfs /devices/platform/charger/power_supply/usb u:object_r:sysfs_power_supply:s0
 genfscon sysfs /devices/platform/pd_adapter/Charging_Adapter/pd_adapter u:object_r:sysfs_power_supply:s0
+# typec port0 of the MT6360 TCPC (rt_pd_manager typec_register_port; rt-pd-manager is a root node in the
+# 6.6 mt6893.dts): batterysecret reads/writes /sys/class/typec/port0/data_role (charger T18, Hark decision
+# 2026-12-06). AOSP type sysfs_typec (hal_usb, system_server already allowed); the 4.19 mt6893-common line
+# used sysfs_usb_nonplat and is not part of this build.
+genfscon sysfs /devices/platform/rt-pd-manager/typec/port0 u:object_r:sysfs_typec:s0
 
 # Input Devices
 genfscon sysfs /devices/virtual/input u:object_r:vendor_sysfs_input:s0
