@@ -1,0 +1,10 @@
+# Lineage health HAL (vendor.lineage.health-service.default, hardware/lineage/interfaces
+# health/aidl/default). Charger T49 (Hark decision 2026-12-06),
+# docs/2026-12-06-sepolicy-t48-t49-thermal-health-66.md. The domain, exec label, servicemanager
+# binder and hal_server_domain come from device/lineage/sepolicy common/vendor.
+# ChargingControl (toggle, no path override): probes battery/battery_charging_enabled and
+# battery/charging_enabled (absent on 6.6), then uses battery/input_suspend ("0" charge,
+# "1" suspend; mtk_battery.c BAT_SYSFS_FIELD_RW -> mtk_charger input_suspend_set_flag).
+# Battery psy dir = sysfs_batteryinfo (genfs_contexts, /devices/platform/battery-manager).
+r_dir_file(hal_lineage_health_default, sysfs_batteryinfo)
+allow hal_lineage_health_default sysfs_batteryinfo:file w_file_perms;
