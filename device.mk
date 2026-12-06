@@ -379,8 +379,12 @@ PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
 
 # Touch
-# TODO(P3/X1): xiaomi_touch (/dev/xiaomi-touch) + touch HAL; the Moto
-# touch HAL (vendor.lineage.touch-service.motorola) was removed.
+# xiaomi_touch (/dev/xiaomi-touch) is a kernel module (P4 unit T1, chopin-modules). DT2W goes through the
+# power HAL mode extension (Power section). The stock MIUI display/touch HALs stay out of the ROM (frye Q-D2,
+# 2026-12-07 00:14 WIB): vendor.xiaomi.hw.touchfeature@1.0-service, vendor.xiaomi.hardware.displayfeature@1.0-service,
+# sensors.touch.detect, citsensorservice, toucheventcheck and init.panel_info.sh are in no proprietary-files
+# list (docs/2026-12-07-p4-display-touch-userspace-66.md section 4). The Moto touch HAL
+# (vendor.lineage.touch-service.motorola) was removed.
 
 # Touch firmware for recovery (frye Q-D4 2026-12-07 00:14 WIB; same copy as gki-porting device.mk:17-25).
 # nt36672c_spi.ko is loaded from the vendor ramdisk in recovery
