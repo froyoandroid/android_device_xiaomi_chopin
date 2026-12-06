@@ -2,9 +2,9 @@
     chopin stock MIUI camera HAL (camerahalserver), HIDL as on stock V14.0.6.0.TKPMIXM
     vendor/etc/vintf/manifest.xml (frye Q-CU5 2026-12-06: HIDL provider 2.6 at target-level 7,
     no AIDL wrapper). The stock lomoeffect@1.0 impl is loaded in-process and has no stock
-    manifest entry, so none is declared here. Installed together with camerahalserver only
+    manifest entry, so none is declared here. Installed by device.mk together with camerahalserver
     (camera blob unit): a declared HIDL HAL without its server makes getService() wait.
-    docs/2026-12-06-p4-3-camera-userspace-u1-u4-66.md section 4.
+    docs/2026-12-06-p4-3-camera-userspace-u1-u4-66.md section 4, docs/2026-12-06-p4-3-camera-blobs-66.md.
 -->
 <manifest version="1.0" type="device">
     <hal format="hidl">

@@ -124,6 +124,11 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.camera.full.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.full.xml \
     frameworks/native/data/etc/android.hardware.camera.raw.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.camera.raw.xml
 
+# Camera HAL VINTF: stock HIDL provider@2.6 internal/0 + atms/bgservice/isphal, served by the chopin
+# camerahalserver from vendor/xiaomi/chopin (frye Q-CU5, camera blob unit 2026-12-06).
+PRODUCT_PACKAGES += \
+    manifest_chopin_camera_hidl.xml
+
 # Chipinfo
 PRODUCT_PACKAGES += \
     chipinfo

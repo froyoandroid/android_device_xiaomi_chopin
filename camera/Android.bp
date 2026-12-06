@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // VINTF fragment of the chopin stock HIDL camera HAL (frye Q-CU5, 2026-12-06).
-// Not in PRODUCT_PACKAGES yet: the camera blob unit adds it with camerahalserver
-// (docs/2026-12-06-p4-3-camera-userspace-u1-u4-66.md section 4).
+// Installed by device.mk together with camerahalserver (camera blob unit,
+// docs/2026-12-06-p4-3-camera-blobs-66.md section 5).
 
 prebuilt_etc {
     name: "manifest_chopin_camera_hidl.xml",

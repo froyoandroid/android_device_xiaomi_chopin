@@ -1,17 +1,9 @@
 <manifest version="8.0" type="device" target-level="7">
     <!-- Camera (frye Q-CU5 2026-12-06): chopin keeps the stock HIDL stack, provider@2.6
-         ICameraProvider/internal/0 + atms@1.0 / bgservice@1.1 / isphal@1.0, declared in
-         camera/manifest_chopin_camera_hidl.xml (installed with camerahalserver). The lyriq AIDL
-         entries below stay commented out: no AIDL wrapper.
-         TODO(camera): android.hardware.camera.provider ICameraProvider/internal/0 (version 3) is served by
-         camerahalserver, which is not installed on lyriq-6.6 until the camera phase (boot-fix-libs-66).
-         Restore this entry together with the camera HAL.
-    <hal format="aidl">
-        <name>android.hardware.camera.provider</name>
-        <version>3</version>
-        <fqname>ICameraProvider/internal/0</fqname>
-    </hal>
-    -->
+         ICameraProvider/internal/0 + atms@1.0 / bgservice@1.1 / isphal@1.0, declared only in
+         camera/manifest_chopin_camera_hidl.xml (installed by device.mk with camerahalserver from
+         vendor/xiaomi/chopin). The lyriq AIDL camera provider/atms/bgservice/isphal entries are gone:
+         one camera provider internal/0 (docs/2026-12-06-p4-3-camera-blobs-66.md section 5). -->
     <hal format="aidl">
         <name>android.hardware.radio.config</name>
         <version>3</version>
@@ -97,27 +89,6 @@
         <name>vendor.mediatek.hardware.audio</name>
         <fqname>IMtkAudio/default</fqname>
     </hal>
-    <!-- TODO(camera): atms IATMs/default is served by its *_aidl@1.0-impl, loaded by camerahalserver;
-         neither is installed until the camera phase. Restore with the camera HAL.
-    <hal format="aidl">
-        <name>vendor.mediatek.hardware.camera.atms</name>
-        <fqname>IATMs/default</fqname>
-    </hal>
-    -->
-    <!-- TODO(camera): bgservice IBGService/default is served by its *_aidl@1.0-impl, loaded by camerahalserver;
-         neither is installed until the camera phase. Restore with the camera HAL.
-    <hal format="aidl">
-        <name>vendor.mediatek.hardware.camera.bgservice</name>
-        <fqname>IBGService/default</fqname>
-    </hal>
-    -->
-    <!-- TODO(camera): vendor.mediatek.hardware.camera.isphal IISPModule/internal/1 is also served by
-         camerahalserver (not installed until the camera phase). Restore with the camera HAL.
-    <hal format="aidl">
-        <name>vendor.mediatek.hardware.camera.isphal</name>
-        <fqname>IISPModule/internal/1</fqname>
-    </hal>
-    -->
     <hal format="aidl">
         <name>vendor.mediatek.hardware.composer_ext</name>
         <fqname>IComposerExt/default</fqname>
