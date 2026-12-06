@@ -116,6 +116,15 @@ PRODUCT_COPY_FILES += \
 PRODUCT_PACKAGES += \
     chipinfo
 
+# Consumer IR
+# AIDL example service: hw_get_module("consumerir") -> stock consumerir.common.so
+# (ro.hardware.consumerir=common, vendor.prop) on /dev/irtx (Xiaomi mtk_irtx_pwm).
+PRODUCT_PACKAGES += \
+    android.hardware.ir-service.example
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.consumerir.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.consumerir.xml
+
 # Dalvik
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.heapstartsize=24m \

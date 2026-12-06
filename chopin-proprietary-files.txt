@@ -163,3 +163,8 @@ vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek
 vendor/etc/init/android.hardware.secure_element@1.2-service-mediatek.rc
 vendor/lib64/vendor.mediatek.hardware.mtkradioex@2.0.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex@3.0.so
+
+# Consumer IR (P3 userspace, frye decision 2026-12-06 16:13 WIB): stock legacy HAL module for /dev/irtx, loaded by
+# AIDL android.hardware.ir-service.example through hw_get_module("consumerir") with ro.hardware.consumerir=common
+# (vendor.prop, as stock vendor build.prop). Stock sha1 e4ee2d834ef6ed250e589ded3fe01b10751c0b98.
+vendor/lib64/hw/consumerir.common.so
