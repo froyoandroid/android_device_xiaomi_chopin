@@ -1,0 +1,26 @@
+//
+// SPDX-FileCopyrightText: 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// Camera-only legacy ION shim for the chopin MIUI camera blobs (frye Q-CU1/Q-CU2/Q-CU3,
+// 2026-12-06; docs/2026-12-06-p4-3-camera-userspace-u1-u4-66.md section 1).
+// Not in PRODUCT_PACKAGES: it is installed as a shared_libs dependency of the blobs that
+// extract-files.py (blob_fixups_chopin) patches with replace_needed(..., 'libion_camshim.so').
+// -z global (DF_1_GLOBAL): its ion_* definitions win over the AOSP libion and LineageOS
+// libion_mtk stubs that are also loaded in camerahalserver (doc section 1.6).
+
+cc_library_shared {
+    name: "libion_camshim",
+    vendor: true,
+    srcs: ["libion_camshim.c"],
+    shared_libs: [
+        "libdmabufheap",
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-fvisibility=hidden",
+    ],
+    ldflags: ["-Wl,-z,global"],
+}

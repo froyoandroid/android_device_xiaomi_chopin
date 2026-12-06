@@ -252,6 +252,25 @@ blob_fixups_chopin: blob_fixups_user_type = {
         .regex_replace(r'\nSTNFC_FW_DEBUG_ENABLED=1\n', '\nSTNFC_FW_DEBUG_ENABLED=0\n'),
     'vendor/etc/libnfc-nci.conf': blob_fixup()
         .regex_replace(r'\nRF_PARAMS_AUTO_SWITCH=1\n', '\nRF_PARAMS_AUTO_SWITCH=0\n'),
+    # Camera legacy ION (frye Q-CU1 b / Q-CU2 / Q-CU3, 2026-12-06 21:16 WIB;
+    # docs/2026-12-06-p4-3-camera-userspace-u1-u4-66.md section 1.6). These MIUI camera blobs
+    # run the MTK legacy ION path (mt_ion_open + ion_custom_ioctl(ION_MM_GET_IOVA)); on 6.6
+    # it is served by the camera-only device/xiaomi/chopin camera/libion_camshim (dma-heap +
+    # /dev/camera-mem). Only these blobs load it, so the AOSP libion / LineageOS libion_mtk
+    # stubs stay in place for everything else. libion.so is dropped where the blob also
+    # needs libion_mtk.so: the shim exports every ion_* symbol they import.
+    (
+        'vendor/lib64/libcamdrv_imem.so',
+        'vendor/lib64/libdip_imem.so',
+        'vendor/lib64/libmtkcam_fdvt.so',
+        'vendor/lib64/libSuperSensor.so',
+        'vendor/lib64/libmialgo_ie_capture.so',
+        'vendor/lib64/libmialgo_video_enhance.so',
+    ): blob_fixup()
+        .replace_needed('libion_mtk.so', 'libion_camshim.so')
+        .remove_needed('libion.so'),
+    'vendor/lib64/libmtkcam_3rdparty.customer.so': blob_fixup()
+        .replace_needed('libion.so', 'libion_camshim.so'),
 }  # fmt: skip
 
 # Second module: chopin-only blobs (Microtrust/beanpod TEE, later units) from
@@ -265,7 +284,8 @@ module_chopin = ExtractUtilsModule(
     device_rel_path='device/xiaomi/chopin',
     skip_main_proprietary_file=True,
     blob_fixups=blob_fixups_chopin,
-    namespace_imports=['vendor/motorola/lyriq-chopin'],
+    # device/xiaomi/chopin: libion_camshim, NEEDED by the patched camera blobs.
+    namespace_imports=['vendor/motorola/lyriq-chopin', 'device/xiaomi/chopin'],
 )
 module_chopin.add_proprietary_file('chopin-proprietary-files.txt')
 
