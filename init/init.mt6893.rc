@@ -752,8 +752,6 @@ on boot
     chown system system /sys/class/leds/green/trigger
     chown system system /sys/class/leds/blue/trigger
 
-    chown system system /sys/class/timed_output/vibrator/enable
-
     # gauge symbolic
     symlink /sys/devices/platform/10026000.pwrap/10026000.pwrap:mt6359p/mt6359p-gauge /dev/gauge
     symlink /sys/devices/platform/1000d000.pwrap/1000d000.pwrap:main_pmic/mt6357-gauge /dev/gauge
