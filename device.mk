@@ -139,9 +139,20 @@ PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
 
 # Fingerprint
-# TODO(X2, device-layer map section 5): chopin FPC1022/Goodix side-mounted FP
-# HAL (MIUI FP HAL + TA) after the TEE unit. The Moto UDFPS HAL
-# (fingerprint/, udfps/) was removed (Hark decision 2026-12-05).
+# Stock FPC (fpc_isee) / Goodix HAL blobs come from vendor/xiaomi/chopin (chopin-proprietary-files.txt),
+# TAs 7778c03f / 8888c03f from the TEE section. uinput idc/kl = stock system_a copies (sha1 in
+# docs/2026-12-06-p4-fingerprint-66.md section 13). Sensor type: persist.vendor.fingerprint.type (vendor.prop).
+# TODO(P4-1, Q-P41-1): the HAL service android.hardware.biometrics.fingerprint-service.xiaomi lives in
+# hardware/xiaomi, which is not in this build (local_manifests/chopin.xml, PRODUCT_SOONG_NAMESPACES).
+# Exporting that namespace clashes on 7 module names with vendor/xiaomi/chopin prebuilts
+# (docs/2026-12-06-xiaomi-hidl-ifaces-66.md section 2.2 + vendor.xiaomi.hardware.fx.tunnel@1.0), so it is
+# not added to PRODUCT_PACKAGES until frye picks how to resolve that.
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml \
+    $(LOCAL_PATH)/configs/idc/uinput-fpc.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/uinput-fpc.idc \
+    $(LOCAL_PATH)/configs/idc/uinput-goodix.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/uinput-goodix.idc \
+    $(LOCAL_PATH)/configs/keylayout/uinput-fpc.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/uinput-fpc.kl \
+    $(LOCAL_PATH)/configs/keylayout/uinput-goodix.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/uinput-goodix.kl
 
 # GNSS
 PRODUCT_COPY_FILES += \

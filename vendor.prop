@@ -84,6 +84,10 @@ vendor.mtk.camera.app.fd.video=1
 # Consumer IR (stock vendor build.prop: legacy HAL module consumerir.common.so)
 ro.hardware.consumerir=common
 
+# Fingerprint (P4-1 userspace): side-mounted sensor in the power key. The LineageOS xiaomi AIDL wrapper
+# aborts (UNIMPLEMENTED FATAL) when this is unset; sensor_id 0 / sensor_strength 2 (STRONG) are its defaults.
+persist.vendor.fingerprint.type=side
+
 # Crypto
 ro.crypto.volume.filenames_mode=aes-256-cts
 
