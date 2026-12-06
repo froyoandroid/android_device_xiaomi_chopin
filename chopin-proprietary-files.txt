@@ -155,15 +155,6 @@ vendor/etc/libnfc-hal-st.conf
 vendor/etc/libnfc-nci.conf
 vendor/firmware/st21nfc_fw.bin
 
-# Secure element (UICC, stock MediaTek HIDL @1.2 SIM1 over the modem; domain mtk_hal_secure_element from
-# sepolicy_vndr). Stock sha1: service 5667167b009fb96ae8c265e5ab9a8a23d53cd161,
-# rc 0c6f07a2b8522a52e23d3a20151c0360a7c441c6, mtkradioex@2.0 a34d67c2f603775f700c2b9cf22e54d5a0b530b4,
-# mtkradioex@3.0 12a434e85963fd7f8e295c6d19178486b0431219.
-vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek
-vendor/etc/init/android.hardware.secure_element@1.2-service-mediatek.rc
-vendor/lib64/vendor.mediatek.hardware.mtkradioex@2.0.so
-vendor/lib64/vendor.mediatek.hardware.mtkradioex@3.0.so
-
 # Consumer IR (P3 userspace, frye decision 2026-12-06 16:13 WIB): stock legacy HAL module for /dev/irtx, loaded by
 # AIDL android.hardware.ir-service.example through hw_get_module("consumerir") with ro.hardware.consumerir=common
 # (vendor.prop, as stock vendor build.prop). Stock sha1 e4ee2d834ef6ed250e589ded3fe01b10751c0b98.
