@@ -226,10 +226,11 @@ PRODUCT_COPY_FILES += \
 
 # NFC
 # ST21NFC: AIDL android.hardware.nfc-service.st (hardware/st/nfc) on /dev/st21nfc with the
-# stock confs and firmware (chopin-proprietary-files.txt). No secure element HAL yet: the
-# stock HIDL UICC SE needs HIDL IMtkRadioEx/IRadio, which the AIDL mtkfusionrild does not
-# serve, and the lyriq dump has no AIDL UICC SE service; the ST54 eSE has no SE HAL either.
-# So neither se.omapi.uicc nor se.omapi.ese is declared (frye decisions 2026-12-06 16:39 WIB).
+# stock confs and firmware (chopin-proprietary-files.txt). UICC secure element: the AIDL
+# MediaTek android.hardware.secure_element@1.2-service-mediatek (SIM1) from the LineageOS
+# lyriq vendor, installed by vendor/xiaomi/chopin, talking to the AIDL mtkfusionrild
+# (frye decision 2026-12-06 17:15 WIB), so se.omapi.uicc is declared. The ST54 eSE has
+# no SE HAL, so no se.omapi.ese (frye decision 2026-12-06 16:39 WIB).
 PRODUCT_PACKAGES += \
     android.hardware.nfc-service.st \
     com.android.nfc_extras \
@@ -239,7 +240,8 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
     frameworks/native/data/etc/android.hardware.nfc.hcef.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hcef.xml \
     frameworks/native/data/etc/android.hardware.nfc.uicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.uicc.xml \
-    frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml
+    frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
+    frameworks/native/data/etc/android.hardware.se.omapi.uicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.se.omapi.uicc.xml
 
 # Overlays
 $(call inherit-product, hardware/mediatek/overlay/mssi.mk)

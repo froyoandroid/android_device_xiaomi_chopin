@@ -252,4 +252,11 @@
         <transport>hwbinder</transport>
         <fqname>@1.0::IVSIMService/default</fqname>
     </hal>
+    <!-- AIDL MediaTek UICC secure element (android.hardware.secure_element@1.2-service-mediatek from the
+         LineageOS lyriq vendor, chopin-proprietary-files.txt). Same entry as the LineageOS lyriq sku manifests:
+         no version (= 1, secure_element-V1-ndk), SIM1 only. -->
+    <hal format="aidl">
+        <name>android.hardware.secure_element</name>
+        <fqname>ISecureElement/SIM1</fqname>
+    </hal>
 </manifest>
