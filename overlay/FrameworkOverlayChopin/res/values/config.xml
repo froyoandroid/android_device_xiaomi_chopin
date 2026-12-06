@@ -219,7 +219,8 @@
 
          @see https://www.w3.org/TR/SVG/paths.html#PathData
          -->
-    <string name="config_mainBuiltInDisplayCutout" translatable="false">M 36,0 L -36,0 L -26,106 L 26,106 Z</string>
+    <!-- chopin 36x96 px centre cutout: stock product/overlay/DevicesAndroidOverlay.apk (frye Q-DU6 2026-12-07). -->
+    <string name="config_mainBuiltInDisplayCutout" translatable="false">M 0,0 H -36 V 96 H 36 V 0 H 0 Z</string>
     <!-- Controls whether the display spaces should be allowed to rotate to 180 degrees. -->
     <bool name="config_allowAllRotations">true</bool>
     <!-- Whether this device is supporting the software microphone toggle -->

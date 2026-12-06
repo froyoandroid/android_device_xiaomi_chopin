@@ -4,20 +4,23 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <!-- Rounded corners 70px: frye Q-DU6 2026-12-07 (gki-porting chopin overlay value; stock
+         DevicesAndroidOverlay says 102px). -->
     <!-- Default radius of the software rounded corners. -->
-    <dimen name="rounded_corner_radius">42px</dimen>
+    <dimen name="rounded_corner_radius">70px</dimen>
 
     <!-- Radius of the software rounded corners at the top of the display in its natural
         orientation. If zero, the value of rounded_corner_radius is used. -->
-    <dimen name="rounded_corner_radius_top">42px</dimen>
+    <dimen name="rounded_corner_radius_top">70px</dimen>
 
     <!-- Radius of the software rounded corners at the bottom of the display in its natural
         orientation. If zero, the value of rounded_corner_radius is used. -->
-    <dimen name="rounded_corner_radius_bottom">42px</dimen>
+    <dimen name="rounded_corner_radius_bottom">70px</dimen>
 
-    <!-- Radius of the software rounded corners at the bottom of the display in its natural
-        orientation. If zero, the value of rounded_corner_radius is used. -->
-    <dimen name="status_bar_height_portrait">106px</dimen>
-    <dimen name="status_bar_height_landscape">24dp</dimen>
-    <dimen name="status_bar_height">106px</dimen>
+    <!-- chopin status bar = the 96 px cutout height (stock DevicesAndroidOverlay status_bar_height_default and
+         status_bar_height_portrait 96px, frye Q-DU6 2026-12-07). status_bar_height_landscape and
+         status_bar_height are not overridden: the framework resolves them to status_bar_height_portrait
+         (landscape) and to the portrait/landscape pair (status_bar_height), as on stock. -->
+    <dimen name="status_bar_height_default">96px</dimen>
+    <dimen name="status_bar_height_portrait">96px</dimen>
 </resources>

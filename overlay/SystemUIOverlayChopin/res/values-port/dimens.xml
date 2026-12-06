@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- the padding on the top of the statusbar in portrait: stock product/overlay/DevicesOverlay.apk
+         status_bar_padding_top (port) 30px (frye Q-DU6 2026-12-07). values/ keeps the 0dp default. -->
+    <dimen name="status_bar_padding_top">30px</dimen>
+</resources>
