@@ -22,3 +22,9 @@ r_dir_file(hal_fingerprint_default, sysfs_batteryinfo)
 allow hal_fingerprint_default fingerprint_device:chr_file { open read write ioctl getattr };
 allow hal_fingerprint_default persist_data_file:dir search;
 allow hal_fingerprint_default gpu_device:dir search;
+
+# chopin FPC (fpc_isee) / Goodix HAL blobs under the LineageOS xiaomi AIDL wrapper (P4-1 userspace)
+rw_dir_file(hal_fingerprint_default, vendor_fingerprint_sysfs)
+rw_dir_file(hal_fingerprint_default, sysfs_wakeup)
+allow hal_fingerprint_default uinput_device:chr_file rw_file_perms;
+set_prop(hal_fingerprint_default, vendor_fp_prop)

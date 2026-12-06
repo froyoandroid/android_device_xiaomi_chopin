@@ -61,6 +61,14 @@ genfscon sysfs /devices/platform/battery-manager/power_supply/battery u:object_r
 # used sysfs_usb_nonplat and is not part of this build.
 genfscon sysfs /devices/platform/rt-pd-manager/typec/port0 u:object_r:sysfs_typec:s0
 
+# Fingerprint (P4-1 userspace, 6.6 paths). fpc1022_tee binds the root node "fingerprint" (platform device
+# fingerprint, wakeup source fpc_ttw_wl); gf_spi_tee is spi1.0 (alias spi1, controller under /soc) with the
+# authen_fd group on the spi device and the goodix_fp class device (wakeup source fp_wakesrc) below it.
+genfscon sysfs /devices/platform/fingerprint u:object_r:vendor_fingerprint_sysfs:s0
+genfscon sysfs /devices/platform/fingerprint/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11010000.spi1/spi_master/spi1/spi1.0/authen_fd u:object_r:vendor_fingerprint_sysfs:s0
+genfscon sysfs /devices/platform/soc/11010000.spi1/spi_master/spi1/spi1.0/goodix_fp/goodix_fp/wakeup u:object_r:sysfs_wakeup:s0
+
 # Input Devices
 genfscon sysfs /devices/virtual/input u:object_r:vendor_sysfs_input:s0
 
