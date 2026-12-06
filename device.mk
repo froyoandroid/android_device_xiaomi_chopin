@@ -74,7 +74,11 @@ PRODUCT_PACKAGES += \
     libopus.vendor \
     audioclient-types-aidl-cpp.vendor
 
+# audio_device.xml: chopin mixer paths for the 6.6 card (stock V14.0.6.0 base, P4-2b, frye Q-A2 2026-12-06);
+# listed before the inherit of lyriq-chopin-vendor.mk, so it wins over lyriq's copy (first PRODUCT_COPY_FILES
+# pair per destination is kept).
 PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/audio/audio_device.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_device.xml \
     $(LOCAL_PATH)/configs/audio/audio_effects_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects_config.xml \
     $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     $(LOCAL_PATH)/configs/audio/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration_a2dp_offload_disabled.xml \
