@@ -1,0 +1,9 @@
+# QTI input-FF vibrator HAL (vendor.qti.hardware.vibrator.service) on the aw8697
+# input device "aw8697_haptic": it scans /dev/input/ (EVIOCGNAME, EVIOCGBIT), then
+# EVIOCSFF/EVIOCRMFF and EV_FF writes on the matching event node.
+allow hal_vibrator_default input_device:dir r_dir_perms;
+allow hal_vibrator_default input_device:chr_file rw_file_perms;
+
+# The QTI HAL reads /sys/devices/soc0/soc_id when ro.vendor.qti.soc_id is unset; the
+# value only gates Qualcomm external-control support and means nothing on MTK.
+dontaudit hal_vibrator_default sysfs_soc:dir search;
