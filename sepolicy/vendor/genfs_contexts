@@ -32,6 +32,21 @@ genfscon sysfs /devices/platform/soc/11f00000.i2c/i2c-5/5-0034/mt6360-chg.1.auto
 genfscon sysfs /devices/platform/soc/11f00000.i2c/i2c-5/5-0034/mt6360-chg.1.auto/power_supply/primary_chg/type u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/power_supply/bms/type u:object_r:sysfs_batteryinfo:s0
 
+# Power (charger B'' T35, Hark decision 2026-12-06, docs/2026-12-06-charger-b2-audit-66.md
+# section 22.7): 6.6 sysfs paths of the chopin charger nodes that the 4.19 mt6893-common
+# genfs_contexts labels (mt6893-common is not part of the lyriq-6.6 build: this tree's
+# BoardConfig only adds its own sepolicy/vendor). kdm66 mt6893.dtsi: i2c0 = soc/i2c@11015000,
+# i2c9 = soc/i2c@11cb1000; mt6893.dts: charger and pd_adapter at the root (usb psy on the
+# charger platform device). No "main" psy / mt_charger device on 6.6.
+# Charger_Identify (xmusb350) arrives with audit T37.
+genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0035/power_supply/Charger_Identify u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/power_supply/bms u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/verify_digest u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0066/power_supply/bq2597x-slave u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/soc/11cb1000.i2c/i2c-9/9-0065/power_supply/bq2597x-master u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/charger/power_supply/usb u:object_r:sysfs_power_supply:s0
+genfscon sysfs /devices/platform/pd_adapter/Charging_Adapter/pd_adapter u:object_r:sysfs_power_supply:s0
+
 # Input Devices
 genfscon sysfs /devices/virtual/input u:object_r:vendor_sysfs_input:s0
 
@@ -77,6 +92,12 @@ genfscon sysfs /devices/platform/soc/10800000.adsp_common/wakeup u:object_r:sysf
 #genfscon sysfs /devices/platform/soc/11013000.spi3/spi_master/spi3/spi3.0/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/power_supply/bms/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0055/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0035/power_supply/Charger_Identify/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0035/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0066/power_supply/bq2597x-slave/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11015000.i2c/i2c-0/0-0066/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11cb1000.i2c/i2c-9/9-0065/power_supply/bq2597x-master/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/11cb1000.i2c/i2c-9/9-0065/wakeup u:object_r:sysfs_wakeup:s0
 #genfscon sysfs /devices/platform/soc/11d02000.i2c/i2c-4/4-0028/wakeup u:object_r:sysfs_wakeup:s0
 #genfscon sysfs /devices/platform/soc/11d02000.i2c/i2c-4/4-0038/power_supply/wireless/wakeup u:object_r:sysfs_wakeup:s0
 #genfscon sysfs /devices/platform/soc/11d03000.i2c/i2c-7/7-0065/power_supply/cp-master/wakeup u:object_r:sysfs_wakeup:s0
