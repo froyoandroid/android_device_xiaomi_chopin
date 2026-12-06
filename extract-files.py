@@ -174,7 +174,49 @@ def blob_fixup_hidl_on_demand(*fqnames: str) -> blob_fixup:
     )
 
 
+# Byte patch at a fixed file offset, for hardcoded strings in stock binaries. The
+# new bytes are NUL-padded to the length of the old ones (no section moves) and the
+# exact old bytes must be found at the offset, so a different blob fails loudly
+# instead of being patched in the wrong place. Re-running on an already patched
+# copy is a no-op.
+def blob_fixup_patch_bytes(offset: int, old: bytes, new: bytes) -> blob_fixup:
+    if len(new) > len(old):
+        raise ValueError(f'patch at {offset:#x}: new ({len(new)}) longer than old ({len(old)})')
+    padded = new + b'\x00' * (len(old) - len(new))
+
+    def patch(ctx, file, file_path, *args, **kwargs):
+        with open(file_path, 'rb+') as f:
+            f.seek(offset)
+            cur = f.read(len(old))
+            if cur == padded:
+                return
+            if cur != old:
+                raise ValueError(f'{file_path}: unexpected bytes at {offset:#x}: {cur!r}')
+            f.seek(offset)
+            f.write(padded)
+
+    return blob_fixup().call(patch, need_tmp_dir=False)
+
+
 blob_fixups_chopin: blob_fixups_user_type = {
+    # batterysecret (charger T18, Hark decision 2026-12-06; docs/2026-12-06-charger-b2-audit-66.md
+    # section 24). The stock binary hardcodes the 4.14/4.19 gauge path
+    # /sys/devices/platform/11015000.i2c0/i2c-0/0-0055/verify_digest (.rodata 0x13cd, 62 bytes +
+    # NUL, referenced only at its start). On 6.6 the i2c0 node sits under /soc
+    # (.../soc/11015000.i2c/...), 3 bytes too long for an in-place patch, so it becomes the
+    # path-agnostic /sys/class/power_supply/bms/device/verify_digest: bq28z610 registers the
+    # "bms" psy with the gauge i2c client as parent and puts verify_digest on that client.
+    'vendor/bin/batterysecret': blob_fixup_patch_bytes(
+        0x13CD,
+        b'/sys/devices/platform/11015000.i2c0/i2c-0/0-0055/verify_digest\x00',
+        b'/sys/class/power_supply/bms/device/verify_digest\x00',
+    ),
+    # Stock rc: same triggers and service options; the stock seclabel names the stock
+    # domain "batterysecret", which this tree does not define. The binary is labelled
+    # vendor_batterysecret_exec and init_daemon_domain() does the transition (as in the
+    # 4.19 mt6893-common port).
+    'vendor/etc/init/init.batterysecret.rc': blob_fixup()
+        .regex_replace(r'    seclabel u:r:batterysecret:s0\n', ''),
     'vendor/etc/init/vendor.microtrust.hardware.soter@1.0-service.rc': blob_fixup()
         .regex_replace(
             r'    group system\n',

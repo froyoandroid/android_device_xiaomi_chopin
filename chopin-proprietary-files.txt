@@ -6,6 +6,13 @@
 # 64-bit only (lyriq userspace is 64-bit only): the vendor/lib copies and the
 # MITEE (tee_type=1) entries are left out, see docs/2026-12-05-boot-dt-66.md.
 
+# Battery authentication (charger T18, Hark decision 2026-12-06, frye "yes" 02:07 WIB): stock Xiaomi
+# batterysecret (MI PD adapter verify + gauge digest) and its stock rc. Both are fixed up by extract-files.py
+# (blob_fixups_chopin): verify_digest path patch in the binary, stock seclabel dropped from the rc
+# (domain vendor_batterysecret via file_contexts). docs/2026-12-06-charger-b2-audit-66.md section 24.
+vendor/bin/batterysecret
+vendor/etc/init/init.batterysecret.rc
+
 # Gatekeeper (Microtrust/beanpod)
 vendor/lib64/hw/gatekeeper.beanpod.so
 
