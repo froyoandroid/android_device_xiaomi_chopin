@@ -522,6 +522,9 @@ vendor/lib64/libBSTDSLR.so
 #vendor/lib64/libCamera_motlyriqov50emipiraw_Zoom_Preview_2X.so
 vendor/lib64/libDR.so
 vendor/lib64/libDxHdcp.so
+# libJpgEncPipe: lyriq dma-buf copy on purpose (Hark 2026-12-06): it exports every JpgEncHal method the chopin
+# MIUI camera callers import, same vtable and object span; the chopin copy needs raw ION_IOC_IMPORT and a JPEG
+# IOVA that no 6.6 path gives (docs/2026-12-06-p4-3-camera-userspace-u1-u4-66.md section 2).
 vendor/lib64/libJpgEncPipe.so
 vendor/lib64/libSQLiteModule_VER_ALL.so
 # TODO(camera): camera phase (frye 2026-12-06 "camera is later"); not installed in vendor/motorola/lyriq-chopin, no installed user
