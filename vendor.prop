@@ -50,9 +50,11 @@ ro.vendor.bt.platform=6893
 # Camera
 # persist.vendor.camera3.pipeline.bufnum.*: stock chopin V14.0.6.0 vendor build.prop values (read by
 # the MIUI libmtkcam_pipelinepolicy; camera blob unit, docs/2026-12-06-p4-3-camera-blobs-66.md section 6).
+# ro.vendor.camera3.zsl.default=260 and ro.vendor.camera.isp.support.colorspace=0 = stock chopin vendor build.prop;
+# the lyriq-only keys physical.num, insensorzoom, mot.jpegmaxscaleratio, vidhance.IHCon are gone (frye Q-CB5 2026-12-06,
+# docs/2026-12-06-p4-3-camera-blobs-b-66.md section 4).
 camera.disable_zsl_mode=1
 persist.vendor.camera.expose.aux=1
-persist.vendor.camera.physical.num=3
 persist.vendor.camera3.pipeline.bufnum.base.imgo=4
 persist.vendor.camera3.pipeline.bufnum.base.lcso=4
 persist.vendor.camera3.pipeline.bufnum.base.rrzo=4
@@ -71,7 +73,6 @@ ro.mtk_cam_dualzoom_support=1
 ro.mtk_cam_stereo_camera_support=1
 ro.vendor.camera.aishutter.support=1
 ro.vendor.camera.directfdyuv.support=1
-ro.vendor.camera.insensorzoom.support=0
 ro.vendor.camera.isp.support.colorspace=0
 ro.vendor.camera3.zsl.default=260
 ro.vendor.mtk_cam_security_support=0
@@ -79,8 +80,6 @@ ro.vendor.mtk_camera_app_version=3
 ro.vendor.mtk_slow_motion_support=1
 vendor.camera.mdp.cz.enable=1
 vendor.camera.mdp.dre.enable=1
-vendor.camera.mot.jpegmaxscaleratio=2.5
-vendor.camera.vidhance.IHCon=0
 vendor.mtk.camera.app.fd.video=1
 
 # Consumer IR (stock vendor build.prop: legacy HAL module consumerir.common.so)
