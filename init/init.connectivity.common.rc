@@ -50,9 +50,6 @@ service mnld /vendor/bin/mnld
     group gps inet misc sdcard_rw sdcard_r media_rw system radio wakelock
     socket mnld stream 660 gps system
 
-on property:persist.vendor.em.dy.debug=1
-    stop lbs_dbg
-
 #service BGW /vendor/bin/BGW
 #    user system
 #    group gps system radio
