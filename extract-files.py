@@ -198,6 +198,29 @@ def blob_fixup_patch_bytes(offset: int, old: bytes, new: bytes) -> blob_fixup:
     return blob_fixup().call(patch, need_tmp_dir=False)
 
 
+# Camera (camera blob unit, docs/2026-12-06-p4-3-camera-blobs-66.md section 4.2), carried from the
+# chopin gki-porting extract-files.py: A13 MTK camera blobs allocate `new GraphicBuffer(...)` with
+# sizeof == 0x100, while the current libui GraphicBuffer is 0xd30 bytes (DependencyMonitor,
+# frameworks/native df868baf2a), so the ctor would overflow the chunk and corrupt the HAL heap.
+# Patch the operator new size: movz w0, #0x100 -> movz w0, #0xd30. The old instruction must be
+# found at each offset (a different blob fails loudly); an already patched copy is left as is.
+def graphicbuffer_size_fixup(offsets: list[int]):
+    def impl(ctx, file, file_path, *args, **kwargs):
+        with open(file_path, 'rb') as f:
+            data = bytearray(f.read())
+        for off in offsets:
+            ins = bytes(data[off:off + 4])
+            if ins == b'\x00\xa6\x81\x52':
+                continue
+            if ins != b'\x00\x20\x80\x52':
+                raise ValueError(f'{file_path}: unexpected insn at {off:#x}: {ins.hex()}')
+            data[off:off + 4] = b'\x00\xa6\x81\x52'
+        with open(file_path, 'wb') as f:
+            f.write(data)
+
+    return impl
+
+
 blob_fixups_chopin: blob_fixups_user_type = {
     # batterysecret (charger T18, Hark decision 2026-12-06; docs/2026-12-06-charger-b2-audit-66.md
     # section 24). The stock binary hardcodes the 4.14/4.19 gauge path
@@ -269,8 +292,34 @@ blob_fixups_chopin: blob_fixups_user_type = {
     ): blob_fixup()
         .replace_needed('libion_mtk.so', 'libion_camshim.so')
         .remove_needed('libion.so'),
+    # libmtkcam_3rdparty.customer also gets the GraphicBuffer size patch (below, carried set);
+    # the size patch runs first, then patchelf.
     'vendor/lib64/libmtkcam_3rdparty.customer.so': blob_fixup()
+        .call(graphicbuffer_size_fixup([0x86f18, 0x87008, 0x87400]), need_tmp_dir=False)
         .replace_needed('libion.so', 'libion_camshim.so'),
+    # Camera, carried from the chopin gki-porting extract-files.py (camera blob unit, Hark decision
+    # 2026-12-06; docs/2026-12-06-p4-3-camera-blobs-66.md section 4.2). The vendor/xiaomi/chopin
+    # copies of these 12 blobs already carry exactly these edits.
+    'vendor/bin/hw/camerahalserver': blob_fixup()
+        .binary_regex_replace(b'/system/lib64', b'/vendor/lib64'),
+    (
+        'vendor/lib64/hw/android.hardware.camera.provider@2.6-impl-mediatek.so',
+        'vendor/lib64/libmtkcam_stdutils.so',
+    ): blob_fixup()
+        .replace_needed('libutils.so', 'libutils-v32.so'),
+    (
+        'vendor/lib64/libSQLiteModule_VER_ALL.so',
+        'vendor/lib64/lib3a.flash.so',
+        'vendor/lib64/lib3a.ae.stat.so',
+        'vendor/lib64/lib3a.sensors.color.so',
+        'vendor/lib64/lib3a.sensors.flicker.so',
+        'vendor/lib64/libaaa_ltm.so',
+    ): blob_fixup()
+        .add_needed('liblog.so'),
+    'vendor/lib64/libcam.halisp.so': blob_fixup()
+        .call(graphicbuffer_size_fixup([0x1b070]), need_tmp_dir=False),
+    'vendor/lib64/libcam.isptuning.so': blob_fixup()
+        .call(graphicbuffer_size_fixup([0xb220c]), need_tmp_dir=False),
 }  # fmt: skip
 
 # Second module: chopin-only blobs (Microtrust/beanpod TEE, later units) from
@@ -285,7 +334,14 @@ module_chopin = ExtractUtilsModule(
     skip_main_proprietary_file=True,
     blob_fixups=blob_fixups_chopin,
     # device/xiaomi/chopin: libion_camshim, NEEDED by the patched camera blobs.
-    namespace_imports=['vendor/motorola/lyriq-chopin', 'device/xiaomi/chopin'],
+    # hardware/mediatek (libladder, mtkpower HIDL) and hardware/mediatek/libion_mtk: NEEDED by
+    # the MIUI camera blobs (camera blob unit, docs/2026-12-06-p4-3-camera-blobs-66.md 4.5).
+    namespace_imports=[
+        'vendor/motorola/lyriq-chopin',
+        'device/xiaomi/chopin',
+        'hardware/mediatek',
+        'hardware/mediatek/libion_mtk',
+    ],
 )
 module_chopin.add_proprietary_file('chopin-proprietary-files.txt')
 
