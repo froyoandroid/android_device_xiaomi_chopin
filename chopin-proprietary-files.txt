@@ -168,3 +168,16 @@ vendor/etc/init/android.hardware.secure_element@1.2-service-mediatek.rc|0c6f07a2
 # AIDL android.hardware.ir-service.example through hw_get_module("consumerir") with ro.hardware.consumerir=common
 # (vendor.prop, as stock vendor build.prop). Stock sha1 e4ee2d834ef6ed250e589ded3fe01b10751c0b98.
 vendor/lib64/hw/consumerir.common.so
+
+# Fingerprint (P4-1 userspace, frye decision 2026-12-06 18:47 WIB): stock FPC (fpc_isee, Microtrust isee) and Goodix
+# legacy fingerprint HAL modules for the LineageOS AIDL wrapper android.hardware.biometrics.fingerprint-service.xiaomi
+# (hardware/xiaomi aidl/fingerprint), which opens them with hw_get_module_by_class("fingerprint", "fpc_isee" / "goodix")
+# = fingerprint.<class>.default.so. Renamed to .default; DISABLE_CHECKELF keeps the stock bytes (their SONAME stays
+# fingerprint.<class>.so; nothing links them by SONAME). libgoodixhwfingerprint NEEDs vendor.xiaomi.hardware.fx.tunnel@1.0.
+# libgf_ca NEEDs libteecli (TEE section). Pinned to the stock V14.0.6.0 sha1s. docs/2026-12-06-p4-fingerprint-66.md section 13.
+vendor/lib64/hw/fingerprint.fpc_isee.so:vendor/lib64/hw/fingerprint.fpc_isee.default.so;DISABLE_CHECKELF|01d572534849edb814c4fdcc26dee8b7ec6c7e22
+vendor/lib64/hw/fingerprint.goodix.so:vendor/lib64/hw/fingerprint.goodix.default.so;DISABLE_CHECKELF|3830a0e7979bb5823d3541db090893954f494bef
+vendor/lib64/libgf_ca.so|ba40edbf9c590704e1c12783215c0d2d84e5b16c
+vendor/lib64/libgf_hal.so|49729a864fccb3a3cb171779168f9939e346d0db
+vendor/lib64/libgoodixhwfingerprint.so|3a4bfb07f565fb848d8accd3d183453c753dbcb7
+vendor/lib64/vendor.xiaomi.hardware.fx.tunnel@1.0.so|78e39fb2391d54756a86e5ef7bfd32c38416dc00
