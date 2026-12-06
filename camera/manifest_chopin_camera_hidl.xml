@@ -1,0 +1,46 @@
+<!--
+    chopin stock MIUI camera HAL (camerahalserver), HIDL as on stock V14.0.6.0.TKPMIXM
+    vendor/etc/vintf/manifest.xml (frye Q-CU5 2026-12-06: HIDL provider 2.6 at target-level 7,
+    no AIDL wrapper). The stock lomoeffect@1.0 impl is loaded in-process and has no stock
+    manifest entry, so none is declared here. Installed together with camerahalserver only
+    (camera blob unit): a declared HIDL HAL without its server makes getService() wait.
+    docs/2026-12-06-p4-3-camera-userspace-u1-u4-66.md section 4.
+-->
+<manifest version="1.0" type="device">
+    <hal format="hidl">
+        <name>android.hardware.camera.provider</name>
+        <transport>hwbinder</transport>
+        <version>2.6</version>
+        <interface>
+            <name>ICameraProvider</name>
+            <instance>internal/0</instance>
+        </interface>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.mediatek.hardware.camera.atms</name>
+        <transport>hwbinder</transport>
+        <version>1.0</version>
+        <interface>
+            <name>IATMs</name>
+            <instance>default</instance>
+        </interface>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.mediatek.hardware.camera.bgservice</name>
+        <transport>hwbinder</transport>
+        <version>1.1</version>
+        <interface>
+            <name>IBGService</name>
+            <instance>internal/0</instance>
+        </interface>
+    </hal>
+    <hal format="hidl">
+        <name>vendor.mediatek.hardware.camera.isphal</name>
+        <transport>hwbinder</transport>
+        <version>1.0</version>
+        <interface>
+            <name>IISPModule</name>
+            <instance>internal/0</instance>
+        </interface>
+    </hal>
+</manifest>

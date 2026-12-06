@@ -161,6 +161,8 @@
 
 # Camera
 /dev/camera_eeprom*       0660   system     camera
+# /dev/seninf_n3d: no rule on purpose. Stock 4.14 (vendor + system ueventd.rc, init.mt6893.rc)
+# has none, so it keeps the kernel default as on stock (docs/2026-12-06-p4-3-camera-userspace-u1-u4-66.md 4).
 
 #FOR VIA MODEM
 /dev/ttySDIO*             0660   radio      sdcard_rw
