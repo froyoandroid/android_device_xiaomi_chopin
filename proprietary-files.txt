@@ -1319,7 +1319,8 @@ vendor/lib64/vendor.mediatek.hardware.mtkradioex.smartratswitch-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.mtkradioex.voice-V1-ndk.so
 
 # Radio (IMS)
-vendor/etc/MNL_Config.xml
+# chopin wins (GNSS, frye Q-CBB1 2026-12-06 23:25 WIB): stock chopin MNL_Config.xml (L1Only=1) installed from chopin-proprietary-files.txt; lyriq copy not installed (docs/2026-12-06-p4-userspace-cleanup-c-66.md)
+#vendor/etc/MNL_Config.xml
 vendor/etc/apdb/APDB_MT6885_S01__W2506
 vendor/etc/apdb/APDB_MT6885_S01__W2506_ENUM
 vendor/etc/ecc_list.xml

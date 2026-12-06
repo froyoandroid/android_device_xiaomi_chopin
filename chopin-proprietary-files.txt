@@ -1012,3 +1012,8 @@ vendor/etc/128_Sepia.png
 # libvpu: DT_NEEDED by lib3a.af.assist, libSuperSensor, libSuperSensorProcessor and libaiawb_sun
 # (chopin copy; it was only in vendor/xiaomi/mt6893-common, which lyriq-6.6 does not inherit).
 vendor/lib64/libvpu.so
+
+# GNSS: stock chopin MNL_Config.xml (mnl_config 19100901.6.00.99, L1Only config/setting 1; frye Q-CBB1
+# 2026-12-06 23:25 WIB). Replaces lyriq's copy (L1Only 0, CoTMS 2.5), commented in proprietary-files.txt.
+# Pinned to the stock V14.0.6.0 sha1. docs/2026-12-06-p4-userspace-cleanup-c-66.md section 1.
+vendor/etc/MNL_Config.xml|c76b483ad37a3ba2084517827903fe8ba78754e5
