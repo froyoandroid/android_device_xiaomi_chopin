@@ -246,6 +246,12 @@ blob_fixups_chopin: blob_fixups_user_type = {
     'vendor/etc/init/vendor.xiaomi.hardware.vsimapp@1.0-iseeservice.rc': blob_fixup_hidl_on_demand(
         'vendor.xiaomi.hardware.vsimapp@1.0::IVSIMService',
     ),
+    # NFC (P3 userspace, frye decision 2026-12-06 16:13 WIB): no ST firmware debug
+    # traces, no RF parameter auto switch.
+    'vendor/etc/libnfc-hal-st.conf': blob_fixup()
+        .regex_replace(r'\nSTNFC_FW_DEBUG_ENABLED=1\n', '\nSTNFC_FW_DEBUG_ENABLED=0\n'),
+    'vendor/etc/libnfc-nci.conf': blob_fixup()
+        .regex_replace(r'\nRF_PARAMS_AUTO_SWITCH=1\n', '\nRF_PARAMS_AUTO_SWITCH=0\n'),
 }  # fmt: skip
 
 # Second module: chopin-only blobs (Microtrust/beanpod TEE, later units) from
