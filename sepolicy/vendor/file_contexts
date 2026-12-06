@@ -40,7 +40,13 @@
 /vendor/bin/motobox    u:object_r:vendor_motobox_exec:s0
 
 # Power
-/(vendor|system/vendor)/bin/hw/android\.hardware\.power-service\.pixel-libperfmgr u:object_r:hal_power_default_exec:s0
+# android.hardware.power-service.lineage-libperfmgr (frye Q-D3 2026-12-07) is labelled hal_power_default_exec
+# by device/lineage/sepolicy common/vendor/file_contexts:23 (built here: vendor is ext4, so
+# TARGET_USES_PREBUILT_VENDOR_SEPOLICY stays unset). Not repeated: libselinux nodups_specs rejects a second
+# identical spec. The pixel-libperfmgr line went with the HAL swap.
+
+# Touch feature (xiaomi_touch misc device, DT2W through the power HAL; mt6893-common sepolicy/vendor/file_contexts:36)
+/dev/xiaomi-touch                                                                      u:object_r:vendor_touchfeature_device:s0
 
 # Touch HAL
 /vendor/bin/hw/vendor\.lineage\.touch-service\.motorola    u:object_r:hal_lineage_touch_default_exec:s0

@@ -1,0 +1,26 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+// Power HAL mode extension: DOUBLE_TAP_TO_WAKE through /dev/xiaomi-touch.
+// This file (module unchanged) and power-mode.cpp (byte-identical) come from
+// android_device_xiaomi_mt6893-common lyriq-6.6 e312d617 power/ (Arian 0f7b39a2 "Add power HAL
+// extension and use xiaomi-touch to handle dt2w", eb2683ce "Provide a static lib for power mode
+// extension", Giovanni Ricca 675595f6 "Use android.hardware.power-ndk_shared"). The lyriq-6.6 chopin
+// tree does not inherit mt6893-common, so it is carried here. Linked into
+// android.hardware.power-service.lineage-libperfmgr by device.mk (soong_config
+// power_libperfmgr.mode_extension_lib = //device/xiaomi/chopin:libperfmgr-ext-xiaomi; the
+// soong_namespace is the one in ../Android.bp). frye Q-D3 2026-12-07.
+//
+
+cc_library_static {
+    name: "libperfmgr-ext-xiaomi",
+    defaults: ["android.hardware.power-ndk_shared"],
+    vendor: true,
+    srcs: [
+        "power-mode.cpp",
+    ],
+    shared_libs: [
+        "libbase",
+    ],
+}

@@ -40,3 +40,8 @@ type vendor_proc_vm, fs_type, proc_type;
 # docs/2026-12-06-p4-3-camera-blobs-b-66.md section 6)
 type sysfs_flashs, sysfs_type, fs_type;
 type sys_torch_brightness_file, sysfs_type, fs_type;
+
+# Xiaomi touch feature node /dev/xiaomi-touch (xiaomi_touch.ko misc device, 4.19 xiaomi_touch.c:161-163),
+# used by the power HAL DT2W mode extension (frye Q-D3 2026-12-07). Same type as
+# android_device_xiaomi_mt6893-common sepolicy/vendor/file.te:11.
+type vendor_touchfeature_device, dev_type;

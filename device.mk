@@ -293,9 +293,16 @@ PRODUCT_USE_DYNAMIC_PARTITIONS := true
 TARGET_BOARD_PLATFORM := mt6893
 
 # Power
+# lineage-libperfmgr = the Pixel libperfmgr power HAL plus the LineageOS device mode extension hook
+# (hardware/lineage/interfaces power-libperfmgr: whole_static_libs from soong_config
+# power_libperfmgr.mode_extension_lib; pixel-libperfmgr has no such hook). Same wiring as
+# android_device_xiaomi_mt6893-common mt6893.mk:246-257. The extension (power/power-mode.cpp, from
+# mt6893-common) handles DOUBLE_TAP_TO_WAKE through /dev/xiaomi-touch (frye Q-D3 2026-12-07 00:23 WIB).
 PRODUCT_PACKAGES += \
-    android.hardware.power-service.pixel-libperfmgr \
+    android.hardware.power-service.lineage-libperfmgr \
     vendor.mediatek.hardware.mtkpower-service.stub
+
+$(call soong_config_set,power_libperfmgr,mode_extension_lib,//$(DEVICE_PATH):libperfmgr-ext-xiaomi)
 
 $(call soong_config_set_bool,libmtkperf_client,powerhalwrap_aidl,true)
 
@@ -358,7 +365,8 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/mediatek \
     hardware/google/pixel/pixelstats \
     hardware/google/pixel/power-libperfmgr \
-    hardware/google/interfaces
+    hardware/google/interfaces \
+    hardware/lineage/interfaces/power-libperfmgr
 
 # Thermal
 # init.mi_thermald.rc starts the stock Xiaomi mi_thermald (blob and thermal-*.conf from
