@@ -95,7 +95,8 @@
  <Param name="SPK_PATH_NO_ANA" value="yes" />
  <Param name="VIR_MTK_USB_PHONECALL" value="yes" />
  <!-- P4-2c (Hark decision 2026-12-06): chopin stock V14.0.6.0 AudioParamOptions_vext.xml above, unchanged. The keys below are
-      not in chopin stock; the lyriq audio.primary.mt6893.so reads them by name. Values = lyriq AudioParamOptions_vext.xml.
+      not in chopin stock; the lyriq audio.primary.mt6893.so reads them by name. Values = lyriq AudioParamOptions_vext.xml,
+      except MTK_VOIP_SWB_ENHANCEMENT_SUPPORT = "no" (lyriq "yes"; frye Q-P2 2026-12-06, chopin VoIPv2 is tuned for WB).
       docs/2026-12-06-p4-audio-66.md section "P4-2c audio_param". -->
  <Param name="AUDIO_LEGACY_CHIP_SUPPORT" value="yes" />
  <Param name="PHONECALL_ACOUSTIC_SHOCK" value="no" />
