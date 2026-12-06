@@ -231,9 +231,6 @@
     <bool name="config_unplugTurnsOnScreen">true</bool>
     <!-- The amount to scale fullscreen snapshots for Overview and snapshot starting windows. -->
     <item name="config_highResTaskSnapshotScale" format="float" type="dimen">0.7</item>
-    <!-- Whether the always on display mode is available. This also
-         allows the device to display doze screen with pulsing effect -->
-    <bool name="config_dozePulsePickup">true</bool>
     <!-- No double-tap sensor and no UDFPS on chopin: DT2W goes through the power HAL
          DOUBLE_TAP_TO_WAKE mode (/dev/xiaomi-touch), and the fingerprint sensor is side-mounted
          (stock config_udfps_sensor_props is empty). frye Q-DU3 2026-12-07. -->
