@@ -115,3 +115,27 @@ vendor/lib64/vendor.xiaomi.hardware.mtdservice@1.2.so
 vendor/lib64/vendor.xiaomi.hardware.tidaservice@1.0.so
 vendor/lib64/vendor.xiaomi.hardware.tidaservice@1.1.so
 vendor/lib64/vendor.xiaomi.hardware.vsimapp@1.0.so
+
+# Thermal (charger/thermal T48, frye decision Q-T48-1 2026-12-06): stock Xiaomi mi_thermald and the
+# stock V14.0.6.0 thermal configs (stock throttle tables, MONITOR-BAT from 35 C). Domain vendor_mi_thermald via
+# file_contexts; the rc is init/init.mi_thermald.rc in this tree (4.19 text, no seclabel), so the stock
+# vendor/etc/init/hw/init.mi_thermald.rc is not extracted. docs/2026-12-06-sepolicy-t48-t49-thermal-health-66.md section 10.
+vendor/bin/mi_thermald
+vendor/etc/thermal-4k.conf
+vendor/etc/thermal-camera.conf
+vendor/etc/thermal-chg-only.conf
+vendor/etc/thermal-class0.conf
+vendor/etc/thermal-map.conf
+vendor/etc/thermal-mgame.conf
+vendor/etc/thermal-navigation.conf
+vendor/etc/thermal-nolimits.conf
+vendor/etc/thermal-normal.conf
+vendor/etc/thermal-per-camera.conf
+vendor/etc/thermal-per-class0.conf
+vendor/etc/thermal-per-navigation.conf
+vendor/etc/thermal-per-normal.conf
+vendor/etc/thermal-per-video.conf
+vendor/etc/thermal-phone.conf
+vendor/etc/thermal-tgame.conf
+vendor/etc/thermal-video.conf
+vendor/etc/thermald-devices.conf
