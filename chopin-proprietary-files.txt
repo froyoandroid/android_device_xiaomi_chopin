@@ -155,6 +155,15 @@ vendor/etc/libnfc-hal-st.conf
 vendor/etc/libnfc-nci.conf
 vendor/firmware/st21nfc_fw.bin
 
+# Secure element (UICC SIM1, P3d, frye decision 2026-12-06 17:15 WIB): the AIDL MediaTek UICC SE service from
+# the LineageOS lyriq vendor, TheMuppets/proprietary_vendor_motorola_lyriq lineage-24.0 b9abf5acdd9a (as LineageOS android_device_motorola_lyriq
+# lineage-24.0 proprietary-files.txt:1263-1264). Despite the @1.2 file name it is AIDL
+# (android.hardware.secure_element-V1-ndk, radio.sim/modem-V3-ndk, mtkradioex.sim/se-V1-ndk; the two mtkradioex
+# libs come from lyriq-chopin). Pinned because the chopin stock dump has the old HIDL binary at the same path.
+# Domain mtk_hal_secure_element (sepolicy_vndr file_contexts).
+vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek|84b19a1f878dc4bf4a870b4f74bcda2e9113f376
+vendor/etc/init/android.hardware.secure_element@1.2-service-mediatek.rc|0c6f07a2b8522a52e23d3a20151c0360a7c441c6
+
 # Consumer IR (P3 userspace, frye decision 2026-12-06 16:13 WIB): stock legacy HAL module for /dev/irtx, loaded by
 # AIDL android.hardware.ir-service.example through hw_get_module("consumerir") with ro.hardware.consumerir=common
 # (vendor.prop, as stock vendor build.prop). Stock sha1 e4ee2d834ef6ed250e589ded3fe01b10751c0b98.
