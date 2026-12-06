@@ -4,103 +4,172 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
-    <!-- Array of light sensor LUX values to define our levels for auto backlight brightness support.
-      The N entries of this array define N  1 zones as follows:
-         Zone 0:        0 <= LUX < array[0]
-         Zone 1:        array[0] <= LUX < array[1]
-         ...
-         Zone N:        array[N - 1] <= LUX < array[N]
-         Zone N + 1     array[N] <= LUX < infinity
-         Must be overridden in platform specific overlays -->
+    <!-- chopin LCD auto-brightness (frye Q-DU7 2026-12-07). Source: stock vendor/overlay/FrameworkResOverlayExt.apk
+         and product/overlay/AospFrameworkResOverlay.apk (identical arrays, V14.0.6.0.TKPMIXM). Mapping = stock:
+         lux levels + nits curve here, nits <-> backlight from /vendor/etc/displayconfig/display_id_0.xml
+         (screenBrightnessMap). config_screenBrightnessNits / config_screenBrightnessBacklight are not set (stock sets
+         neither; the display config map replaces them). Stock config_autoBrightnessLcdBacklightValues is not used:
+         it is on MIUI's 0..2047 scale and the framework reads that array as 0..255. -->
     <integer-array name="config_autoBrightnessLevels">
+        <item>1</item>
         <item>2</item>
+        <item>4</item>
+        <item>6</item>
+        <item>8</item>
+        <item>10</item>
+        <item>15</item>
+        <item>20</item>
+        <item>25</item>
+        <item>30</item>
+        <item>35</item>
+        <item>40</item>
+        <item>45</item>
+        <item>50</item>
+        <item>55</item>
+        <item>60</item>
+        <item>65</item>
+        <item>70</item>
+        <item>75</item>
+        <item>80</item>
+        <item>85</item>
+        <item>90</item>
+        <item>95</item>
+        <item>100</item>
+        <item>120</item>
+        <item>140</item>
+        <item>160</item>
+        <item>180</item>
+        <item>200</item>
+        <item>220</item>
+        <item>240</item>
+        <item>260</item>
+        <item>280</item>
+        <item>300</item>
+        <item>320</item>
+        <item>340</item>
+        <item>360</item>
+        <item>380</item>
+        <item>400</item>
+        <item>420</item>
+        <item>440</item>
+        <item>460</item>
+        <item>480</item>
+        <item>500</item>
+        <item>700</item>
+        <item>900</item>
+        <item>1100</item>
+        <item>1300</item>
+        <item>1500</item>
+        <item>1700</item>
+        <item>1900</item>
+        <item>2000</item>
+        <item>2500</item>
+        <item>3000</item>
+        <item>3500</item>
+        <item>4000</item>
+        <item>4500</item>
+    </integer-array>
+    <array name="config_autoBrightnessDisplayValuesNits">
+        <item>5</item>
+        <item>5</item>
+        <item>6</item>
+        <item>15</item>
+        <item>21</item>
+        <item>27</item>
+        <item>36</item>
+        <item>52</item>
+        <item>71</item>
+        <item>87</item>
+        <item>97</item>
+        <item>98</item>
+        <item>98</item>
+        <item>98</item>
+        <item>99</item>
+        <item>99</item>
+        <item>100</item>
+        <item>100</item>
+        <item>100</item>
+        <item>101</item>
+        <item>101</item>
+        <item>102</item>
+        <item>103</item>
+        <item>103</item>
+        <item>103</item>
+        <item>106</item>
+        <item>108</item>
+        <item>110</item>
+        <item>112</item>
+        <item>114</item>
+        <item>116</item>
+        <item>118</item>
+        <item>119</item>
+        <item>122</item>
+        <item>123</item>
+        <item>125</item>
+        <item>128</item>
+        <item>130</item>
+        <item>131</item>
+        <item>134</item>
+        <item>136</item>
+        <item>137</item>
+        <item>140</item>
+        <item>142</item>
+        <item>144</item>
+        <item>169</item>
+        <item>196</item>
+        <item>222</item>
+        <item>248</item>
+        <item>270</item>
+        <item>300</item>
+        <item>320</item>
+        <item>335</item>
+        <item>407</item>
+        <item>472</item>
+        <item>536</item>
+        <item>550</item>
+        <item>550</item>
+    </array>
+    <!-- Ambient / screen hysteresis: stock FrameworkResOverlayExt (ambient levels 7, thresholds 8; screen levels 0,
+         thresholds 1). -->
+    <integer-array name="config_ambientThresholdLevels">
+        <item>2</item>
+        <item>10</item>
+        <item>30</item>
+        <item>100</item>
+        <item>800</item>
+        <item>2000</item>
+        <item>4000</item>
+    </integer-array>
+    <integer-array name="config_ambientBrighteningThresholds">
         <item>4</item>
         <item>5</item>
         <item>10</item>
-        <item>40</item>
+        <item>30</item>
         <item>100</item>
-        <item>325</item>
-        <item>1250</item>
-        <item>3500</item>
-        <item>5500</item>
-        <item>10000</item>
-        <item>50000</item>
-        <item>100000</item>
+        <item>400</item>
+        <item>600</item>
+        <item>1000</item>
     </integer-array>
-
-    <!-- Array of desired screen brightness in nits corresponding to the lux values
-      in the config_autoBrightnessLevels array. As with config_screenBrightnessMinimumNits and
-      config_screenBrightnessMaximumNits, the display brightness is defined as the measured
-      brightness of an all-white image.
-
-      If this is defined then:
-      - config_autoBrightnessLcdBacklightValues should not be defined
-      - config_screenBrightnessNits must be defined
-      - config_screenBrightnessBacklight must be defined
-
-      This array should have size one greater than the size of the config_autoBrightnessLevels
-      array. The brightness values must be non-negative and non-decreasing. This must be
-      overridden in platform specific overlays -->
-    <array name="config_autoBrightnessDisplayValuesNits">
-        <item>3</item>
-        <item>7</item>
-        <item>10</item>
-        <item>12</item>
-        <item>24</item>
-        <item>82</item>
-        <item>96</item>
-        <item>130</item>
-        <item>192</item>
-        <item>325</item>
-        <item>500</item>
-        <item>700</item>
+    <integer-array name="config_ambientDarkeningThresholds">
         <item>800</item>
-        <item>1000</item>
-    </array>
-
-    <!-- An array describing the screen's backlight values corresponding to the brightness
-         values in the config_screenBrightnessNits array.
-         This array should be equal in size to config_screenBrightnessBacklight. -->
-    <array name="config_screenBrightnessBacklight">
-        <item>9</item>
-        <item>26</item>
-        <item>34</item>
-        <item>36</item>
-        <item>52</item>
-        <item>95</item>
-        <item>102</item>
-        <item>118</item>
-        <item>141</item>
-        <item>175</item>
-        <item>219</item>
-        <item>233</item>
-        <item>241</item>
-        <item>255</item>
-    </array>
-
-    <!-- An array of floats describing the screen brightness in nits corresponding to the backlight
-         values in the config_screenBrightnessBacklight array.  On OLED displays these  values
-         should be measured with an all white image while the display is in the fully on state.
-         Note that this value should *not* reflect the maximum brightness value for any high
-         brightness modes but only the maximum brightness value obtainable in a sustainable manner.
-
-         This array should be equal in size to config_screenBrightnessBacklight -->
-    <array name="config_screenBrightnessNits">
-        <item>3</item>
-        <item>7</item>
-        <item>10</item>
-        <item>12</item>
-        <item>24</item>
-        <item>82</item>
-        <item>96</item>
-        <item>130</item>
-        <item>192</item>
-        <item>325</item>
-        <item>500</item>
-        <item>700</item>
         <item>800</item>
-        <item>1000</item>
+        <item>500</item>
+        <item>500</item>
+        <item>500</item>
+        <item>500</item>
+        <item>500</item>
+        <item>500</item>
+    </integer-array>
+    <array name="config_screenThresholdLevels">
     </array>
+    <integer-array name="config_screenBrighteningThresholds">
+        <item>0</item>
+    </integer-array>
+    <integer-array name="config_screenDarkeningThresholds">
+        <item>0</item>
+    </integer-array>
+    <!-- stock FrameworkResOverlayExt / AospFrameworkResOverlay: 100% (framework 300%). -->
+    <fraction name="config_autoBrightnessAdjustmentMaxGamma">100%</fraction>
 
     <!-- Indicate available ColorDisplayManager.COLOR_MODE_xxx. -->
     <integer-array name="config_availableColorModes">
@@ -113,18 +182,20 @@
          when adapting to brighter or darker environments.  This parameter controls how quickly
          brightness changes occur in response to an observed change in light level that exceeds the
          hysteresis threshold. -->
-    <integer name="config_autoBrightnessBrighteningLightDebounce">500</integer>
-    <integer name="config_autoBrightnessDarkeningLightDebounce">500</integer>
+    <integer name="config_autoBrightnessBrighteningLightDebounce">1000</integer>
+    <integer name="config_autoBrightnessDarkeningLightDebounce">1000</integer>
 
     <!-- Flag indicating whether we should enable the automatic brightness.
          Software implementation will be used if config_hardware_auto_brightness_available is not set -->
     <bool name="config_automatic_brightness_available">true</bool>
 
+    <!-- Minimum / default: stock product/overlay/AospFrameworkResOverlay.apk (frye Q-DU7 2026-12-07). The dim level
+         (config_screenBrightnessDimFloat) is the framework 0.05, as on stock. -->
     <!-- Minimum screen brightness setting allowed by power manager.
          -2 is invalid so setting will resort to int value specified above.
          Set this to 0.0 to allow screen to go to minimal brightness.
          The user is forbidden from setting the brightness below this level. -->
-    <item format="float" name="config_screenBrightnessSettingMinimumFloat" type="dimen">0.03418803</item>
+    <item format="float" name="config_screenBrightnessSettingMinimumFloat" type="dimen">0.00537634</item>
 
     <!-- Maximum screen brightness allowed by the power manager.
          -2 is invalid so setting will resort to int value specified above.
@@ -135,12 +206,8 @@
     <!-- Default screen brightness setting set.
          -2 is invalid so setting will resort to int value specified above.
          Must be in the range specified by minimum and maximum. -->
-    <item format="float" name="config_screenBrightnessSettingDefaultFloat" type="dimen">0.03418803</item>
+    <item format="float" name="config_screenBrightnessSettingDefaultFloat" type="dimen">0.14956</item>
 
-    <!-- Screen brightness used to dim the screen when the user activity
-         timeout expires.  May be less than the minimum allowed brightness setting
-         that can be set by the user. -->
-    <item format="float" name="config_screenBrightnessDimFloat" type="dimen">0.03418803</item>
     <!-- The default refresh rate for a given device. Change this value to set a higher default
          refresh rate. If the hardware composer on the device supports display modes with a higher
          refresh rate than the default value specified here, the framework may use those higher

@@ -176,6 +176,12 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.location.gps.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.location.gps.xml
 
+# Display config: stock product/etc/displayconfig/display_id_0.xml brightness-nits map (1 nit .. 470 nits) with the
+# first point at 0.0 (gki-porting 8bcff96: Android 16 constrainNitsAndBacklightArrays rejects a first point above
+# the backlight minimum; stock 0.005376344 > config_screenBrightnessSettingMinimumFloat 0.00537634). frye Q-DU7.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/display_id_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_0.xml
+
 # Graphics
 PRODUCT_PACKAGES += \
     android.hardware.memtrack-service.mediatek
