@@ -303,8 +303,11 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/interfaces
 
 # Thermal
+# init.mi_thermald.rc starts the stock Xiaomi mi_thermald (blob and thermal-*.conf from
+# vendor/xiaomi/chopin, chopin-proprietary-files.txt).
 PRODUCT_PACKAGES += \
-    android.hardware.thermal-service.mediatek
+    android.hardware.thermal-service.mediatek \
+    init.mi_thermald.rc
 
 PRODUCT_COPY_FILES += \
     $(DEVICE_PATH)/configs/thermal_info_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/thermal_info_config.json
