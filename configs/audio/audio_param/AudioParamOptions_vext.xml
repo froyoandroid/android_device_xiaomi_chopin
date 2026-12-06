@@ -102,5 +102,5 @@
  <Param name="PLAYBACK_USE_24BITS_ONLY" value="yes" />
  <Param name="VOW_BARGE_IN_CAPTURE" value="Capture_2" />
  <Param name="MTK_USB_PHONECALL_WA" value="" />
- <Param name="MTK_VOIP_SWB_ENHANCEMENT_SUPPORT" value="yes" />
+ <Param name="MTK_VOIP_SWB_ENHANCEMENT_SUPPORT" value="no" />
 </AudioParamOptions>
