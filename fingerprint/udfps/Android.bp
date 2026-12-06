@@ -1,0 +1,24 @@
+//
+// Copyright (C) 2022-2024 The LineageOS Project
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+// Copied from froyoandroid/android_hardware_xiaomi lyriq-6.6 948c66e fingerprint/Android.bp
+// (see ../README.md); the libudfps_extension.xiaomi stanza (SurfaceFlinger UDFPS extension,
+// Qualcomm sde_drm.h) is left out: chopin has a side-mounted sensor. Hark 2026-12-06.
+//
+
+cc_library_static {
+    name: "libudfpshandlerfactory",
+    srcs: ["UdfpsHandler.cpp"],
+    vendor: true,
+    header_libs: ["xiaomifingerprint_headers"],
+}
+
+cc_library_headers {
+    name: "xiaomifingerprint_headers",
+    export_include_dirs: ["include"],
+    vendor: true,
+    header_libs: ["libhardware_headers"],
+    export_header_lib_headers: ["libhardware_headers"],
+}

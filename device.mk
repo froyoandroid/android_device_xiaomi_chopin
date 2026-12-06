@@ -142,11 +142,12 @@ PRODUCT_PACKAGES += \
 # Stock FPC (fpc_isee) / Goodix HAL blobs come from vendor/xiaomi/chopin (chopin-proprietary-files.txt),
 # TAs 7778c03f / 8888c03f from the TEE section. uinput idc/kl = stock system_a copies (sha1 in
 # docs/2026-12-06-p4-fingerprint-66.md section 13). Sensor type: persist.vendor.fingerprint.type (vendor.prop).
-# TODO(P4-1, Q-P41-1): the HAL service android.hardware.biometrics.fingerprint-service.xiaomi lives in
-# hardware/xiaomi, which is not in this build (local_manifests/chopin.xml, PRODUCT_SOONG_NAMESPACES).
-# Exporting that namespace clashes on 7 module names with vendor/xiaomi/chopin prebuilts
-# (docs/2026-12-06-xiaomi-hidl-ifaces-66.md section 2.2 + vendor.xiaomi.hardware.fx.tunnel@1.0), so it is
-# not added to PRODUCT_PACKAGES until frye picks how to resolve that.
+# HAL service: AIDL wrapper android.hardware.biometrics.fingerprint-service.xiaomi in fingerprint/
+# (copied from froyoandroid/android_hardware_xiaomi lyriq-6.6 948c66e, see fingerprint/README.md;
+# frye decision Q-P41-1 = (c), 2026-12-06). Its rc and VINTF fragment come with the module.
+PRODUCT_PACKAGES += \
+    android.hardware.biometrics.fingerprint-service.xiaomi
+
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml \
     $(LOCAL_PATH)/configs/idc/uinput-fpc.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/uinput-fpc.idc \
