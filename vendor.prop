@@ -53,8 +53,9 @@ ro.vendor.bt.platform=6893
 # ro.vendor.camera3.zsl.default=260 and ro.vendor.camera.isp.support.colorspace=0 = stock chopin vendor build.prop;
 # the lyriq-only keys physical.num, insensorzoom, mot.jpegmaxscaleratio, vidhance.IHCon are gone (frye Q-CB5 2026-12-06,
 # docs/2026-12-06-p4-3-camera-blobs-b-66.md section 4).
+# persist.vendor.camera.expose.aux (lyriq-only) is gone; ro.vendor.mtk_cam_security_support=0 stays, set once (frye Q-CBB4
+# 2026-12-06 23:25 WIB, docs/2026-12-06-p4-userspace-cleanup-c-66.md section 3).
 camera.disable_zsl_mode=1
-persist.vendor.camera.expose.aux=1
 persist.vendor.camera3.pipeline.bufnum.base.imgo=4
 persist.vendor.camera3.pipeline.bufnum.base.lcso=4
 persist.vendor.camera3.pipeline.bufnum.base.rrzo=4
