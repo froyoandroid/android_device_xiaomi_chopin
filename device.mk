@@ -88,6 +88,14 @@ PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/audio/usb_audio_accessory_only_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_accessory_only_policy_configuration.xml \
     $(LOCAL_PATH)/configs/audio/le_audio_codec_capabilities.xml:$(TARGET_COPY_OUT_VENDOR)/etc/le_audio_codec_capabilities.xml
 
+# audio_param options (P4-2c, frye Q-U2 2026-12-06): devtree-owned merge = chopin stock AudioParamOptions(_vext).xml
+# (MTK_AUDIO_SPEAKER_PATH=smartpa_cirrus_cs35l41, MTK_AUDIO_NUMBER_OF_MIC=2) + the lyriq-HAL-only keys. The rest of
+# the chopin audio_param set comes from vendor/xiaomi/chopin (chopin-proprietary-files.txt); lyriq-only types stay in
+# lyriq-chopin. No other PRODUCT_COPY_FILES pair writes these two destinations.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/audio/audio_param/AudioParamOptions.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param/AudioParamOptions.xml \
+    $(LOCAL_PATH)/configs/audio/audio_param/AudioParamOptions_vext.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_param/AudioParamOptions_vext.xml
+
 PRODUCT_COPY_FILES += \
     frameworks/av/services/audiopolicy/config/audio_policy_volumes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_volumes.xml \
     frameworks/av/services/audiopolicy/config/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
