@@ -252,4 +252,11 @@
         <transport>hwbinder</transport>
         <fqname>@1.0::IVSIMService/default</fqname>
     </hal>
+    <!-- Stock MediaTek UICC secure element (android.hardware.secure_element@1.2-service-mediatek,
+         chopin-proprietary-files.txt). Stock vendor manifest: @1.2::ISecureElement/SIM1 only. -->
+    <hal format="hidl">
+        <name>android.hardware.secure_element</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.2::ISecureElement/SIM1</fqname>
+    </hal>
 </manifest>

@@ -216,9 +216,21 @@ PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(DEVICE_PATH)/configs/media,$(TARGET_COPY_OUT_VENDOR)/etc)
 
 # NFC
-# TODO(X1): ST21NFC + ST54 eSE (chopin) HALs and permissions. The lyriq NXP
-# NFC/SE services, SKU de eSE permissions and NFC permission files were
-# removed (Hark decision 2026-12-05).
+# ST21NFC: AIDL android.hardware.nfc-service.st (hardware/st/nfc) on /dev/st21nfc with the
+# stock confs and firmware (chopin-proprietary-files.txt). UICC secure element: the stock
+# android.hardware.secure_element@1.2-service-mediatek (SIM1). No eSE secure element HAL
+# (stock ships none for the ST54), so no se.omapi.ese feature.
+PRODUCT_PACKAGES += \
+    android.hardware.nfc-service.st \
+    com.android.nfc_extras \
+    Tag
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.nfc.hce.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hce.xml \
+    frameworks/native/data/etc/android.hardware.nfc.hcef.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.hcef.xml \
+    frameworks/native/data/etc/android.hardware.nfc.uicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.uicc.xml \
+    frameworks/native/data/etc/android.hardware.nfc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.nfc.xml \
+    frameworks/native/data/etc/android.hardware.se.omapi.uicc.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.se.omapi.uicc.xml
 
 # Overlays
 $(call inherit-product, hardware/mediatek/overlay/mssi.mk)
