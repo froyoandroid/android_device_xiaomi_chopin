@@ -363,6 +363,10 @@ on post-fs-data
 
     #Fingerprint
     chmod 0666 /dev/goodix_fp
+    # stock init.mfp-daemon.rc post-fs-data dirs used by the fpc_isee / Goodix HAL blobs
+    mkdir /data/vendor/fpc 0770 system system
+    mkdir /data/vendor/fpdump 0770 system system
+    mkdir /data/vendor/gf_data 0770 system system
 
     #v4l2 codec
     chmod 0660 /dev/vcu
@@ -717,6 +721,23 @@ on early-boot
 
 on boot
     write /proc/bootprof "INIT:boot"
+
+    # Fingerprint (stock init.mfp-daemon.rc on boot, ported to 6.6). Goodix gf_spi_tee: /dev/goodix_fp and the
+    # spi1.0 authen_fd/performance node (libgf_hal writes /sys/bus/spi/devices/spi1.0/authen_fd/performance;
+    # stock rc said spi5.0). FPC fpc1022_tee: platform device "fingerprint" attributes. The stock
+    # /dev/input/event2 and /dev/xiaomi-fp lines are not ported (frye 2026-12-06).
+    chown system system /dev/goodix_fp
+    chown system system /sys/devices/platform/soc/11010000.spi1/spi_master/spi1/spi1.0/authen_fd/performance
+    chmod 0660 /sys/devices/platform/soc/11010000.spi1/spi_master/spi1/spi1.0/authen_fd/performance
+    chown system system /sys/bus/platform/devices/fingerprint/clk_enable
+    chmod 0660 /sys/bus/platform/devices/fingerprint/clk_enable
+    chown system system /sys/bus/platform/devices/fingerprint/wakeup_enable
+    chmod 0660 /sys/bus/platform/devices/fingerprint/wakeup_enable
+    chown system system /sys/bus/platform/devices/fingerprint/irq
+    chmod 0660 /sys/bus/platform/devices/fingerprint/irq
+    chown system system /sys/bus/platform/devices/fingerprint/hw_reset
+    chmod 0660 /sys/bus/platform/devices/fingerprint/hw_reset
+    chown system system /sys/bus/platform/devices/fingerprint/fingerdown_wait
 
     write /proc/sys/vm/dirty_writeback_centisecs 300
     chmod 0660 /sys/power/autosleep
