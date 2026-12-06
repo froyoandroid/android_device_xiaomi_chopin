@@ -374,6 +374,17 @@ PRODUCT_COPY_FILES += \
 # TODO(P3/X1): xiaomi_touch (/dev/xiaomi-touch) + touch HAL; the Moto
 # touch HAL (vendor.lineage.touch-service.motorola) was removed.
 
+# Touch firmware for recovery (frye Q-D4 2026-12-07 00:14 WIB; same copy as gki-porting device.mk:17-25).
+# nt36672c_spi.ko is loaded from the vendor ramdisk in recovery
+# (device/xiaomi/chopin-kernels 6.6/vendor_ramdisk.modules.load.recovery:138), where /vendor is not
+# mounted, and the NT36672C has no flash: it downloads its firmware on every probe and resume. The ACK 6.6
+# loader searches /lib/firmware after the firmware_class.path entries (drivers/base/firmware_loader/main.c
+# fw_path). Only the fw images (frye Q-D4); the mp (MP selftest) images are installed to /vendor/firmware only.
+# Names: novatek,fw-name in chopin-touch.dtsi (cfg_0 panel 36, cfg_1 panel 42).
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/chopin/proprietary/vendor/firmware/novatek_nt36672c_k10a_fw01.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/novatek_nt36672c_k10a_fw01.bin \
+    vendor/xiaomi/chopin/proprietary/vendor/firmware/novatek_nt36672c_k10a_fw02.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/novatek_nt36672c_k10a_fw02.bin
+
 # USB
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.mediatek \

@@ -1017,3 +1017,13 @@ vendor/lib64/libvpu.so
 # 2026-12-06 23:25 WIB). Replaces lyriq's copy (L1Only 0, CoTMS 2.5), commented in proprietary-files.txt.
 # Pinned to the stock V14.0.6.0 sha1. docs/2026-12-06-p4-userspace-cleanup-c-66.md section 1.
 vendor/etc/MNL_Config.xml|c76b483ad37a3ba2084517827903fe8ba78754e5
+
+# Touch firmware (NT36672C, k10a panels; frye Q-D4 2026-12-07 00:14 WIB): the novatek,fw-name and
+# novatek,mp-name of chopin-touch.dtsi cfg_0 (panel 36, fw01/mp01) and cfg_1 (panel 42, fw02/mp02), loaded by
+# nt36672c_spi with request_firmware from /vendor/firmware. Pinned to the stock V14.0.6.0.TKPMIXM sha1.
+# fw01/fw02 are also copied to the vendor ramdisk by device.mk (recovery touch).
+# docs/2026-12-07-p4-display-touch-userspace-66.md section 3.
+vendor/firmware/novatek_nt36672c_k10a_fw01.bin|c91946abf5f1b156726fa5db6adc971edeabcc45
+vendor/firmware/novatek_nt36672c_k10a_fw02.bin|029748a9555bfd3ad24a6ec68d4189d01c895b5a
+vendor/firmware/novatek_nt36672c_k10a_mp01.bin|7469107324c8b2e61884efcffec6015bebde9246
+vendor/firmware/novatek_nt36672c_k10a_mp02.bin|38940517234b95c084f2ecc016cf25796fd01fe2
