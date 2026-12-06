@@ -682,6 +682,10 @@ on post-fs-data
 	mkdir /data/vendor/thermal/ 0775 system system
 	mkdir /data/vendor/thermal/config 0775 system system
 
+    # NFC: ST21NFC HAL storage (HAL_EVENT_LOG_STORAGE / libstpropnci default /data/vendor/nfc,
+    # labelled nfc_data_vendor_file by sepolicy_vndr)
+    mkdir /data/vendor/nfc 0770 nfc nfc
+
     #MCUPM log
     chmod 0620 /sys/class/misc/mcupm/mcupm_mobile_log
     chown root system /sys/class/misc/mcupm/mcupm_mobile_log
