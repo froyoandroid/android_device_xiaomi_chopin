@@ -332,9 +332,14 @@ PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.usb.host.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.usb.host.xml
 
 # Vibrator
-$(call soong_config_set_bool,mediatek_vibrator,supports_effects,true)
+# aw8697 (i2c9 0x5a) is an input force-feedback device named "aw8697_haptic"; the QTI
+# input-FF HAL (vendor/qcom/opensource/vibrator) drives it. excluded-input-devices.xml keeps
+# the haptic input device away from InputReader.
 PRODUCT_PACKAGES += \
-    android.hardware.vibrator-service.mediatek
+    vendor.qti.hardware.vibrator.service
+
+PRODUCT_COPY_FILES += \
+    vendor/qcom/opensource/vibrator/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml
 
 # WiFi
 $(call soong_config_set_bool,mediatek_wifi_hal,use_pre_baklava_qpr0_struct,true)

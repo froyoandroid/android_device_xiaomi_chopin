@@ -3,8 +3,9 @@
 # lyriq SPI clients, Moto touchscreen class). TODO(chopin): re-derive each one from the chopin 6.6 DT
 # once those board nodes are ported (the 6.6 chopin overlay has no charger/fuel-gauge nodes yet); the
 # SoC/PMIC entries (mali, extcon_usb, pwrap RTC, spmi, adsp, consys, MT6360 charger/TCPC on i2c5) stay:
-# chopin has the MT6360 PMU (4.19 xiaomi-mt6893-common.dtsi &mt6360_pmu, &mt6360_typec). Vibrator 9-005a is kept:
-# chopin has aw8697 at i2c9 0x5a (4.19 xiaomi-mt6893-common.dtsi), path UNVERIFIED on 6.6.
+# chopin has the MT6360 PMU (4.19 xiaomi-mt6893-common.dtsi &mt6360_pmu, &mt6360_typec).
+# The lyriq LED-class vibrator labels (9-005a/leds/vibrator/*) are gone: the chopin aw8697 driver has no
+# LED class device, it is an input FF device (P3 userspace, Hark decision 2026-12-06).
 
 # Extcon
 genfscon sysfs /devices/platform/extcon_usb/extcon/extcon0/cable.0/name                          u:object_r:sysfs_extcon:s0
@@ -81,12 +82,6 @@ genfscon sysfs /bus/platform/drivers/mtk_nanohub/algo_params u:object_r:sysfs_se
 # Touchpanel
 #genfscon sysfs /class/touchscreen u:object_r:vendor_sysfs_touchpanel:s0
 #genfscon sysfs /devices/virtual/touchscreen u:object_r:vendor_sysfs_touchpanel:s0
-
-# Vibrator
-genfscon sysfs /devices/platform/soc/11cb1000.i2c/i2c-9/9-005a/leds/vibrator/state u:object_r:sysfs_vibrator:s0
-genfscon sysfs /devices/platform/soc/11cb1000.i2c/i2c-9/9-005a/leds/vibrator/activate u:object_r:sysfs_vibrator:s0
-genfscon sysfs /devices/platform/soc/11cb1000.i2c/i2c-9/9-005a/leds/vibrator/brightness u:object_r:sysfs_vibrator:s0
-genfscon sysfs /devices/platform/soc/11cb1000.i2c/i2c-9/9-005a/leds/vibrator/duration u:object_r:sysfs_vibrator:s0
 
 # VM
 genfscon proc /sys/vm/min_free_kbytes u:object_r:vendor_proc_vm:s0
