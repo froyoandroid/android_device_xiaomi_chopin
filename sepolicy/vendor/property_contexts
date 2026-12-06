@@ -49,3 +49,6 @@ vendor.sys.feature_state                   u:object_r:vendor_payment_security_pr
 vendor.sys.rpmb_state                      u:object_r:vendor_payment_security_prop:s0
 persist.vendor.sys.fp.                     u:object_r:vendor_fp_prop:s0
 ro.boot.cpuid                              u:object_r:vendor_cpuid_prop:s0
+
+# mi_thermald (charger/thermal T48): data path property it reads and sets (stock/4.19 name)
+vendor.sys.thermal.data.path               u:object_r:vendor_thermal_prop:s0

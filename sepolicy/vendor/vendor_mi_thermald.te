@@ -1,0 +1,40 @@
+# mi_thermald: stock Xiaomi thermal daemon (vendor/bin/mi_thermald, stock V14.0.6.0, sha1
+# 8e37c1001cad047e2b5b15c66cd363e74a81f963). Charger/thermal T48 (Hark decision 2026-12-06),
+# docs/2026-12-06-sepolicy-t48-t49-thermal-health-66.md. Rules = the stock mi_thermald
+# rules (stock vendor_sepolicy.cil) narrowed to the paths in the binary's strings and
+# vendor/etc/thermald-devices.conf, on the 6.6 labels. No generic sysfs write (stock had one).
+type vendor_mi_thermald, domain;
+type vendor_mi_thermald_exec, exec_type, file_type, vendor_file_type;
+
+init_daemon_domain(vendor_mi_thermald)
+
+# /sys/class/thermal, thermal_zone*/{type,temp} (incl. the board thermistor zones),
+# cooling_device*/{type,cur_state} and the Xiaomi thermal_message class device
+# (/sys/class/thermal/thermal_message/*): all under /sys/class/thermal and
+# /sys/devices/virtual/thermal = sysfs_therm (sepolicy_vndr genfs). Writes: cooling device
+# cur_state (gpu, battery, backlight, modem coolers) and thermal_message nodes
+# (temp_state, charge_control, board_sensor_temp, cpu_limits, ...).
+r_dir_file(vendor_mi_thermald, sysfs_therm)
+allow vendor_mi_thermald sysfs_therm:file w_file_perms;
+
+# battery psy capacity / current_now (read only; the FCC thermal vote goes through the
+# thermal class above, not through a psy file).
+r_dir_file(vendor_mi_thermald, sysfs_batteryinfo)
+
+# lcd-backlight brightness (read only, as on stock).
+r_dir_file(vendor_mi_thermald, sysfs_leds)
+
+# CPU frequency limits: cpu*/cpufreq/scaling_max_freq (read access comes from domain).
+allow vendor_mi_thermald sysfs_devices_system_cpu:file w_file_perms;
+
+# /data/vendor/thermal (created by init.mt6893.rc, system 0775): config/ subdir, dumps,
+# thermal-global-mode, decrypt.txt.
+allow vendor_mi_thermald thermal_core_data_file:dir create_dir_perms;
+allow vendor_mi_thermald thermal_core_data_file:file create_file_perms;
+
+# vendor.sys.thermal.data.path (property_contexts)
+set_prop(vendor_mi_thermald, vendor_thermal_prop)
+
+# chown/fowner on its data files; timerfd alarm clock and EPOLLWAKEUP (stock and 4.19).
+allow vendor_mi_thermald self:capability { chown fowner };
+allow vendor_mi_thermald self:capability2 { block_suspend wake_alarm };
