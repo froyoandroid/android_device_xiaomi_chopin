@@ -394,7 +394,7 @@ PRODUCT_COPY_FILES += \
 
 # Touch firmware for recovery (frye Q-D4 2026-12-07 00:14 WIB; same copy as gki-porting device.mk:17-25).
 # nt36672c_spi.ko is loaded from the vendor ramdisk in recovery
-# (device/xiaomi/chopin-kernels 6.6/vendor_ramdisk.modules.load.recovery:138), where /vendor is not
+# (device/xiaomi/chopin-kernels 6.6/vendor_ramdisk.modules.load.recovery:139), where /vendor is not
 # mounted, and the NT36672C has no flash: it downloads its firmware on every probe and resume. The ACK 6.6
 # loader searches /lib/firmware after the firmware_class.path entries (drivers/base/firmware_loader/main.c
 # fw_path). Only the fw images (frye Q-D4); the mp (MP selftest) images are installed to /vendor/firmware only.
