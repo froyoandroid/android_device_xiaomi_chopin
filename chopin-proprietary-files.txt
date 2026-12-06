@@ -181,3 +181,15 @@ vendor/lib64/libgf_ca.so|ba40edbf9c590704e1c12783215c0d2d84e5b16c
 vendor/lib64/libgf_hal.so|49729a864fccb3a3cb171779168f9939e346d0db
 vendor/lib64/libgoodixhwfingerprint.so|3a4bfb07f565fb848d8accd3d183453c753dbcb7
 vendor/lib64/vendor.xiaomi.hardware.fx.tunnel@1.0.so|78e39fb2391d54756a86e5ef7bfd32c38416dc00
+
+# Audio: CS35L41 DSP tuning (P4-2b userspace, frye decision Q-A1 2026-12-06 19:21 WIB). The kdm cs35l41 copy reads
+# cirrus,subsystem-id = "chopin" (chopin-modules chopin-audio.dtsi) as the wm_adsp system name; wm_adsp then requests
+# cirrus/cs35l41-dsp1-spk-prot-chopin.wmfw for both amps (shared) and the coefficients
+# cirrus/cs35l41-dsp1-spk-prot-chopin.bin (@0x40, no prefix) / cirrus/cs35l41-dsp1-spk-prot-chopin-rcv.bin
+# (@0x42, sound-name-prefix "RCV", lower-cased). Stock sources: cs35l41-dsp1-spk-prot.{wmfw,bin},
+# RCV-cs35l41-dsp1-spk-prot.bin, pinned to the stock V14.0.6.0 sha1s. docs/2026-12-06-p4-audio-66.md section P4-2b userspace.
+# TODO(Q-A3, calibration deferred): cs35l41-dsp1-spk-cali.{wmfw,bin}, RCV-cs35l41-dsp1-spk-cali.bin, cs35l41-delta-*.txt,
+# etc/cs35l41_cal.wav are not packaged.
+vendor/firmware/RCV-cs35l41-dsp1-spk-prot.bin:vendor/firmware/cirrus/cs35l41-dsp1-spk-prot-chopin-rcv.bin|acf0c55a0d3a4ccfa26874c8eb59972ec0a3b40c
+vendor/firmware/cs35l41-dsp1-spk-prot.bin:vendor/firmware/cirrus/cs35l41-dsp1-spk-prot-chopin.bin|0b954590765cd6c7a1eb873a70a92b677e6d37ed
+vendor/firmware/cs35l41-dsp1-spk-prot.wmfw:vendor/firmware/cirrus/cs35l41-dsp1-spk-prot-chopin.wmfw|318e3d49da175dcc93ecee3e59d959542c61580c
