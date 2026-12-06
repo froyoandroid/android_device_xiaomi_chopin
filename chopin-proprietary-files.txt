@@ -139,3 +139,9 @@ vendor/etc/thermal-phone.conf
 vendor/etc/thermal-tgame.conf
 vendor/etc/thermal-video.conf
 vendor/etc/thermald-devices.conf
+
+# Haptics (P3 userspace, frye decision 2026-12-06 16:13 WIB): aw8697 RAM waveform library, requested by the
+# chopin aw8697 driver (request_firmware_nowait "aw8697_haptic.bin"). Stock sha1 37721cb00ef2e50e6051de104605c061c9ef5f90.
+# The driver's RTP names (aw8697_rtp_1.bin, NFC_card_rtp.bin, NFC_card_slow_rtp.bin, ...) do not exist in stock
+# vendor/firmware (stock names are <id>_<name>_RTP.bin, e.g. 96_nfcCard_RTP.bin), so none is listed.
+vendor/firmware/aw8697_haptic.bin
