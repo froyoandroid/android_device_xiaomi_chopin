@@ -215,8 +215,11 @@ blob_fixups_chopin: blob_fixups_user_type = {
     # domain "batterysecret", which this tree does not define. The binary is labelled
     # vendor_batterysecret_exec and init_daemon_domain() does the transition (as in the
     # 4.19 mt6893-common port).
+    # frye 2026-12-06 13:03: drop the six /sys/class/usbpd/usbpd0/* chmods (Qualcomm
+    # qpnp-pdphy leftovers; MTK uses Charging_Adapter/pd_adapter and the daemon runs as root).
     'vendor/etc/init/init.batterysecret.rc': blob_fixup()
-        .regex_replace(r'    seclabel u:r:batterysecret:s0\n', ''),
+        .regex_replace(r'    seclabel u:r:batterysecret:s0\n', '')
+        .regex_replace(r'    chmod 0664 /sys/class/usbpd/usbpd0/[a-z_]+\n', ''),
     'vendor/etc/init/vendor.microtrust.hardware.soter@1.0-service.rc': blob_fixup()
         .regex_replace(
             r'    group system\n',
