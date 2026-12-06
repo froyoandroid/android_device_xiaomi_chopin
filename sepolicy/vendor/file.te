@@ -35,3 +35,8 @@ type persist_mobicore_file, file_type, vendor_persist_type;
 
 # VM
 type vendor_proc_vm, fs_type, proc_type;
+
+# Xiaomi torch LED class nodes (stock vendor_sepolicy.cil types; leds-mt6360 on 6.6,
+# docs/2026-12-06-p4-3-camera-blobs-b-66.md section 6)
+type sysfs_flashs, sysfs_type, fs_type;
+type sys_torch_brightness_file, sysfs_type, fs_type;

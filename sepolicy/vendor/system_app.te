@@ -1,0 +1,5 @@
+# Stock chopin vendor_sepolicy.cil L10619-10621: system_app access to the Xiaomi torch LED nodes
+# (docs/2026-12-06-p4-3-camera-blobs-b-66.md section 6).
+allow system_app sys_torch_brightness_file:file rw_file_perms;
+allow system_app sys_torch_brightness_file:dir search;
+allow system_app sysfs_flashs:file { read write getattr open };

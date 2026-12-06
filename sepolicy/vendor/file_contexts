@@ -71,3 +71,11 @@
 # GenieZone FF-A transport (6.6 kernel gz_ffa.c, CONFIG_ARM_FFA_TRANSPORT=m): same label as /dev/gz_kree in
 # device/mediatek/sepolicy_vndr (Hark decision 2026-12-06).
 /dev/gz_ffa_dev                                              u:object_r:gz_device:s0
+
+# Xiaomi torch LED class nodes (stock vendor_file_contexts L1018/L1241 had them under
+# /sys/devices/platform/flashlights_mt6360/leds/; on 6.6 leds-mt6360 registers them under the MT6360 MFD
+# led cell, PLATFORM_DEVID_AUTO, so the instance number is matched, not guessed). Applied by ueventd
+# restorecon on the led class uevent. Stock labelled torch-light0 only (not 1/2); flash-light0 had a stock label but no
+# stock kernel node: not carried.
+/sys/devices/platform/soc/11f00000\.i2c/i2c-5/5-0034/mt6360-led\.[0-9]+\.auto/leds/led:(switch_|torch_)[0-9]+/brightness u:object_r:sysfs_flashs:s0
+/sys/devices/platform/soc/11f00000\.i2c/i2c-5/5-0034/mt6360-led\.[0-9]+\.auto/leds/torch-light0/brightness u:object_r:sys_torch_brightness_file:s0
