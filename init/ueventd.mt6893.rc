@@ -195,6 +195,8 @@
 
 #touch
 /dev/touch                0660   root       system
+# xiaomi_touch.ko misc node; DT2W power HAL mode extension (frye Q-DU4 2026-12-07)
+/dev/xiaomi-touch         0660   system     system
 /dev/hotknot              0660   root       system
 
 #hang_detect
