@@ -183,6 +183,12 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.example \
     android.hardware.health-service.example_recovery
 
+# Lineage Health: charging control through battery/input_suspend (6.6 battery psy has no
+# charging_enabled). Suspending the input runs the device from the battery, so no bypass mode.
+$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,false)
+PRODUCT_PACKAGES += \
+    vendor.lineage.health-service.default
+
 # Gatekeeper (chopin Microtrust: HIDL impl loads gatekeeper.beanpod.so)
 PRODUCT_PACKAGES += \
     android.hardware.gatekeeper@1.0-impl \
