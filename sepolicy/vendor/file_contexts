@@ -85,3 +85,9 @@
 # stock kernel node: not carried.
 /sys/devices/platform/soc/11f00000\.i2c/i2c-5/5-0034/mt6360-led\.[0-9]+\.auto/leds/led:(switch_|torch_)[0-9]+/brightness u:object_r:sysfs_flashs:s0
 /sys/devices/platform/soc/11f00000\.i2c/i2c-5/5-0034/mt6360-led\.[0-9]+\.auto/leds/torch-light0/brightness u:object_r:sys_torch_brightness_file:s0
+
+# NNAPI shim (lyriq-chopin blob; rc android.hardware.neuralnetworks-shim-service-mtk.rc starts it on
+# ro.vendor.mtk_nn_baseline_support=1, set in vendor.prop). sepolicy_vndr labels only the non-legacy
+# ...-shim-service-mtk name, so without this line init has no domain transition and refuses to start it
+# (selinux enforcing audit, Hark decision 2026-12-07).
+/(vendor|system/vendor)/bin/hw/android\.hardware\.neuralnetworks-shim-service-mtk-legacy   u:object_r:mtk_hal_neuralnetworks_exec:s0
