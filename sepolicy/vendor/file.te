@@ -48,3 +48,6 @@ type sys_torch_brightness_file, sysfs_type, fs_type;
 # used by the power HAL DT2W mode extension (frye Q-D3 2026-12-07). Same type as
 # android_device_xiaomi_mt6893-common sepolicy/vendor/file.te:11.
 type vendor_touchfeature_device, dev_type;
+
+# Sensors (Elliptic ultrasound proximity, unit X1d; 4.19 mt6893-common label, stock used sensors_device)
+type vendor_elliptic_device, dev_type;

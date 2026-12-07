@@ -52,6 +52,7 @@
 
 # Touch feature (xiaomi_touch misc device, DT2W through the power HAL; mt6893-common sepolicy/vendor/file_contexts:36)
 /dev/xiaomi-touch                                                                      u:object_r:vendor_touchfeature_device:s0
+/dev/elliptic[0-1]                                                                     u:object_r:vendor_elliptic_device:s0
 
 # Touch HAL
 /vendor/bin/hw/vendor\.lineage\.touch-service\.motorola    u:object_r:hal_lineage_touch_default_exec:s0

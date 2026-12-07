@@ -31,3 +31,11 @@ allow hal_sensors_default m_situ_misc_device:chr_file rw_file_perms;
 allow hal_sensors_default m_step_c_misc_device:chr_file rw_file_perms;
 allow hal_sensors_default mnt_vendor_file:dir { open search };
 allow hal_sensors_default sensorlist_device:chr_file rw_file_perms;
+
+# Elliptic ultrasound proximity sub-HAL (sensors.elliptic@2.0.so, unit X1d), rules as the 4.19
+# mt6893-common hal_sensors_default.te: libnotifyaudiohal looks up HIDL audio IDevicesFactory
+# (absent on the lyriq AIDL ROM, Q-X1d-1) and the sub-HAL reads/writes /dev/elliptic[0-1].
+hal_client_domain(hal_sensors_default, hal_audio)
+binder_call(hal_sensors_default, hal_audio_default)
+allow hal_sensors_default hal_audio_hwservice:hwservice_manager find;
+allow hal_sensors_default vendor_elliptic_device:chr_file rw_file_perms;
