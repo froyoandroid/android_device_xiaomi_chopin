@@ -243,6 +243,12 @@ blob_fixups_chopin: blob_fixups_user_type = {
     'vendor/etc/init/init.batterysecret.rc': blob_fixup()
         .regex_replace(r'    seclabel u:r:batterysecret:s0\n', '')
         .regex_replace(r'    chmod 0664 /sys/class/usbpd/usbpd0/[a-z_]+\n', ''),
+    # Microtrust (frye Q-SE1, 2026-12-07 16:45 WIB; docs/2026-12-07-selinux-cleanup-66.md): on 6.6
+    # utos is a reg-less child of /soc, so the platform device is soc:utos (same path as the
+    # sepolicy/vendor/genfs_contexts soc:utos line). The stock rc chowns five attributes under
+    # the 4.14/4.19 path /sys/bus/platform/devices/utos/; rewrite every occurrence.
+    'vendor/etc/init/microtrust.rc': blob_fixup()
+        .regex_replace(r'/sys/bus/platform/devices/utos/', '/sys/bus/platform/devices/soc:utos/'),
     'vendor/etc/init/vendor.microtrust.hardware.soter@1.0-service.rc': blob_fixup()
         .regex_replace(
             r'    group system\n',
