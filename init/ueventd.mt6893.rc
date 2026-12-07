@@ -111,6 +111,10 @@
 #sensor
 /dev/hf_manager        0660    system    system
 
+#elliptic sensor (unit X1d, as stock vendor/etc/ueventd.rc and 4.19)
+/dev/elliptic0            0644   system     system
+/dev/elliptic1            0644   system     system
+
 # add the read write right of ttyUSB*
 /dev/bus/usb/*     	  0660   root       usb
 /dev/ttyUSB0              0660   radio      radio
