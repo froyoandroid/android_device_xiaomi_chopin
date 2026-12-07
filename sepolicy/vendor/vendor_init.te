@@ -10,6 +10,12 @@ set_prop(vendor_init, vendor_mot_prop)
 # Sku prop
 set_prop(vendor_init, vendor_sku_prop)
 
+# Fingerprint sensor type: vendor.prop persist.vendor.fingerprint.type=side (P4-1 userspace) is loaded from
+# /vendor/build.prop in the vendor_init context (system/core init/property_service.cpp LoadProperties:
+# kVendorContext for /vendor files), so vendor_init must be able to set vendor_fp_prop or the line is
+# dropped and the xiaomi fingerprint wrapper aborts (selinux enforcing audit, Hark decision 2026-12-07).
+set_prop(vendor_init, vendor_fp_prop)
+
 allow vendor_init nfc_device:chr_file getattr;
 
 # Configure virtual memory during boot.
