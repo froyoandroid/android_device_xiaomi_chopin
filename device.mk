@@ -74,6 +74,11 @@ PRODUCT_PACKAGES += \
     libopus.vendor \
     audioclient-types-aidl-cpp.vendor
 
+# CS35L41 factory speaker calibration helper (audio/cs35l41-cal, frye Q-A3-1 2026-12-07): writes the
+# persist cs35l41_cal.bin values into the wm_adsp Protection controls after the HAL preload.
+PRODUCT_PACKAGES += \
+    cs35l41-cal
+
 # audio_device.xml: chopin mixer paths for the 6.6 card (stock V14.0.6.0 base, P4-2b, frye Q-A2 2026-12-06);
 # listed before the inherit of lyriq-chopin-vendor.mk, so it wins over lyriq's copy (first PRODUCT_COPY_FILES
 # pair per destination is kept).
