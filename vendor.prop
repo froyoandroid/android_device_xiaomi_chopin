@@ -24,6 +24,8 @@ vendor.usbsph.dl.pcm.dump=0
 vendor.usbsph.ul.pcm.dump=0
 vendor.usbsph.srcaws.pcm.dump=0
 vendor.audio.powerhal.latency.ul=true
+# Elliptic ultrasound proximity (unit X1d, stock vendor build.prop, frye 2026-12-07)
+ro.vendor.audio.us.proximity=true
 
 # Bluetooth
 bluetooth.hardware.power.operating_voltage_mv=3300
