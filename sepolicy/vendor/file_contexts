@@ -4,6 +4,11 @@
 # mi_thermald (stock Xiaomi thermal daemon, charger/thermal T48)
 /(vendor|system/vendor)/bin/mi_thermald                                                u:object_r:vendor_mi_thermald_exec:s0
 
+# CS35L41 speaker calibration helper + factory file (frye Q-A3-1 / Q-A3-6 2026-12-07,
+# docs/2026-12-07-cs35l41-cal-helper-66.md). Stock vendor_file_contexts had no persist/audio label.
+/(vendor|system/vendor)/bin/cs35l41-cal                                                u:object_r:vendor_cs35l41_cal_exec:s0
+/mnt/vendor/persist/audio(/.*)?                                                        u:object_r:vendor_persist_audio_file:s0
+
 # Camera
 /data/vendor/camera(/.*)?                                                              u:object_r:vendor_camera_data_file:s0
 /data/vendor/misc/imager(/.*)?                                                         u:object_r:vendor_imager_data_file:s0

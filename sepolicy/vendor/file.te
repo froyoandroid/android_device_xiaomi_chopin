@@ -7,6 +7,9 @@ type vendor_persist_camera_file, file_type, vendor_persist_type;
 # Devicetree
 type sysfs_dt_chosen, sysfs_type, fs_type;
 
+# CS35L41 factory speaker calibration (/mnt/vendor/persist/audio, read by cs35l41-cal; frye Q-A3-6 2026-12-07)
+type vendor_persist_audio_file, file_type, vendor_persist_type;
+
 # Fingerprint
 type vendor_persist_fingerprint_file, file_type, vendor_persist_type;
 type vendor_fingerprint_sysfs, sysfs_type, fs_type;
