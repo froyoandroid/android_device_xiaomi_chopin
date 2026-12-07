@@ -74,10 +74,13 @@ genfscon sysfs /devices/virtual/input u:object_r:vendor_sysfs_input:s0
 
 # Microtrust (chopin)
 # On the 6.6 tree utos is a child of /soc (kernel_device_modules mt6893.dtsi: soc { utos { compatible =
-# "microtrust,utos" } }), so its sysfs node is /devices/platform/soc/utos. sepolicy_vndr only labels the
-# 4.14/4.19 location /devices/platform/utos (stock vendor_sepolicy.cil has the same two lines).
-# microtrust.rc chowns /sys/bus/platform/devices/utos/* and teei_daemon (domain tee) uses them.
-genfscon sysfs /devices/platform/soc/utos u:object_r:teei_control_file:s0
+# "microtrust,utos" } }, no reg). of_device_make_bus_id() (ACK android15-6.6 drivers/of/platform.c) names a
+# reg-less node "<parent>:<node>", so the platform device is soc:utos and its sysfs node is
+# /devices/platform/soc/soc:utos (same rule as sepolicy_vndr's soc:interconnect / soc:extcon_usb lines).
+# sepolicy_vndr only labels the 4.14/4.19 location /devices/platform/utos (stock vendor_sepolicy.cil has the
+# same two lines). teei_daemon (domain tee) writes the init_sysfs() attributes there (load_ut_drv, ...).
+# Selinux enforcing audit, Hark decision 2026-12-07 (docs/2026-12-07-selinux-enforcing-ion-audit-66.md).
+genfscon sysfs /devices/platform/soc/soc:utos u:object_r:teei_control_file:s0
 
 # Motorola Specific filesystem entries
 #genfscon proc /bootinfo u:object_r:vendor_proc_hw:s0
