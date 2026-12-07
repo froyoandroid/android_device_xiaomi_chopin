@@ -115,6 +115,11 @@
 /dev/elliptic0            0644   system     system
 /dev/elliptic1            0644   system     system
 
+#VOW (unit X1e): voice wakeup misc node of mtk-vow.ko (vow.h VOW_DEVNAME);
+# frye verified 0640 media:media on the live 4.19.325 ROM. init.mt6893.rc
+# (on post-fs-data) sets the same; ueventd applies it when the node appears.
+/dev/vow                  0640   media      media
+
 # add the read write right of ttyUSB*
 /dev/bus/usb/*     	  0660   root       usb
 /dev/ttyUSB0              0660   radio      radio
