@@ -141,8 +141,10 @@
         <value>513.97</value>
         <value>536.21</value>
     </array>
-    <item name="cpu.awake">19.79</item>
-    <item name="cpu.idle">8.34</item>
+    <!-- Q-DU11 (Hark 2026-12-07): stock pre-P names cpu.idle (power collapse) / cpu.awake (awake, wakelock)
+         renamed to the AOSP 16 PowerProfile keys cpu.suspend / cpu.idle; values unchanged. -->
+    <item name="cpu.idle">19.79</item>
+    <item name="cpu.suspend">8.34</item>
     <array name="memory.bandwidths">
         <value>22.7</value>
     </array>
