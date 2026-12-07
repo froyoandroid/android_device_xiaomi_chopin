@@ -70,8 +70,6 @@ persist.vendor.camera3.pipeline.bufnum.min.low_ram.imgo=6
 persist.vendor.camera3.pipeline.bufnum.min.low_ram.lcso=6
 persist.vendor.camera3.pipeline.bufnum.min.low_ram.rrzo=6
 persist.vendor.camera3.pipeline.bufnum.min.low_ram.rsso=6
-ro.mtk_cam_dualzoom_support=1
-ro.mtk_cam_stereo_camera_support=1
 ro.vendor.camera.aishutter.support=1
 ro.vendor.camera.directfdyuv.support=1
 ro.vendor.camera.isp.support.colorspace=0
@@ -338,7 +336,6 @@ ro.vendor.radio.max.multisim=dsds
 ro.vendor.sim_me_lock_mode=3
 telephony.active_modems.max_count=2
 telephony.lteOnCdmaDevice=1
-ro.mot.build.customerid=global
 ro.vendor.radio.imei.sv=43
 
 # Sensors
@@ -370,7 +367,6 @@ ro.surface_flinger.protected_contents=true
 ro.surface_flinger.use_color_management=true
 
 # TEE (chopin stock vendor build.prop: Microtrust)
-ro.mtk_key_manager_support=1
 ro.vendor.mtk_microtrust_tee_support=1
 ro.vendor.mtk_tee_gp_support=1
 
