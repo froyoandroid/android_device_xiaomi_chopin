@@ -3,3 +3,9 @@ motorola.hardware.camera.imgtuner.aidl.IImageTuning/default          u:object_r:
 motorola.hardware.audio.radar2.IAudioRadar/default u:object_r:hal_audio_service:s0
 
 com.motorola.hardware.biometric.fingerprint.IMotoFingerPrint/default u:object_r:hal_fingerprint_service:s0
+
+# APUWare XRP AIDL service, registered by the lyriq-chopin APUWareXrpAidlServer.so inside
+# android.hardware.neuralnetworks-shim-service-mtk-legacy (mtk_hal_neuralnetworks); same type as the
+# sibling INeuronApusys / IApuwareUtils entries in sepolicy_vndr base/vendor/service_contexts
+# (docs/2026-12-07-adsp-apu-gps-audit-66.md section 3.3, Q-SE5).
+vendor.mediatek.hardware.apuware.xrp.INeuronXrp/default u:object_r:hal_neuralnetworks_service:s0
