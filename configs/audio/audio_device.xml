@@ -6,7 +6,8 @@
   adapted to the 6.6 card mt6885-mt6359p (kdm66 mt6885-mt6359p.c), the upstream CS35L41 driver and the
   GPIO27 simple-audio-mux (chopin-modules chopin-audio.dtsi). Hark decision 2026-12-06 (frye Q-A2),
   docs/2026-12-06-p4-audio-66.md section P4-2b userspace. UNCOMPILED / untested on device.
-  Lines marked TODO(P4-2b) have no 6.6 control yet and are kept as comments (rule 7).
+  Lines marked "Not ported" are stock controls with no 6.6 control; they are records, not open work, and
+  stay as comments for the record (rule 7; Hark decision 2026-12-08 Q-BS-2, docs/2026-12-08-batch-small-66.md).
   The commented "Fast Use Case" delta lines are closed (frye Q-A3-5, 2026-12-07 23:21 WIB): downstream
   4.19 cs35l41 delta tuning and "Reload Tuning" are not portable; they stay as comments for the record.
   The CS35L41 factory calibration is not set from this file: the source helper /vendor/bin/cs35l41-cal
@@ -31,7 +32,7 @@
         <kctl name="RCV Analog PCM Volume" value="16" />
         <kctl name="RCV ASP TX1 Source" value="DSPTX1" />
         <kctl name="RCV ASP TX2 Source" value="Zero" />
-        <!-- TODO(P4-2b): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="RCV ASPTX Ref" value="Ref" /> -->
+        <!-- Not ported (Hark decision 2026-12-08 Q-BS-2, docs/2026-12-08-batch-small-66.md): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="RCV ASPTX Ref" value="Ref" /> -->
         <kctl name="RCV DSP RX1 Source" value="ASPRX1" />
         <kctl name="RCV DSP RX2 Source" value="ASPRX1" />
         <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="RCV Fast Use Case Delta File" value="cs35l41-delta-rcv-music.txt"/> -->
@@ -46,7 +47,7 @@
         <kctl name="ASP TX2 Source" value="DSPTX1" />
         <kctl name="DSP RX1 Source" value="ASPRX2" />
         <kctl name="DSP RX2 Source" value="ASPRX2" />
-        <!-- TODO(P4-2b): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="ASPTX Ref" value="Ref" /> -->
+        <!-- Not ported (Hark decision 2026-12-08 Q-BS-2, docs/2026-12-08-batch-small-66.md): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="ASPTX Ref" value="Ref" /> -->
         <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="Fast Use Case Delta File" value="cs35l41-delta-spk-music.txt"/> -->
         <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="Fast Use Case Switch Enable" value="0"/> -->
         <!-- SmartPA Preload End -->
@@ -82,7 +83,7 @@
             <kctl name="ASP TX2 Source" value="Zero" />
             <kctl name="DSP RX1 Source" value="Zero" />
             <kctl name="DSP RX2 Source" value="Zero" />
-            <!-- TODO(P4-2b): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="ASPTX Ref" value="None" /> -->
+            <!-- Not ported (Hark decision 2026-12-08 Q-BS-2, docs/2026-12-08-batch-small-66.md): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="ASPTX Ref" value="None" /> -->
             <kctl name="DAC In Mux" value="Normal Path" />
             <kctl name="RCV Mux" value="Voice Playback" />
             <kctl name="Top Out MUX" value="Input 2" /> <!-- stock RCV Switch 1; polarity UNVERIFIED (U-A2) -->
@@ -110,14 +111,14 @@
             <kctl name="ASP TX2 Source" value="DSPTX1" />
             <kctl name="DSP RX1 Source" value="ASPRX2" />
             <kctl name="DSP RX2 Source" value="ASPRX2" />
-            <!-- TODO(P4-2b): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="ASPTX Ref" value="Ref" /> -->
+            <!-- Not ported (Hark decision 2026-12-08 Q-BS-2, docs/2026-12-08-batch-small-66.md): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="ASPTX Ref" value="Ref" /> -->
             <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="Fast Use Case Delta File" value="cs35l41-delta-spk-music.txt"/> -->
             <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="Fast Use Case Switch Enable" value="1"/> -->
 
             <kctl name="RCV PCM Source" value="DSP" />
             <kctl name="RCV ASP TX1 Source" value="DSPTX1" />
             <kctl name="RCV ASP TX2 Source" value="Zero" />
-            <!-- TODO(P4-2b): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="RCV ASPTX Ref" value="Ref" /> -->
+            <!-- Not ported (Hark decision 2026-12-08 Q-BS-2, docs/2026-12-08-batch-small-66.md): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="RCV ASPTX Ref" value="Ref" /> -->
             <kctl name="RCV DSP RX1 Source" value="ASPRX1" />
             <kctl name="RCV DSP RX2 Source" value="ASPRX1" />
             <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="RCV Fast Use Case Delta File" value="cs35l41-delta-rcv-music.txt"/> -->
@@ -132,7 +133,7 @@
             <kctl name="RCV ASP TX2 Source" value="Zero" />
             <kctl name="RCV DSP RX1 Source" value="ASPRX1" />
             <kctl name="RCV DSP RX2 Source" value="ASPRX1" />
-            <!-- TODO(P4-2b): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="RCV ASPTX Ref" value="Ref" /> -->
+            <!-- Not ported (Hark decision 2026-12-08 Q-BS-2, docs/2026-12-08-batch-small-66.md): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="RCV ASPTX Ref" value="Ref" /> -->
             <kctl name="RCV Analog PCM Volume" value="14" />
             <kctl name="RCV PCM Source" value="DSP" />
             <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="RCV Fast Use Case Switch Enable" value="0"/> -->
@@ -143,7 +144,7 @@
             <kctl name="ASP TX2 Source" value="DSPTX1" />
             <kctl name="DSP RX1 Source" value="ASPRX2" />
             <kctl name="DSP RX2 Source" value="ASPRX2" />
-            <!-- TODO(P4-2b): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="ASPTX Ref" value="Ref" /> -->
+            <!-- Not ported (Hark decision 2026-12-08 Q-BS-2, docs/2026-12-08-batch-small-66.md): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="ASPTX Ref" value="Ref" /> -->
             <kctl name="PCM Source" value="DSP" />
             <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="Fast Use Case Switch Enable" value="0"/> -->
             <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="Fast Use Case Delta File" value="cs35l41-delta-spk-handsfree.txt"/> -->
@@ -1494,16 +1495,16 @@
             <kctl name="PCM_2_PB_CH5 I2S2_CH2" value="0" />
         </path>
         <path name="PLAYBACK1_TO_MD2_ECHO_REF" value="turnon">
-            <!-- TODO(P4-2b): no such mixer input in 4.19 or 6.6 (mt6885-dai-pcm.c mtk_pcm_1_playback_ch4_mix has DL1_CH1/DL4_CH1 only); stock bug, kept for frye: <kctl name="PCM_1_PB_CH4 DL1_CH2" value="1" /> -->
+            <!-- Not ported, stock bug (Hark decision 2026-12-08 Q-BS-2, docs/2026-12-08-batch-small-66.md): no such mixer input in 4.19 or 6.6 (mt6885-dai-pcm.c mtk_pcm_1_playback_ch4_mix has DL1_CH1/DL4_CH1 only): <kctl name="PCM_1_PB_CH4 DL1_CH2" value="1" /> -->
         </path>
         <path name="PLAYBACK1_TO_MD2_ECHO_REF" value="turnoff">
-            <!-- TODO(P4-2b): no such mixer input in 4.19 or 6.6 (mt6885-dai-pcm.c mtk_pcm_1_playback_ch4_mix has DL1_CH1/DL4_CH1 only); stock bug, kept for frye: <kctl name="PCM_1_PB_CH4 DL1_CH2" value="0" /> -->
+            <!-- Not ported, stock bug (Hark decision 2026-12-08 Q-BS-2, docs/2026-12-08-batch-small-66.md): no such mixer input in 4.19 or 6.6 (mt6885-dai-pcm.c mtk_pcm_1_playback_ch4_mix has DL1_CH1/DL4_CH1 only): <kctl name="PCM_1_PB_CH4 DL1_CH2" value="0" /> -->
         </path>
         <path name="PLAYBACK4_TO_MD2_ECHO_REF" value="turnon">
-            <!-- TODO(P4-2b): no such mixer input in 4.19 or 6.6 (mt6885-dai-pcm.c mtk_pcm_1_playback_ch4_mix has DL1_CH1/DL4_CH1 only); stock bug, kept for frye: <kctl name="PCM_1_PB_CH4 DL4_CH2" value="1" /> -->
+            <!-- Not ported, stock bug (Hark decision 2026-12-08 Q-BS-2, docs/2026-12-08-batch-small-66.md): no such mixer input in 4.19 or 6.6 (mt6885-dai-pcm.c mtk_pcm_1_playback_ch4_mix has DL1_CH1/DL4_CH1 only): <kctl name="PCM_1_PB_CH4 DL4_CH2" value="1" /> -->
         </path>
         <path name="PLAYBACK4_TO_MD2_ECHO_REF" value="turnoff">
-            <!-- TODO(P4-2b): no such mixer input in 4.19 or 6.6 (mt6885-dai-pcm.c mtk_pcm_1_playback_ch4_mix has DL1_CH1/DL4_CH1 only); stock bug, kept for frye: <kctl name="PCM_1_PB_CH4 DL4_CH2" value="0" /> -->
+            <!-- Not ported, stock bug (Hark decision 2026-12-08 Q-BS-2, docs/2026-12-08-batch-small-66.md): no such mixer input in 4.19 or 6.6 (mt6885-dai-pcm.c mtk_pcm_1_playback_ch4_mix has DL1_CH1/DL4_CH1 only): <kctl name="PCM_1_PB_CH4 DL4_CH2" value="0" /> -->
         </path>
         <path name="MD2_ECHO_REF_I2S0_ON" value="setting">
             <kctl name="PCM_1_PB_CH4 I2S0_CH2" value="1" />
