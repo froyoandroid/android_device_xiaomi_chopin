@@ -32,10 +32,11 @@ allow hal_sensors_default m_step_c_misc_device:chr_file rw_file_perms;
 allow hal_sensors_default mnt_vendor_file:dir { open search };
 allow hal_sensors_default sensorlist_device:chr_file rw_file_perms;
 
-# Elliptic ultrasound proximity sub-HAL (sensors.elliptic@2.0.so, unit X1d), rules as the 4.19
-# mt6893-common hal_sensors_default.te: libnotifyaudiohal looks up HIDL audio IDevicesFactory
-# (absent on the lyriq AIDL ROM, Q-X1d-1) and the sub-HAL reads/writes /dev/elliptic[0-1].
-hal_client_domain(hal_sensors_default, hal_audio)
-binder_call(hal_sensors_default, hal_audio_default)
-allow hal_sensors_default hal_audio_hwservice:hwservice_manager find;
+# Elliptic ultrasound proximity sub-HAL (sensors.elliptic@2.0.so, unit X1d): the sub-HAL reads/writes
+# /dev/elliptic[0-1]; its libnotifyaudiohal.so (source replacement, unit us-ctl 2026-12-08) forwards the
+# "key=value" requests to the ultrasound-ctl daemon over its init socket. The X1d HIDL audio client rules
+# (hal_client_domain hal_audio, binder_call hal_audio_default, hal_audio_hwservice find) are gone with the
+# stock HIDL library. A HAL server may not open audio_device itself (system/sepolicy private/hal_audio.te
+# neverallow), hence the daemon. docs/2026-12-08-ultrasound-controller-66.md section 5.
 allow hal_sensors_default vendor_elliptic_device:chr_file rw_file_perms;
+unix_socket_connect(hal_sensors_default, vendor_ultrasound_ctl, vendor_ultrasound_ctl)

@@ -51,3 +51,7 @@ type vendor_touchfeature_device, dev_type;
 
 # Sensors (Elliptic ultrasound proximity, unit X1d; 4.19 mt6893-common label, stock used sensors_device)
 type vendor_elliptic_device, dev_type;
+
+# ultrasound-ctl control socket (/dev/socket/vendor_ultrasound_ctl, unit us-ctl 2026-12-08,
+# docs/2026-12-08-ultrasound-controller-66.md section 5)
+type vendor_ultrasound_ctl_socket, file_type;
