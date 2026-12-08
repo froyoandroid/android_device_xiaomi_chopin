@@ -7,6 +7,11 @@
   GPIO27 simple-audio-mux (chopin-modules chopin-audio.dtsi). Hark decision 2026-12-06 (frye Q-A2),
   docs/2026-12-06-p4-audio-66.md section P4-2b userspace. UNCOMPILED / untested on device.
   Lines marked TODO(P4-2b) have no 6.6 control yet and are kept as comments (rule 7).
+  The commented "Fast Use Case" delta lines are closed (frye Q-A3-5, 2026-12-07 23:21 WIB): downstream
+  4.19 cs35l41 delta tuning and "Reload Tuning" are not portable; they stay as comments for the record.
+  The CS35L41 factory calibration is not set from this file: the source helper /vendor/bin/cs35l41-cal
+  (audio/cs35l41-cal, installed by device.mk in 78a0e59) writes it from /mnt/vendor/persist/audio/cs35l41_cal.bin.
+  The ultrasound-proximity paths at the end are live and applied by ultrasound-ctl (unit us-ctl, 2026-12-08).
 -->
 <root>
     <card name="mt6885mt6359p" />
@@ -29,8 +34,8 @@
         <!-- TODO(P4-2b): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="RCV ASPTX Ref" value="Ref" /> -->
         <kctl name="RCV DSP RX1 Source" value="ASPRX1" />
         <kctl name="RCV DSP RX2 Source" value="ASPRX1" />
-        <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="RCV Fast Use Case Delta File" value="cs35l41-delta-rcv-music.txt"/> -->
-        <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="RCV Fast Use Case Switch Enable" value="0"/> -->
+        <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="RCV Fast Use Case Delta File" value="cs35l41-delta-rcv-music.txt"/> -->
+        <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="RCV Fast Use Case Switch Enable" value="0"/> -->
 
         <kctl name="DSP1 Firmware" value="Protection" />
         <kctl name="DSP1 Preload Switch" value="1" />
@@ -42,8 +47,8 @@
         <kctl name="DSP RX1 Source" value="ASPRX2" />
         <kctl name="DSP RX2 Source" value="ASPRX2" />
         <!-- TODO(P4-2b): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="ASPTX Ref" value="Ref" /> -->
-        <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="Fast Use Case Delta File" value="cs35l41-delta-spk-music.txt"/> -->
-        <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="Fast Use Case Switch Enable" value="0"/> -->
+        <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="Fast Use Case Delta File" value="cs35l41-delta-spk-music.txt"/> -->
+        <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="Fast Use Case Switch Enable" value="0"/> -->
         <!-- SmartPA Preload End -->
         <!--headphone output-->
         <path name="headphone_output" value="turnon">
@@ -106,8 +111,8 @@
             <kctl name="DSP RX1 Source" value="ASPRX2" />
             <kctl name="DSP RX2 Source" value="ASPRX2" />
             <!-- TODO(P4-2b): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="ASPTX Ref" value="Ref" /> -->
-            <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="Fast Use Case Delta File" value="cs35l41-delta-spk-music.txt"/> -->
-            <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="Fast Use Case Switch Enable" value="1"/> -->
+            <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="Fast Use Case Delta File" value="cs35l41-delta-spk-music.txt"/> -->
+            <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="Fast Use Case Switch Enable" value="1"/> -->
 
             <kctl name="RCV PCM Source" value="DSP" />
             <kctl name="RCV ASP TX1 Source" value="DSPTX1" />
@@ -115,12 +120,12 @@
             <!-- TODO(P4-2b): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="RCV ASPTX Ref" value="Ref" /> -->
             <kctl name="RCV DSP RX1 Source" value="ASPRX1" />
             <kctl name="RCV DSP RX2 Source" value="ASPRX1" />
-            <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="RCV Fast Use Case Delta File" value="cs35l41-delta-rcv-music.txt"/> -->
-            <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="RCV Fast Use Case Switch Enable" value="1"/> -->
+            <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="RCV Fast Use Case Delta File" value="cs35l41-delta-rcv-music.txt"/> -->
+            <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="RCV Fast Use Case Switch Enable" value="1"/> -->
         </path>
         <path name="SPK_OUT_DEVICE_CTRL_PRE_PMU" value="turnoff">
-            <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="Fast Use Case Switch Enable" value="0"/> -->
-            <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="RCV Fast Use Case Switch Enable" value="0"/> -->
+            <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="Fast Use Case Switch Enable" value="0"/> -->
+            <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="RCV Fast Use Case Switch Enable" value="0"/> -->
         </path>
         <path name="VOICE_SPK_OUT_DEVICE_CTRL_PRE_PMU" value="turnon">
             <kctl name="RCV ASP TX1 Source" value="DSPTX1" />
@@ -130,9 +135,9 @@
             <!-- TODO(P4-2b): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="RCV ASPTX Ref" value="Ref" /> -->
             <kctl name="RCV Analog PCM Volume" value="14" />
             <kctl name="RCV PCM Source" value="DSP" />
-            <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="RCV Fast Use Case Switch Enable" value="0"/> -->
-            <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="RCV Fast Use Case Delta File" value="cs35l41-delta-rcv-handsfree.txt"/> -->
-            <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="RCV Fast Use Case Switch Enable" value="1"/> -->
+            <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="RCV Fast Use Case Switch Enable" value="0"/> -->
+            <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="RCV Fast Use Case Delta File" value="cs35l41-delta-rcv-handsfree.txt"/> -->
+            <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="RCV Fast Use Case Switch Enable" value="1"/> -->
 
             <kctl name="ASP TX1 Source" value="Zero" />
             <kctl name="ASP TX2 Source" value="DSPTX1" />
@@ -140,13 +145,13 @@
             <kctl name="DSP RX2 Source" value="ASPRX2" />
             <!-- TODO(P4-2b): downstream cs35l41 only, upstream powers ASPTX from the AMP Capture stream: <kctl name="ASPTX Ref" value="Ref" /> -->
             <kctl name="PCM Source" value="DSP" />
-            <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="Fast Use Case Switch Enable" value="0"/> -->
-            <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="Fast Use Case Delta File" value="cs35l41-delta-spk-handsfree.txt"/> -->
-            <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="Fast Use Case Switch Enable" value="1"/> -->
+            <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="Fast Use Case Switch Enable" value="0"/> -->
+            <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="Fast Use Case Delta File" value="cs35l41-delta-spk-handsfree.txt"/> -->
+            <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="Fast Use Case Switch Enable" value="1"/> -->
         </path>
         <path name="VOICE_SPK_OUT_DEVICE_CTRL_PRE_PMU" value="turnoff">
-            <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="RCV Fast Use Case Switch Enable" value="0"/> -->
-            <!-- TODO(P4-2b): downstream cs35l41 delta tuning, calibration deferred (Q-A3): <kctl name="Fast Use Case Switch Enable" value="0"/> -->
+            <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="RCV Fast Use Case Switch Enable" value="0"/> -->
+            <!-- Not ported, closed (frye Q-A3-5, 2026-12-07): downstream cs35l41 delta tuning, no ACK 6.6 control and no lyriq HAL user: <kctl name="Fast Use Case Switch Enable" value="0"/> -->
             <kctl name="RCV Analog PCM Volume" value="16" />
         </path>
         <!--headhpone_speaker output-->
