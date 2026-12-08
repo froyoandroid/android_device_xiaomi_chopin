@@ -25,3 +25,26 @@ cc_library_shared {
         "-fvisibility=hidden",
     ],
 }
+
+cc_binary {
+    name: "ultrasound-ctl",
+    vendor: true,
+    srcs: ["ultrasound_ctl.c"],
+    init_rc: ["ultrasound_ctl.rc"],
+    shared_libs: [
+        "libcutils",
+        "libexpat",
+        "liblog",
+        "libtinyalsa",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
+
+prebuilt_etc {
+    name: "ultrasound_ctl.xml",
+    vendor: true,
+    src: "ultrasound_ctl.xml",
+}
