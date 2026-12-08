@@ -79,6 +79,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     cs35l41-cal
 
+# Elliptic ultrasound proximity on the AIDL audio HAL (audio/ultrasound-ctl, frye Q-X1d-1 = (a) 2026-12-08):
+# source libnotifyaudiohal for the stock sensors.elliptic@2.0 sub-HAL + the SCP ultrasound engine controller.
+PRODUCT_PACKAGES += \
+    libnotifyaudiohal \
+    ultrasound-ctl \
+    ultrasound_ctl.xml
+
 # audio_device.xml: chopin mixer paths for the 6.6 card (stock V14.0.6.0 base, P4-2b, frye Q-A2 2026-12-06);
 # listed before the inherit of lyriq-chopin-vendor.mk, so it wins over lyriq's copy (first PRODUCT_COPY_FILES
 # pair per destination is kept).

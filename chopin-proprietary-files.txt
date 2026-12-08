@@ -80,13 +80,12 @@ vendor/lib64/libsensor_custom.so
 
 # Elliptic ultrasound proximity (unit X1d, Hark decision 2026-12-07; frye Q-X1c-1: private Multi-HAL sub-HAL as on
 # 4.19). Stock vendor: etc/elliptic_sensor.xml, lib64/hw/sensors.elliptic.so (SONAME sensors.elliptic@2.0.so, listed
-# in hals.conf under that name as the 4.19 mt6893-common tree), lib64/libnotifyaudiohal.so (SONAME
-# libnotifyaudiohal@7.0.so; sensors.elliptic NEEDs libnotifyaudiohal.so, so DISABLE_CHECKELF keeps the stock bytes,
-# the 4.19 tree used FIX_SONAME). libnotifyaudiohal calls HIDL android.hardware.audio@7.0 IPrimaryDevice::setParameters,
-# which the lyriq AIDL audio HAL does not serve: Q-X1d-1 in docs/2026-12-07-x1-implementation-66.md section X1d.
+# in hals.conf under that name as the 4.19 mt6893-common tree). The stock lib64/libnotifyaudiohal.so (HIDL
+# android.hardware.audio@7.0 IPrimaryDevice::setParameters, not served by the lyriq AIDL audio HAL) is replaced by
+# the source module libnotifyaudiohal in audio/ultrasound-ctl (frye Q-X1d-1 = (a), unit us-ctl 2026-12-08,
+# docs/2026-12-08-ultrasound-controller-66.md): same two C exports, forwards to the ultrasound-ctl daemon.
 vendor/etc/elliptic_sensor.xml|2a38626bb26d9def04d2a34167440c2ee1a41bc1
 vendor/lib64/hw/sensors.elliptic.so:vendor/lib64/hw/sensors.elliptic@2.0.so|d41410ecba670c1d94d027c85201e856216b94b6
-vendor/lib64/libnotifyaudiohal.so;DISABLE_CHECKELF|a02f3e44bb5e84760925722ae3e9c66957e94c9d
 
 # Xiaomi Microtrust (isee) services, ro.boot.tee_type=2 variants only (Hark decision 2026-12-06, frye 00:45 "do mlipayd and
 # microtrust service"): mlipay 1.1, mtdservice 1.2, tidaservice 1.1, vsimapp 1.0, mfidoca 1.0 and the Microtrust soter HAL.
