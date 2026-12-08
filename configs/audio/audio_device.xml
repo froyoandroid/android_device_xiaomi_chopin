@@ -1859,18 +1859,18 @@
             <kctl name="UL5_CH2 ADDA_UL_CH2" value="0" />
         </path>
         <path name="ultrasound-proximity" value="turnon">
-            <!-- TODO(P4-2b): stock elliptic ultrasound, no 6.6 driver: <kctl name="Ultrasound Mode" value="950" /> -->
+            <kctl name="Ultrasound Mode" value="950" /> <!-- Elliptic control, chopin-modules 92b911a; applied by ultrasound-ctl -->
         </path>
         <path name="ultrasound-proximity" value="turnoff">
-            <!-- TODO(P4-2b): stock elliptic ultrasound, no 6.6 driver: <kctl name="Ultrasound Mode" value="0"  /> -->
+            <kctl name="Ultrasound Mode" value="0"  />
         </path>
         <path name="ultrasound-proximity-speaker" value="turnon">
-            <!-- TODO(P4-2b): stock elliptic ultrasound, no 6.6 driver: <kctl name="Ultrasound Mode" value="951" /> -->
-            <!-- TODO(P4-2b): stock elliptic ultrasound, no 6.6 driver: <kctl name="Ultrasound Log Level" value="3" /> -->
+            <kctl name="Ultrasound Mode" value="951" />
+            <kctl name="Ultrasound Log Level" value="3" />
         </path>
         <path name="ultrasound-proximity-speaker" value="turnoff">
-            <!-- TODO(P4-2b): stock elliptic ultrasound, no 6.6 driver: <kctl name="Ultrasound Mode" value="0"  /> -->
-            <!-- TODO(P4-2b): stock elliptic ultrasound, no 6.6 driver: <kctl name="Ultrasound Log Level" value="3" /> -->
+            <kctl name="Ultrasound Mode" value="0"  />
+            <kctl name="Ultrasound Log Level" value="3" />
         </path>
     </mixercontrol>
 </root>
