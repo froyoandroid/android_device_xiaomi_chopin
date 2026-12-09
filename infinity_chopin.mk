@@ -32,8 +32,8 @@ PRODUCT_DEVICE := chopin
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := POCO
 # Stock MIUI model ID for POCO X3 GT (matches sku/choping.build.prop so apps
-# and hardware DBs identify the device as 21061110AG; marketing name is set in
-# ro.product.marketname / ro.product.odm.marketname via sku/*.build.prop).
+# and hardware DBs identify the device as 21061110AG; marketing name and cert
+# props are set via sku_product/*.build.prop under /product/etc/sku/).
 PRODUCT_MODEL := 21061110AG
 
 PRODUCT_CHARACTERISTICS := nosdcard

@@ -29,7 +29,8 @@ PRODUCT_SOONG_NAMESPACES += \
 
 # Sku properties
 PRODUCT_COPY_FILES += \
-    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/sku/,$(TARGET_COPY_OUT_VENDOR)/)
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/sku/,$(TARGET_COPY_OUT_VENDOR)/) \
+    $(call find-copy-subdir-files,*,$(LOCAL_PATH)/sku_product/,$(TARGET_COPY_OUT_PRODUCT)/etc/sku/)
 
 # Rootdir
 PRODUCT_PACKAGES += \

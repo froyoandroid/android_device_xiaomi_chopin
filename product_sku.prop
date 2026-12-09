@@ -1,0 +1,3 @@
+# Import per-SKU marketname and cert props from /product/etc/sku/ so init
+# (not vendor_init) sets these default_prop keys at boot.
+import /product/etc/sku/${ro.boot.product.hardware.sku}.build.prop

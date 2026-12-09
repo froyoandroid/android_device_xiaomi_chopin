@@ -1,0 +1,6 @@
+# CN Redmi Note 10 Pro identity override (loaded under init, default_prop).
+ro.product.vendor.marketname=Redmi Note 10 Pro
+ro.product.marketname=Redmi Note 10 Pro
+ro.product.odm.marketname=Redmi Note 10 Pro
+ro.product.vendor.cert=M2104K10AC
+ro.product.odm.cert=M2104K10AC

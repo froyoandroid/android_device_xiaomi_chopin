@@ -28,6 +28,11 @@ TARGET_SCREEN_DENSITY := 440
 # Properties
 TARGET_VENDOR_PROP += $(DEVICE_PATH)/vendor.prop
 TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product.prop
+ifeq ($(TARGET_PRODUCT),infinity_chopin_rn10pro)
+TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product_rn10pro.prop
+else
+TARGET_PRODUCT_PROP += $(DEVICE_PATH)/product_sku.prop
+endif
 
 # Security Patch Level
 BOOT_SECURITY_PATCH := $(PLATFORM_SECURITY_PATCH)
