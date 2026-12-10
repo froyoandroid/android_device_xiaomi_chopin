@@ -40,5 +40,5 @@ PRODUCT_BRAND := Redmi
 PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=chopin \
     SystemName=chopin \
-    BuildDesc="chopin-user 12 SP1A.210812.016 V14.0.8.0.TKPCNXM release-keys" \
-    BuildFingerprint=Redmi/chopin/chopin:12/SP1A.210812.016/V14.0.8.0.TKPCNXM:user/release-keys
+    BuildDesc="chopin-user 13 TP1A.220624.014 V14.0.8.0.TKPCNXM release-keys" \
+    BuildFingerprint=Redmi/chopin/chopin:13/TP1A.220624.014/V14.0.8.0.TKPCNXM:user/release-keys

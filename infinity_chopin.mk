@@ -45,8 +45,8 @@ ifneq ($(TARGET_PRODUCT),infinity_chopin_rn10pro)
 PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=chopin_global \
     SystemName=chopin_global \
-    BuildDesc="chopin_global-user 12 SP1A.210812.016 V14.0.6.0.TKPMIXM release-keys" \
-    BuildFingerprint=POCO/chopin_global/chopin:12/SP1A.210812.016/V14.0.6.0.TKPMIXM:user/release-keys
+    BuildDesc="chopin_global-user 13 TP1A.220624.014 V14.0.6.0.TKPMIXM release-keys" \
+    BuildFingerprint=POCO/chopin_global/chopin:13/TP1A.220624.014/V14.0.6.0.TKPMIXM:user/release-keys
 endif
 
 # Private release keys (FIRENZA), never in git. vendor/infinity/config
