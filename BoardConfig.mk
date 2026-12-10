@@ -14,7 +14,12 @@ TARGET_BOOTLOADER_BOARD_NAME := chopin
 # Kernel (prebuilt project-hail-mary 4.19.325, see prebuilts/kernel/xiaomi/chopin)
 KERNEL_PATH := prebuilts/kernel/xiaomi/chopin
 TARGET_FORCE_PREBUILT_KERNEL := true
-TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/kernel
+CHOPIN_KERNEL_VARIANT ?= susfs
+ifeq ($(CHOPIN_KERNEL_VARIANT),nonroot)
+TARGET_PREBUILT_KERNEL ?= $(KERNEL_PATH)/kernel-nonroot
+else
+TARGET_PREBUILT_KERNEL ?= $(KERNEL_PATH)/kernel
+endif
 TARGET_PREBUILT_DTB := $(KERNEL_PATH)/dtb.img
 BOARD_PREBUILT_DTBOIMAGE := $(KERNEL_PATH)/dtbo.img
 AB_OTA_PARTITIONS += dtbo
