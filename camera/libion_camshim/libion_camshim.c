@@ -21,6 +21,15 @@
  *   Every other caller and every fd that is not a shim client gets exactly
  *   the results of today's stubs (-1, MAP_FAILED, ion_is_legacy() == 0).
  *
+ * - libmtkcam_imgbuf.so picks its whole ION/IMEM mode from
+ *   BufferAllocator::CheckIonSupport(), which is hard-wired false in this ROM's
+ *   libdmabufheap. imgbuf's import of that symbol is renamed to the
+ *   same-length camshim_imgbuf_check_ion_support_always, exported here.
+ * - An IOVA lives with the dma-buf, as the stock m4u mapping did: imgbuf maps
+ *   an imported handle and frees the handle at once, then keeps using the
+ *   IOVA. ion_free() therefore never unmaps; a buffer is unmapped once no fd
+ *   in this process refers to it any more (gc_pins_locked).
+ *
  * Struct layouts are the stock 4.14 ones (MiCode chopin-r-oss
  * drivers/staging/android/uapi/ion.h and ion/mtk/ion_drv.h), arm64 LP64.
  * Secure heaps, cache pools and /proc/m4u are not supported.
@@ -29,6 +38,7 @@
 #define LOG_TAG "libion_camshim"
 
 #include <BufferAllocator/BufferAllocatorWrapper.h>
+#include <dirent.h>
 #include <dlfcn.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -42,6 +52,7 @@
 #include <string.h>
 #include <sys/ioctl.h>
 #include <sys/mman.h>
+#include <sys/stat.h>
 #include <sys/types.h>
 #include <unistd.h>
 
@@ -292,7 +303,7 @@ _Static_assert(CAM_MEM_ION_UNMAP_PA == 0x40584901, "CAM_MEM_ION_UNMAP_PA");
 static const char* const kAllowedCallers[] = {
         "libcamdrv_imem.so",          "libdip_imem.so",       "libmtkcam_3rdparty.customer.so",
         "libmtkcam_fdvt.so",          "libSuperSensor.so",    "libmialgo_ie_capture.so",
-        "libmialgo_video_enhance.so",
+        "libmialgo_video_enhance.so", "libmtkcam_imgbuf.so",
 };
 
 static bool caller_allowed(const void* ret_addr) {
@@ -310,8 +321,11 @@ static bool caller_allowed(const void* ret_addr) {
 /* State.                                                                    */
 /* ------------------------------------------------------------------------- */
 
-#define MAX_CLIENTS 64
+/* imgbuf opens one client per user until 2048 fds (sharediondevicefd.threshold). */
+#define MAX_CLIENTS 2048
 #define MAX_HANDLES 4096
+#define MAX_PINS 4096
+#define GC_EVERY 32
 #define CAM_MEM_DEV "/dev/camera-mem"
 #define HEAP_CACHED "mtk_mm"
 #define HEAP_UNCACHED "mtk_mm-uncached"
@@ -326,12 +340,18 @@ struct shim_handle {
     int client_fd;
     int buf_fd; /* dma-buf fd owned by the shim */
     size_t size;
-    bool mapped;
-    unsigned long long iova;
     int module_id;
     char dbg_name[ION_MM_DBG_NAME_LEN];
     unsigned int dbg_value[4];
     unsigned int sf_info[ION_MM_SF_BUF_INFO_LEN];
+};
+
+/* One camera-mem mapping per dma-buf; buf_fd is the memID the kernel knows it by. */
+struct shim_pin {
+    int buf_fd; /* -1 = free slot */
+    dev_t dev;
+    ino_t ino;
+    unsigned long long iova;
 };
 
 static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
@@ -339,12 +359,16 @@ static int g_cam_mem_fd = -1;
 static BufferAllocator* g_allocator;
 static struct shim_client g_clients[MAX_CLIENTS];
 static struct shim_handle g_handles[MAX_HANDLES];
+static struct shim_pin g_pins[MAX_PINS];
+static int g_pin_count;
+static unsigned int g_gc_tick;
 static ion_user_handle_t g_next_id = 1;
 static bool g_inited;
 
 static void init_locked(void) {
     if (g_inited) return;
     for (int i = 0; i < MAX_CLIENTS; i++) g_clients[i].fd = -1;
+    for (int i = 0; i < MAX_PINS; i++) g_pins[i].buf_fd = -1;
     g_inited = true;
 }
 
@@ -388,25 +412,53 @@ static ion_user_handle_t add_handle_locked(int client_fd, int buf_fd) {
     return -ENOMEM;
 }
 
-static int cam_mem_unmap_locked(struct shim_handle* h) {
-    if (!h->mapped) return 0;
+static void pin_unmap_locked(struct shim_pin* p) {
     struct CAM_MEM_DEV_ION_NODE_STRUCT node;
     memset(&node, 0, sizeof(node));
-    node.memID = h->buf_fd;
-    node.dma_pa = h->iova;
-    strncpy(node.username, h->dbg_name[0] ? h->dbg_name : LOG_TAG, sizeof(node.username) - 1);
-    int ret = ioctl(g_cam_mem_fd, CAM_MEM_ION_UNMAP_PA, &node);
-    if (ret < 0) {
-        ret = -errno;
-        ALOGE("CAM_MEM_ION_UNMAP_PA fd %d failed: %d", h->buf_fd, ret);
+    node.memID = p->buf_fd;
+    node.dma_pa = p->iova;
+    strncpy(node.username, LOG_TAG, sizeof(node.username) - 1);
+    if (ioctl(g_cam_mem_fd, CAM_MEM_ION_UNMAP_PA, &node) < 0)
+        ALOGE("CAM_MEM_ION_UNMAP_PA fd %d failed: %d", p->buf_fd, -errno);
+    close(p->buf_fd);
+    p->buf_fd = -1;
+    g_pin_count--;
+}
+
+/* Unmap every pinned dma-buf that no other fd in this process refers to. */
+static void gc_pins_locked(void) {
+    if (g_pin_count == 0) return;
+    static bool seen[MAX_PINS];
+    memset(seen, 0, sizeof(seen));
+    DIR* d = opendir("/proc/self/fd");
+    if (d == NULL) return;
+    int dfd = dirfd(d);
+    struct dirent* e;
+    while ((e = readdir(d)) != NULL) {
+        if (e->d_name[0] < '0' || e->d_name[0] > '9') continue;
+        int fd = atoi(e->d_name);
+        if (fd == dfd) continue;
+        struct stat st;
+        if (fstat(fd, &st) < 0) continue;
+        for (int i = 0; i < MAX_PINS; i++) {
+            struct shim_pin* p = &g_pins[i];
+            if (p->buf_fd < 0 || p->buf_fd == fd) continue;
+            if (p->ino == st.st_ino && p->dev == st.st_dev) seen[i] = true;
+        }
     }
-    h->mapped = false;
-    h->iova = 0;
-    return ret;
+    closedir(d);
+    for (int i = 0; i < MAX_PINS; i++) {
+        if (g_pins[i].buf_fd >= 0 && !seen[i]) pin_unmap_locked(&g_pins[i]);
+    }
+}
+
+static void unmap_all_pins_locked(void) {
+    for (int i = 0; i < MAX_PINS; i++) {
+        if (g_pins[i].buf_fd >= 0) pin_unmap_locked(&g_pins[i]);
+    }
 }
 
 static void drop_handle_locked(struct shim_handle* h) {
-    cam_mem_unmap_locked(h);
     if (h->buf_fd >= 0) close(h->buf_fd);
     memset(h, 0, sizeof(*h));
     h->buf_fd = -1;
@@ -414,20 +466,42 @@ static void drop_handle_locked(struct shim_handle* h) {
 
 /* fd -> IOVA through /dev/camera-mem (same window as ISP/DIP/FDVT). */
 static int cam_mem_map_locked(struct shim_handle* h, unsigned long long* iova) {
-    if (!h->mapped) {
-        struct CAM_MEM_DEV_ION_NODE_STRUCT node;
-        memset(&node, 0, sizeof(node));
-        node.memID = h->buf_fd;
-        strncpy(node.username, h->dbg_name[0] ? h->dbg_name : LOG_TAG, sizeof(node.username) - 1);
-        if (ioctl(g_cam_mem_fd, CAM_MEM_ION_MAP_PA, &node) < 0) {
-            int err = -errno;
-            ALOGE("CAM_MEM_ION_MAP_PA fd %d failed: %d", h->buf_fd, err);
-            return err;
+    struct stat st;
+    if (fstat(h->buf_fd, &st) < 0) return -errno;
+    for (int i = 0; i < MAX_PINS; i++) {
+        struct shim_pin* p = &g_pins[i];
+        if (p->buf_fd >= 0 && p->ino == st.st_ino && p->dev == st.st_dev) {
+            *iova = p->iova;
+            return 0;
         }
-        h->iova = node.dma_pa;
-        h->mapped = true;
     }
-    *iova = h->iova;
+    if (g_pin_count >= MAX_PINS) gc_pins_locked();
+    struct shim_pin* p = NULL;
+    for (int i = 0; i < MAX_PINS && p == NULL; i++) {
+        if (g_pins[i].buf_fd < 0) p = &g_pins[i];
+    }
+    if (p == NULL) {
+        ALOGE("too many mapped buffers");
+        return -ENOMEM;
+    }
+    int pfd = fcntl(h->buf_fd, F_DUPFD_CLOEXEC, 0);
+    if (pfd < 0) return -errno;
+    struct CAM_MEM_DEV_ION_NODE_STRUCT node;
+    memset(&node, 0, sizeof(node));
+    node.memID = pfd;
+    strncpy(node.username, h->dbg_name[0] ? h->dbg_name : LOG_TAG, sizeof(node.username) - 1);
+    if (ioctl(g_cam_mem_fd, CAM_MEM_ION_MAP_PA, &node) < 0) {
+        int err = -errno;
+        ALOGE("CAM_MEM_ION_MAP_PA fd %d failed: %d", pfd, err);
+        close(pfd);
+        return err;
+    }
+    p->buf_fd = pfd;
+    p->dev = st.st_dev;
+    p->ino = st.st_ino;
+    p->iova = node.dma_pa;
+    g_pin_count++;
+    *iova = p->iova;
     return 0;
 }
 
@@ -486,6 +560,9 @@ static int close_client(int fd) {
     }
     c->fd = -1;
     int ret = close(fd) < 0 ? -errno : 0;
+    bool any = false;
+    for (int i = 0; i < MAX_CLIENTS && !any; i++) any = g_clients[i].fd >= 0;
+    if (!any) unmap_all_pins_locked();
     pthread_mutex_unlock(&g_lock);
     return ret;
 }
@@ -519,6 +596,11 @@ EXPORT int ion_close(int fd) {
 
 EXPORT int ion_is_legacy(int fd) {
     return is_client(fd) ? 1 : 0;
+}
+
+/* Replaces BufferAllocator::CheckIonSupport() in libmtkcam_imgbuf.so only. */
+EXPORT bool camshim_imgbuf_check_ion_support_always(void) {
+    return true;
 }
 
 EXPORT int ion_is_using_modular_heaps(int fd) {
@@ -573,6 +655,7 @@ EXPORT int ion_free(int fd, ion_user_handle_t handle) {
     if (h != NULL) {
         drop_handle_locked(h);
         ret = 0;
+        if (++g_gc_tick % GC_EVERY == 0) gc_pins_locked();
     }
     pthread_mutex_unlock(&g_lock);
     return ret;
