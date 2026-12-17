@@ -306,11 +306,16 @@ static const char* const kAllowedCallers[] = {
         "libmialgo_video_enhance.so", "libmtkcam_imgbuf.so",
 };
 
-static bool caller_allowed(const void* ret_addr) {
+static const char* caller_base(const void* ret_addr) {
     Dl_info info;
-    if (dladdr(ret_addr, &info) == 0 || info.dli_fname == NULL) return false;
+    if (dladdr(ret_addr, &info) == 0 || info.dli_fname == NULL) return NULL;
     const char* base = strrchr(info.dli_fname, '/');
-    base = base ? base + 1 : info.dli_fname;
+    return base ? base + 1 : info.dli_fname;
+}
+
+static bool caller_allowed(const void* ret_addr) {
+    const char* base = caller_base(ret_addr);
+    if (base == NULL) return false;
     for (size_t i = 0; i < sizeof(kAllowedCallers) / sizeof(kAllowedCallers[0]); i++) {
         if (strcmp(base, kAllowedCallers[i]) == 0) return true;
     }
@@ -594,8 +599,20 @@ EXPORT int ion_close(int fd) {
     return close_client(fd);
 }
 
+/*
+ * libdip_imem opens /dev/ion with a raw open() in DipIMemDrvImp::init and passes that fd here.
+ * GKI has no /dev/ion, so the fd is -1, and a 0 answer sends allocVirtBuf down the modular
+ * path (ion_query_heap_cnt on the dead fd). Answer 1 for it so it takes mt_ion_open and the
+ * legacy ion_alloc/ion_share/ion_mmap calls this shim serves. libcamdrv_imem keeps its own
+ * DmaBuf path and must still see 0.
+ */
 EXPORT int ion_is_legacy(int fd) {
-    return is_client(fd) ? 1 : 0;
+    if (is_client(fd)) return 1;
+    if (fd < 0) {
+        const char* base = caller_base(__builtin_return_address(0));
+        if (base != NULL && strcmp(base, "libdip_imem.so") == 0) return 1;
+    }
+    return 0;
 }
 
 /* Replaces BufferAllocator::CheckIonSupport() in libmtkcam_imgbuf.so only. */
