@@ -762,6 +762,10 @@ vendor/etc/cust_silky_brightness.xml
 vendor/etc/dsi_k10a_36_02_0a_dsc_vdo_mi.xml
 vendor/etc/dsi_k10a_42_02_0b_dsc_vdo_mi.xml
 
+# Sensors
+vendor/lib64/hw/sensors.mt6893.so
+vendor/lib64/libsensor_custom.so
+
 # Touch
 vendor/firmware/NT36xxx_MP_Setting_Criteria_5950.csv
 vendor/firmware/NT36xxx_MP_Setting_Criteria_5952.csv
