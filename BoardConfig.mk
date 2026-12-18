@@ -72,6 +72,9 @@ BOARD_MOVE_RECOVERY_RESOURCES_TO_VENDOR_BOOT := true
 
 # Verified Boot
 BOARD_AVB_VBMETA_VENDOR := vendor vendor_dlkm
+# Temporary for bring-up: flags 3 also disables verification, so boot and
+# vendor_boot can be swapped without a matching vbmeta. Remove before release.
+BOARD_AVB_MAKE_VBMETA_IMAGE_ARGS += --flags 3
 
 # Display
 TARGET_SCREEN_DENSITY := 440
