@@ -768,6 +768,9 @@ vendor/lib64/hw/fingerprint.goodix.so:vendor/lib64/hw/fingerprint.goodix.default
 vendor/lib64/libgf_hal.so
 vendor/lib64/libgoodixhwfingerprint.so
 
+# GNSS
+vendor/etc/MNL_Config.xml
+
 # Sensors
 vendor/lib64/hw/sensors.mt6893.so
 vendor/lib64/libsensor_custom.so
