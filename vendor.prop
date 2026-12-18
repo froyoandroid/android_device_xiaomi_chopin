@@ -4,3 +4,12 @@ persist.vendor.fingerprint.sensor_location=1080|915|145|local:0
 # SKU properties
 ro.product.property_source_order=odm,vendor,product,system
 import /vendor/${ro.boot.product.hardware.sku}.build.prop
+
+# Camera
+# The A13 APU userspace (libapusys/libvpu) gets no engine from the 6.12 APU midware and the
+# VPU users dereference it: AF assist (lib3a.af.assist), PD on VPU, and the AI AWB/scene
+# threads (libcam.hal3a.v3.ai3a). Keep them off until the APU path works.
+vendor.debug.af.assist.ai.enable=0
+vendor.debug.aiga.disable=1
+vendor.debug.aisa.disable=1
+vendor.debug.pd.vpu.enable=0
