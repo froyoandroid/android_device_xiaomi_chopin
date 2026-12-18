@@ -48,6 +48,26 @@ def graphicbuffer_size_fixup(offsets: list[int]):
     return impl
 
 
+def sdk_sr_android_release_fixup(offset: int):
+    # On Mali-G57/G77 libsdk_sr loads its android_s OpenCL program binary
+    # only when atoi(ro.build.version.release) == 12 and falls back to the
+    # legacy one for any other release. Pin the parsed release to 12:
+    # bl atoi -> mov w0, #12.
+    def impl(ctx, file, file_path, *args, **kwargs):
+        with open(file_path, 'rb') as f:
+            data = bytearray(f.read())
+        ins = bytes(data[offset:offset + 4])
+        if ins == b'\x80\x01\x80\x52':
+            return
+        if ins != b'\xa2\x43\xff\x97':
+            raise ValueError(f'{file_path}: unexpected insn at {offset:#x}: {ins.hex()}')
+        data[offset:offset + 4] = b'\x80\x01\x80\x52'
+        with open(file_path, 'wb') as f:
+            f.write(data)
+
+    return impl
+
+
 blob_fixups: blob_fixups_user_type = {
     # The 4.19 gauge path does not exist on 6.12; verify_digest sits on the
     # gauge device behind the bms power supply. Pad to the old length.
@@ -68,6 +88,8 @@ blob_fixups: blob_fixups_user_type = {
         .call(graphicbuffer_size_fixup([0xb220c]), need_tmp_dir=False),
     'vendor/lib64/libmtkcam_3rdparty.customer.so': blob_fixup()
         .call(graphicbuffer_size_fixup([0x86f18, 0x87008, 0x87400]), need_tmp_dir=False),
+    'vendor/lib64/libsdk_sr.so': blob_fixup()
+        .call(sdk_sr_android_release_fixup(0xb5ed8), need_tmp_dir=False),
 }  # fmt: skip
 
 module = ExtractUtilsModule(

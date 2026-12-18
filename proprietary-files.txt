@@ -645,7 +645,7 @@ vendor/lib64/libmtkcam_ulog.so
 vendor/lib64/libmtkcam_vsync_util.so
 vendor/lib64/libmtkisp_metadata.so
 vendor/lib64/librelight_only.so
-vendor/lib64/libsdk_sr.so
+vendor/lib64/libsdk_sr.so|d8bd266c8ab1d337da6c5422f8b791c939c05349|7a8b4f772b2e7fa3bce1618ceb59b2ab9f97c8ba
 vendor/lib64/libstereoinfoaccessor_vsdof.so
 vendor/lib64/libvideofilter_only.so
 vendor/lib64/libvidhance.so
