@@ -18,6 +18,7 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
+    'device/xiaomi/chopin',
     'hardware/mediatek',
     'hardware/xiaomi',
     'vendor/xiaomi/mt6893-common',
@@ -86,8 +87,29 @@ blob_fixups: blob_fixups_user_type = {
         .call(graphicbuffer_size_fixup([0x1b070]), need_tmp_dir=False),
     'vendor/lib64/libcam.isptuning.so': blob_fixup()
         .call(graphicbuffer_size_fixup([0xb220c]), need_tmp_dir=False),
+    # Camera blobs on the legacy MediaTek ION path load libion_camshim, which
+    # serves it from dma-heaps and /dev/camera-mem on the GKI kernel.
+    (
+        'vendor/lib64/libcamdrv_imem.so',
+        'vendor/lib64/libdip_imem.so',
+        'vendor/lib64/libmtkcam_fdvt.so',
+        'vendor/lib64/libSuperSensor.so',
+        'vendor/lib64/libmialgo_ie_capture.so',
+        'vendor/lib64/libmialgo_video_enhance.so',
+    ): blob_fixup()
+        .replace_needed('libion_mtk.so', 'libion_camshim.so')
+        .remove_needed('libion.so'),
+    # libdmabufheap answers CheckIonSupport() with false, which sends imgbuf down
+    # an IMEM path that only aborts. Bind the import to the shim's same-length
+    # replacement, which answers true.
+    'vendor/lib64/libmtkcam_imgbuf.so': blob_fixup()
+        .binary_regex_replace(b'_ZN15BufferAllocator15CheckIonSupportEv',
+                              b'camshim_imgbuf_check_ion_support_always')
+        .replace_needed('libion_mtk.so', 'libion_camshim.so')
+        .remove_needed('libion.so'),
     'vendor/lib64/libmtkcam_3rdparty.customer.so': blob_fixup()
-        .call(graphicbuffer_size_fixup([0x86f18, 0x87008, 0x87400]), need_tmp_dir=False),
+        .call(graphicbuffer_size_fixup([0x86f18, 0x87008, 0x87400]), need_tmp_dir=False)
+        .replace_needed('libion.so', 'libion_camshim.so'),
     'vendor/lib64/libsdk_sr.so': blob_fixup()
         .call(sdk_sr_android_release_fixup(0xb5ed8), need_tmp_dir=False),
 }  # fmt: skip
