@@ -57,6 +57,13 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_ven
 PRODUCT_COPY_FILES += \
     device/xiaomi/mt6893-common/init/fstab.mt6893:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6893
 
+# Touch firmware for recovery
+# The NT36672C has no flash and loads its firmware on every probe and resume. In recovery
+# /vendor is not mounted, so the loader falls back to /lib/firmware in the vendor ramdisk.
+PRODUCT_COPY_FILES += \
+    vendor/xiaomi/chopin/proprietary/vendor/firmware/novatek_nt36672c_k10a_fw01.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/novatek_nt36672c_k10a_fw01.bin \
+    vendor/xiaomi/chopin/proprietary/vendor/firmware/novatek_nt36672c_k10a_fw02.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/novatek_nt36672c_k10a_fw02.bin
+
 # Recovery kernel modules
 # Takes precedence over the mt6893-common list, which names the modules of a different kernel.
 PRODUCT_COPY_FILES += \
