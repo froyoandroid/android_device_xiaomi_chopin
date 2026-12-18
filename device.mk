@@ -51,6 +51,12 @@ ifeq ($(TARGET_SHIPS_MIUICAMERA),true)
 $(call inherit-product, vendor/xiaomi/miuicamera-chopin/miuicamera.mk)
 endif
 
+# A/B: first stage lives in vendor_boot
+$(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_vendor_ramdisk.mk)
+
+PRODUCT_COPY_FILES += \
+    device/xiaomi/mt6893-common/init/fstab.mt6893:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6893
+
 # Inherit from mt6893-common
 $(call inherit-product, device/xiaomi/mt6893-common/mt6893.mk)
 
