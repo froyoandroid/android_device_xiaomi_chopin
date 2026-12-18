@@ -57,6 +57,11 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/launch_with_ven
 PRODUCT_COPY_FILES += \
     device/xiaomi/mt6893-common/init/fstab.mt6893:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/first_stage_ramdisk/fstab.mt6893
 
+# Recovery kernel modules
+# Takes precedence over the mt6893-common list, which names the modules of a different kernel.
+PRODUCT_COPY_FILES += \
+    device/xiaomi/chopin-kernels/6.12/vendor_ramdisk.modules.load.recovery:$(TARGET_COPY_OUT_RECOVERY)/root/lib/modules/modules.load.recovery
+
 # Inherit from mt6893-common
 $(call inherit-product, device/xiaomi/mt6893-common/mt6893.mk)
 
