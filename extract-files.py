@@ -49,10 +49,6 @@ def graphicbuffer_size_fixup(offsets: list[int]):
 
 
 blob_fixups: blob_fixups_user_type = {
-    'vendor/lib/hw/audio.primary.mt6893.so': blob_fixup()
-        .replace_needed('libalsautils.so', 'libalsautils-v30.so')
-        .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so')
-        .add_needed('libstagefright_foundation-v33.so'),
     # The 4.19 gauge path does not exist on 6.12; verify_digest sits on the
     # gauge device behind the bms power supply. Pad to the old length.
     'vendor/bin/batterysecret': blob_fixup()
