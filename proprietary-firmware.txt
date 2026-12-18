@@ -6,7 +6,7 @@ cam_vpu2.img;AB
 cam_vpu3.img;AB
 dpm.img;AB
 gz.img;AB
-lk.img;AB
+lk.img;AB|517f6f7f3ddebeab2884e4ba46aa63a5d7c04fa5
 mcupm.img;AB
 md1img.img;AB
 mitee.img;AB
