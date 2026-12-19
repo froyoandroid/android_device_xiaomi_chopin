@@ -92,13 +92,41 @@ blob_fixups: blob_fixups_user_type = {
     (
         'vendor/lib64/libcamdrv_imem.so',
         'vendor/lib64/libdip_imem.so',
-        'vendor/lib64/libmtkcam_fdvt.so',
         'vendor/lib64/libSuperSensor.so',
         'vendor/lib64/libmialgo_ie_capture.so',
         'vendor/lib64/libmialgo_video_enhance.so',
     ): blob_fixup()
         .replace_needed('libion_mtk.so', 'libion_camshim.so')
         .remove_needed('libion.so'),
+    'vendor/lib64/libmtkcam_fdvt.so': blob_fixup()
+        .replace_needed('libion_mtk.so', 'libion_camshim.so')
+        .remove_needed('libion.so')
+        .replace_needed('libdpframework.so', 'libdpframework-mms.so'),
+    # The display stack's libdpframework has a larger DpIspStream than the
+    # camera blobs were built against: libdip_postproc allocates 0x15ab0
+    # bytes and its constructor writes past the end. Link the camera to the
+    # stock libdpframework the common tree ships for mms.
+    (
+        'vendor/lib64/lib_bsscore.so',
+        'vendor/lib64/libcam.feature_utils.so',
+        'vendor/lib64/libcam.iopipe.so',
+        'vendor/lib64/libdip_postproc.so',
+        'vendor/lib64/libfeature.face.so',
+        'vendor/lib64/libfeature.vsdof.hal.so',
+        'vendor/lib64/libimageio_plat_drv.so',
+        'vendor/lib64/libmfllcore.so',
+        'vendor/lib64/libmsnr.so',
+        'vendor/lib64/libmtkcam.featurepipe.capture.so',
+        'vendor/lib64/libmtkcam.featurepipe.depthmap.so',
+        'vendor/lib64/libmtkcam.featurepipe.streaming.so',
+        'vendor/lib64/libmtkcam.featurepipe.vsdof_util.so',
+        'vendor/lib64/libmtkcam_3rdparty.mtk.so',
+        'vendor/lib64/libmtkcam_3rdparty.so',
+        'vendor/lib64/libmtkcam_hwnode.so',
+        'vendor/lib64/libmtkcam_mfb.so',
+        'vendor/lib64/libmtkcam_pipelinemodel_isp.so',
+    ): blob_fixup()
+        .replace_needed('libdpframework.so', 'libdpframework-mms.so'),
     # libdmabufheap answers CheckIonSupport() with false, which sends imgbuf down
     # an IMEM path that only aborts. Bind the import to the shim's same-length
     # replacement, which answers true.
