@@ -112,6 +112,10 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libion.so', 'libion_camshim.so'),
     'vendor/lib64/libsdk_sr.so': blob_fixup()
         .call(sdk_sr_android_release_fixup(0xb5ed8), need_tmp_dir=False),
+
+    'vendor/lib64/libmtkcam_grallocutils.so': blob_fixup()
+        .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
+
 }  # fmt: skip
 
 module = ExtractUtilsModule(

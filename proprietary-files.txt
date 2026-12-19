@@ -605,7 +605,6 @@ vendor/lib64/libmtkcam_fdvt.so
 vendor/lib64/libmtkcam_featurepolicy.so
 vendor/lib64/libmtkcam_featureutils.so
 vendor/lib64/libmtkcam_fwkutils.so
-vendor/lib64/libmtkcam_grallocutils.so
 vendor/lib64/libmtkcam_hwnode.so
 vendor/lib64/libmtkcam_hwutils.so
 vendor/lib64/libmtkcam_imgbuf.so
@@ -809,3 +808,6 @@ vendor/thh/ta/8aaaf201246000007143fe4f7c823c80.ta
 vendor/thh/ta/9073f03a9618383bb1856eb3f990babd.ta
 vendor/thh/ta/abcd270ea5c44c58bcd3384a2fa2539e.ta
 vendor/thh/ta/e97c270ea5c44c58bcd3384a2fa2539e.ta
+
+# Camera (gralloc utils, allocator-V2 aware) - from lyriq_g-user 15 V1TLS35.73-60-3-16
+vendor/lib64/libmtkcam_grallocutils.so
