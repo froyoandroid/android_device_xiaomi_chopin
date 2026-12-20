@@ -64,11 +64,11 @@
         <path name="receiver_output" value="turnon">
             <kctl name="DAC In Mux" value="Normal Path" />
             <kctl name="RCV Mux" value="Voice Playback" />
-            <kctl name="Top Out MUX" value="Input 2" /> <!-- stock RCV Switch 1; mux input polarity not verified -->
+            <kctl name="Top Out MUX" value="Receiver" /> <!-- stock RCV Switch 1 -->
         </path>
         <path name="receiver_output" value="turnoff">
             <kctl name="RCV Mux" value="Open" />
-            <kctl name="Top Out MUX" value="Input 1" /> <!-- stock RCV Switch 0; mux input polarity not verified -->
+            <kctl name="Top Out MUX" value="Speaker" /> <!-- stock RCV Switch 0 -->
         </path>
         <path name="RCV_OUT_DEVICE_CTRL_PRE_PMU" value="turnon">
             <kctl name="ASP TX1 Source" value="Zero" />
@@ -78,11 +78,11 @@
  <!-- No such control on the upstream cs35l41 driver, ASPTX follows the AMP Capture stream: <kctl name="ASPTX Ref" value="None" /> -->
             <kctl name="DAC In Mux" value="Normal Path" />
             <kctl name="RCV Mux" value="Voice Playback" />
-            <kctl name="Top Out MUX" value="Input 2" /> <!-- stock RCV Switch 1; mux input polarity not verified -->
+            <kctl name="Top Out MUX" value="Receiver" /> <!-- stock RCV Switch 1 -->
         </path>
         <path name="RCV_OUT_DEVICE_CTRL_PRE_PMU" value="turnoff">
             <kctl name="RCV Mux" value="Open" />
-            <kctl name="Top Out MUX" value="Input 1" /> <!-- stock RCV Switch 0; mux input polarity not verified -->
+            <kctl name="Top Out MUX" value="Speaker" /> <!-- stock RCV Switch 0 -->
         </path>
        <!-- 2-in-1 speaker output-->
         <path name="two_in_one_speaker_output" value="turnon">
