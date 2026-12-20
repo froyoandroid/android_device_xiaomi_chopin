@@ -38,7 +38,6 @@ BOARD_MKBOOTIMG_ARGS := \
     --dtb_offset $(BOARD_DTB_OFFSET)
 
 BOARD_KERNEL_CMDLINE += sysctl.kernel.sched_pelt_multiplier=4
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 BOARD_KERNEL_CMDLINE += androidboot.bootdevice=11270000.ufshci
 BOARD_KERNEL_CMDLINE += mem_sleep_default=s2idle
 
