@@ -122,11 +122,19 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libmtkcam.featurepipe.vsdof_util.so',
         'vendor/lib64/libmtkcam_3rdparty.mtk.so',
         'vendor/lib64/libmtkcam_3rdparty.so',
-        'vendor/lib64/libmtkcam_hwnode.so',
         'vendor/lib64/libmtkcam_mfb.so',
         'vendor/lib64/libmtkcam_pipelinemodel_isp.so',
     ): blob_fixup()
         .replace_needed('libdpframework.so', 'libdpframework-mms.so'),
+    # JpegNode has the HEIF output of the 4.14 encoder built in: a 79 byte header
+    # and the tile table in the last 4096 bytes. The lyriq encoder writes a 78 byte
+    # header and an 8 byte trailer behind the table.
+    'vendor/lib64/libmtkcam_hwnode.so': blob_fixup()
+        .replace_needed('libdpframework.so', 'libdpframework-mms.so')
+        .binary_regex_replace(b'\xe2\x03\x18\xaa\xe3\x09\x80\x52', b'\xe2\x03\x18\xaa\xc3\x09\x80\x52')
+        .binary_regex_replace(b'\x02\\?\x01\x91\x03\x05\x40\xd1', b'\x02\x3b\x01\x91\x03\x05\x40\xd1')
+        .binary_regex_replace(b'\xff\x03\x11\xd1\xf3\x03\x03\xaa\xf7\x03\x02\xaa\xf4\x03\x00\xaa',
+                              b'\xff\x03\x11\xd1\x73\x20\x00\xd1\xf7\x03\x02\xaa\xf4\x03\x00\xaa'),
     # libdmabufheap answers CheckIonSupport() with false, which sends imgbuf down
     # an IMEM path that only aborts. Bind the import to the shim's same-length
     # replacement, which answers true.
