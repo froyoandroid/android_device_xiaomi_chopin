@@ -29,7 +29,11 @@ PRODUCT_PACKAGES += \
 # Overlay
 PRODUCT_PACKAGES += \
     FrameworksResOverlayChopin \
-    SystemUIOverlayChopin \
+    SystemUIOverlayChopin
+
+# Parts
+PRODUCT_PACKAGES += \
+    XiaomiParts
 
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
