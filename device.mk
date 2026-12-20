@@ -29,6 +29,7 @@ PRODUCT_PACKAGES += \
 # Overlay
 PRODUCT_PACKAGES += \
     FrameworksResOverlayChopin \
+    LineageSDKOverlayChopin \
     SystemUIOverlayChopin
 
 # Parts
