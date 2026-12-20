@@ -35,16 +35,19 @@ public final class ThermalUtils {
     protected static final int STATE_GAMING = 5;
     protected static final int STATE_STREAMING = 6;
     private static final String THERMAL_CONTROL = "thermal_control";
-    private static final String THERMAL_STATE_DEFAULT = "0";
-    // agate ships no thermal-nolimits.conf (10) or thermal-youtube.conf (14) and
-    // mi_thermald falls back to thermal-normal.conf for both, so use tgame, the
-    // least restrictive profile it has, and video instead.
-    private static final String THERMAL_STATE_BENCHMARK = "9";
-    private static final String THERMAL_STATE_BROWSER = "11";
-    private static final String THERMAL_STATE_CAMERA = "12";
+    // mi_thermald scenes on chopin. The default and the camera scene are the
+    // ones the power HAL uses (thermal-per-normal.conf and thermal-per-camera.conf),
+    // so the service does not drop the phone back to the stricter
+    // thermal-normal.conf on every screen or app change. chopin ships
+    // thermal-nolimits.conf (10) but no thermal-youtube.conf (14 loads
+    // thermal-normal.conf), so streaming uses thermal-per-video.conf.
+    private static final String THERMAL_STATE_DEFAULT = "30";
+    private static final String THERMAL_STATE_BENCHMARK = "10";
+    private static final String THERMAL_STATE_BROWSER = "41";
+    private static final String THERMAL_STATE_CAMERA = "42";
     private static final String THERMAL_STATE_DIALER = "8";
     private static final String THERMAL_STATE_GAMING = "9";
-    private static final String THERMAL_STATE_STREAMING = "21";
+    private static final String THERMAL_STATE_STREAMING = "51";
 
     private static final String THERMAL_BENCHMARK = "thermal.benchmark=";
     private static final String THERMAL_BROWSER = "thermal.browser=";

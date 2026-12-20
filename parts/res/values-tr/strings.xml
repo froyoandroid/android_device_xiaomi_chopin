@@ -7,26 +7,11 @@
 
     <!-- Display features -->
     <string name="display_settings_title">Ekran özellikleri</string>
-    <string name="display_settings_summary">Video keskinliği, DC dimming, yüksek parlaklık</string>
-
-    <!-- Video sharpness -->
-    <string name="video_sharpness_title">Video keskinliği</string>
-    <string name="video_sharpness_summary">%s. Yeniden başlatınca uygulanır.</string>
-    <string name="video_sharpness_default">Xiaomi varsayılanı</string>
-    <string name="video_sharpness_off">Kapalı</string>
-    <string name="video_sharpness_level">Seviye %d</string>
-    <string name="video_sharpness_restart_title">Şimdi yeniden başlatılsın mı?</string>
-    <string name="video_sharpness_restart_message">Yeni keskinlik bir sonraki açılıştan itibaren kullanılır.</string>
-    <string name="video_sharpness_restart">Yeniden başlat</string>
-    <string name="video_sharpness_later">Sonra</string>
-
-    <!-- DC dimming -->
-    <string name="dc_dimming_title">DC dimming</string>
-    <string name="dc_dimming_summary">Düşük parlaklıkta titremeyi azaltır</string>
+    <string name="display_settings_summary">Yüksek parlaklık</string>
 
     <!-- High brightness -->
     <string name="high_brightness_title">Yüksek parlaklığa zorla</string>
-    <string name="high_brightness_summary">Güneşte okunabilmesi için normal sınırı aşar. Pili daha hızlı tüketir, telefon ısınınca ara verir.</string>
+    <string name="high_brightness_summary">Güneşte okunabilmesi için normal sınırı aşar. Yalnızca tam parlaklıkta çalışır, pili daha hızlı tüketir.</string>
     <string name="high_brightness_tile">Yüksek parlaklık</string>
 
     <!-- Thermal Profiles -->
