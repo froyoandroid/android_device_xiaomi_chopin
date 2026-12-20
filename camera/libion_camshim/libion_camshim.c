@@ -28,7 +28,7 @@
  * - An IOVA lives with the dma-buf, as the stock m4u mapping did: imgbuf maps
  *   an imported handle and frees the handle at once, then keeps using the
  *   IOVA. ion_free() therefore never unmaps; a buffer is unmapped once no fd
- *   in this process refers to it any more (gc_pins_locked).
+ *   in this process refers to it any more (maybe_gc_pins).
  *
  * Struct layouts are the stock 4.14 ones (MiCode chopin-r-oss
  * drivers/staging/android/uapi/ion.h and ion/mtk/ion_drv.h), arm64 LP64.
@@ -45,6 +45,7 @@
 #include <linux/ioctl.h>
 #include <log/log.h>
 #include <pthread.h>
+#include <stdatomic.h>
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
@@ -54,6 +55,7 @@
 #include <sys/mman.h>
 #include <sys/stat.h>
 #include <sys/types.h>
+#include <time.h>
 #include <unistd.h>
 
 #define EXPORT __attribute__((visibility("default")))
@@ -330,7 +332,15 @@ static bool caller_allowed(const void* ret_addr) {
 #define MAX_CLIENTS 2048
 #define MAX_HANDLES 4096
 #define MAX_PINS 4096
-#define GC_EVERY 32
+/* Unused pins are swept at most once per GC_INTERVAL_NS once GC_MIN_PINS are mapped. */
+#define GC_MIN_PINS 64
+#define GC_INTERVAL_NS 1000000000LL
+#define PIN_HASH_SIZE 8192
+/* is_client() answers from this fd-indexed table without taking g_lock. */
+#define CLIENT_FD_INDEX 65536
+/* Handle ids carry their slot in the low bits: id = (generation << HANDLE_SLOT_BITS) | slot. */
+#define HANDLE_SLOT_BITS 12
+#define HANDLE_GEN_MASK 0x7ffff
 #define CAM_MEM_DEV "/dev/camera-mem"
 #define HEAP_CACHED "mtk_mm"
 #define HEAP_UNCACHED "mtk_mm-uncached"
@@ -357,7 +367,12 @@ struct shim_pin {
     dev_t dev;
     ino_t ino;
     unsigned long long iova;
+    int next;               /* hash chain, -1 = end */
+    unsigned long last_use; /* g_use_tick of the last lookup */
 };
+
+_Static_assert(MAX_HANDLES == (1 << HANDLE_SLOT_BITS), "handle slot bits");
+_Static_assert((PIN_HASH_SIZE & (PIN_HASH_SIZE - 1)) == 0, "pin hash size");
 
 static pthread_mutex_t g_lock = PTHREAD_MUTEX_INITIALIZER;
 static int g_cam_mem_fd = -1;
@@ -366,15 +381,47 @@ static struct shim_client g_clients[MAX_CLIENTS];
 static struct shim_handle g_handles[MAX_HANDLES];
 static struct shim_pin g_pins[MAX_PINS];
 static int g_pin_count;
-static unsigned int g_gc_tick;
-static ion_user_handle_t g_next_id = 1;
 static bool g_inited;
+
+/*
+ * g_lock only guards the tables. No syscall that can block for long (dma-buf
+ * sync, camera-mem map/unmap, allocation, /proc/self/fd sweep) runs under it:
+ * every caller in the camera HAL (iopipe cache sync on each deque, imgbuf
+ * heap creation in processCaptureRequest, 3A, P2, FD) funnels through here.
+ */
+static _Atomic unsigned char g_client_fd[CLIENT_FD_INDEX];
+static unsigned int g_handle_gen[MAX_HANDLES];
+static int g_handle_free[MAX_HANDLES];
+static int g_handle_free_top;
+static int g_pin_bucket[PIN_HASH_SIZE];
+static int g_pin_free[MAX_PINS];
+static int g_pin_free_top;
+static unsigned long g_use_tick;
+static atomic_bool g_gc_running;
+static _Atomic long long g_last_gc_ns;
 
 static void init_locked(void) {
     if (g_inited) return;
     for (int i = 0; i < MAX_CLIENTS; i++) g_clients[i].fd = -1;
-    for (int i = 0; i < MAX_PINS; i++) g_pins[i].buf_fd = -1;
+    for (int i = 0; i < MAX_HANDLES; i++) {
+        g_handles[i].buf_fd = -1;
+        g_handle_free[i] = MAX_HANDLES - 1 - i;
+    }
+    g_handle_free_top = MAX_HANDLES;
+    for (int i = 0; i < MAX_PINS; i++) {
+        g_pins[i].buf_fd = -1;
+        g_pins[i].next = -1;
+        g_pin_free[i] = MAX_PINS - 1 - i;
+    }
+    g_pin_free_top = MAX_PINS;
+    for (int i = 0; i < PIN_HASH_SIZE; i++) g_pin_bucket[i] = -1;
     g_inited = true;
+}
+
+static long long now_ns(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (long long)ts.tv_sec * 1000000000LL + ts.tv_nsec;
 }
 
 static struct shim_client* find_client_locked(int fd) {
@@ -385,7 +432,14 @@ static struct shim_client* find_client_locked(int fd) {
     return NULL;
 }
 
+static void set_client_fd_locked(int fd, bool on) {
+    if (fd >= 0 && fd < CLIENT_FD_INDEX)
+        atomic_store_explicit(&g_client_fd[fd], on ? 1 : 0, memory_order_release);
+}
+
 static bool is_client(int fd) {
+    if (fd < 0) return false;
+    if (fd < CLIENT_FD_INDEX) return atomic_load_explicit(&g_client_fd[fd], memory_order_acquire) != 0;
     pthread_mutex_lock(&g_lock);
     bool r = find_client_locked(fd) != NULL;
     pthread_mutex_unlock(&g_lock);
@@ -393,50 +447,162 @@ static bool is_client(int fd) {
 }
 
 static struct shim_handle* find_handle_locked(int client_fd, ion_user_handle_t id) {
-    if (id <= 0) return NULL;
-    for (int i = 0; i < MAX_HANDLES; i++) {
-        if (g_handles[i].id == id && g_handles[i].client_fd == client_fd) return &g_handles[i];
+    if (id <= 0 || !g_inited) return NULL;
+    struct shim_handle* h = &g_handles[id & (MAX_HANDLES - 1)];
+    return (h->id == id && h->client_fd == client_fd) ? h : NULL;
+}
+
+/* dma-buf size, read before taking g_lock. */
+static size_t buf_size(int buf_fd) {
+    off_t end = lseek(buf_fd, 0, SEEK_END);
+    lseek(buf_fd, 0, SEEK_SET);
+    return end > 0 ? (size_t)end : 0;
+}
+
+static ion_user_handle_t add_handle_locked(int client_fd, int buf_fd, size_t size) {
+    if (g_handle_free_top == 0) return -ENOMEM;
+    int slot = g_handle_free[--g_handle_free_top];
+    unsigned int gen = (g_handle_gen[slot] + 1) & HANDLE_GEN_MASK;
+    if (gen == 0) gen = 1;
+    g_handle_gen[slot] = gen;
+    struct shim_handle* h = &g_handles[slot];
+    memset(h, 0, sizeof(*h));
+    h->id = (ion_user_handle_t)((gen << HANDLE_SLOT_BITS) | (unsigned int)slot);
+    h->client_fd = client_fd;
+    h->buf_fd = buf_fd;
+    h->size = size;
+    return h->id;
+}
+
+static unsigned int pin_hash(dev_t dev, ino_t ino) {
+    unsigned long long k = (unsigned long long)ino ^ ((unsigned long long)dev << 32);
+    k ^= k >> 29;
+    k *= 0x9e3779b97f4a7c15ULL;
+    return (unsigned int)(k >> 40) & (PIN_HASH_SIZE - 1);
+}
+
+static struct shim_pin* find_pin_locked(dev_t dev, ino_t ino) {
+    for (int i = g_pin_bucket[pin_hash(dev, ino)]; i >= 0; i = g_pins[i].next) {
+        if (g_pins[i].ino == ino && g_pins[i].dev == dev) return &g_pins[i];
     }
     return NULL;
 }
 
-static ion_user_handle_t add_handle_locked(int client_fd, int buf_fd) {
-    for (int i = 0; i < MAX_HANDLES; i++) {
-        if (g_handles[i].id != 0) continue;
-        struct shim_handle* h = &g_handles[i];
-        memset(h, 0, sizeof(*h));
-        h->id = g_next_id++;
-        if (g_next_id <= 0) g_next_id = 1;
-        h->client_fd = client_fd;
-        h->buf_fd = buf_fd;
-        off_t end = lseek(buf_fd, 0, SEEK_END);
-        h->size = end > 0 ? (size_t)end : 0;
-        lseek(buf_fd, 0, SEEK_SET);
-        return h->id;
-    }
-    return -ENOMEM;
+static struct shim_pin* add_pin_locked(int buf_fd, dev_t dev, ino_t ino, unsigned long long iova) {
+    if (g_pin_free_top == 0) return NULL;
+    int idx = g_pin_free[--g_pin_free_top];
+    struct shim_pin* p = &g_pins[idx];
+    unsigned int b = pin_hash(dev, ino);
+    p->buf_fd = buf_fd;
+    p->dev = dev;
+    p->ino = ino;
+    p->iova = iova;
+    p->last_use = ++g_use_tick;
+    p->next = g_pin_bucket[b];
+    g_pin_bucket[b] = idx;
+    g_pin_count++;
+    return p;
 }
 
-static void pin_unmap_locked(struct shim_pin* p) {
-    struct CAM_MEM_DEV_ION_NODE_STRUCT node;
-    memset(&node, 0, sizeof(node));
-    node.memID = p->buf_fd;
-    node.dma_pa = p->iova;
-    strncpy(node.username, LOG_TAG, sizeof(node.username) - 1);
-    if (ioctl(g_cam_mem_fd, CAM_MEM_ION_UNMAP_PA, &node) < 0)
-        ALOGE("CAM_MEM_ION_UNMAP_PA fd %d failed: %d", p->buf_fd, -errno);
-    close(p->buf_fd);
+/* Unlinks a pin; the caller unmaps and closes the returned fd outside g_lock. */
+static void remove_pin_locked(struct shim_pin* p) {
+    int idx = (int)(p - g_pins);
+    unsigned int b = pin_hash(p->dev, p->ino);
+    for (int* link = &g_pin_bucket[b]; *link >= 0; link = &g_pins[*link].next) {
+        if (*link == idx) {
+            *link = p->next;
+            break;
+        }
+    }
     p->buf_fd = -1;
+    p->next = -1;
+    g_pin_free[g_pin_free_top++] = idx;
     g_pin_count--;
 }
 
-/* Unmap every pinned dma-buf that no other fd in this process refers to. */
-static void gc_pins_locked(void) {
-    if (g_pin_count == 0) return;
-    static bool seen[MAX_PINS];
-    memset(seen, 0, sizeof(seen));
+static void cam_mem_unmap(int pin_fd, unsigned long long iova) {
+    struct CAM_MEM_DEV_ION_NODE_STRUCT node;
+    memset(&node, 0, sizeof(node));
+    node.memID = pin_fd;
+    node.dma_pa = iova;
+    strncpy(node.username, LOG_TAG, sizeof(node.username) - 1);
+    if (ioctl(g_cam_mem_fd, CAM_MEM_ION_UNMAP_PA, &node) < 0)
+        ALOGE("CAM_MEM_ION_UNMAP_PA fd %d failed: %d", pin_fd, -errno);
+    close(pin_fd);
+}
+
+/* Only when the last client closes; nothing else is using the shim then. */
+static void unmap_all_pins_locked(void) {
+    for (int i = 0; i < MAX_PINS; i++) {
+        if (g_pins[i].buf_fd < 0) continue;
+        int pfd = g_pins[i].buf_fd;
+        unsigned long long iova = g_pins[i].iova;
+        remove_pin_locked(&g_pins[i]);
+        cam_mem_unmap(pfd, iova);
+    }
+}
+
+/* Frees the slot; returns the dma-buf fd for the caller to close outside g_lock. */
+static int drop_handle_locked(struct shim_handle* h) {
+    int buf_fd = h->buf_fd;
+    int slot = (int)(h - g_handles);
+    memset(h, 0, sizeof(*h));
+    h->buf_fd = -1;
+    g_handle_free[g_handle_free_top++] = slot;
+    return buf_fd;
+}
+
+/*
+ * Unmap every pinned dma-buf that no fd in this process refers to any more.
+ * The /proc/self/fd sweep runs without g_lock; a pin looked up after the sweep
+ * started (last_use >= epoch) is kept. One sweep at a time, rate limited.
+ */
+struct gc_entry {
+    int idx;
+    int buf_fd;
+    dev_t dev;
+    ino_t ino;
+    bool seen;
+};
+struct gc_victim {
+    int buf_fd;
+    unsigned long long iova;
+};
+static struct gc_entry g_gc_snap[MAX_PINS];
+static struct gc_victim g_gc_victims[MAX_PINS];
+static int g_gc_set[PIN_HASH_SIZE];
+
+static void maybe_gc_pins(bool force) {
+    if (!force) {
+        if (g_pin_count < GC_MIN_PINS) return;
+        if (now_ns() - atomic_load(&g_last_gc_ns) < GC_INTERVAL_NS) return;
+    }
+    if (atomic_exchange(&g_gc_running, true)) return;
+    atomic_store(&g_last_gc_ns, now_ns());
+
+    int n = 0;
+    pthread_mutex_lock(&g_lock);
+    unsigned long epoch = ++g_use_tick;
+    for (int i = 0; i < MAX_PINS; i++) {
+        if (g_pins[i].buf_fd < 0) continue;
+        g_gc_snap[n].idx = i;
+        g_gc_snap[n].buf_fd = g_pins[i].buf_fd;
+        g_gc_snap[n].dev = g_pins[i].dev;
+        g_gc_snap[n].ino = g_pins[i].ino;
+        g_gc_snap[n].seen = false;
+        n++;
+    }
+    pthread_mutex_unlock(&g_lock);
+    if (n == 0) goto done;
+
+    for (int i = 0; i < PIN_HASH_SIZE; i++) g_gc_set[i] = -1;
+    for (int i = 0; i < n; i++) {
+        unsigned int b = pin_hash(g_gc_snap[i].dev, g_gc_snap[i].ino);
+        while (g_gc_set[b] >= 0) b = (b + 1) & (PIN_HASH_SIZE - 1);
+        g_gc_set[b] = i;
+    }
     DIR* d = opendir("/proc/self/fd");
-    if (d == NULL) return;
+    if (d == NULL) goto done;
     int dfd = dirfd(d);
     struct dirent* e;
     while ((e = readdir(d)) != NULL) {
@@ -445,69 +611,117 @@ static void gc_pins_locked(void) {
         if (fd == dfd) continue;
         struct stat st;
         if (fstat(fd, &st) < 0) continue;
-        for (int i = 0; i < MAX_PINS; i++) {
-            struct shim_pin* p = &g_pins[i];
-            if (p->buf_fd < 0 || p->buf_fd == fd) continue;
-            if (p->ino == st.st_ino && p->dev == st.st_dev) seen[i] = true;
+        for (unsigned int b = pin_hash(st.st_dev, st.st_ino); g_gc_set[b] >= 0;
+             b = (b + 1) & (PIN_HASH_SIZE - 1)) {
+            struct gc_entry* g = &g_gc_snap[g_gc_set[b]];
+            if (g->ino == st.st_ino && g->dev == st.st_dev && g->buf_fd != fd) g->seen = true;
         }
     }
     closedir(d);
-    for (int i = 0; i < MAX_PINS; i++) {
-        if (g_pins[i].buf_fd >= 0 && !seen[i]) pin_unmap_locked(&g_pins[i]);
+
+    int victims = 0;
+    pthread_mutex_lock(&g_lock);
+    for (int i = 0; i < n; i++) {
+        struct gc_entry* g = &g_gc_snap[i];
+        struct shim_pin* p = &g_pins[g->idx];
+        if (g->seen || p->buf_fd != g->buf_fd || p->ino != g->ino || p->dev != g->dev) continue;
+        if (p->last_use >= epoch) continue;
+        g_gc_victims[victims].buf_fd = p->buf_fd;
+        g_gc_victims[victims].iova = p->iova;
+        remove_pin_locked(p);
+        victims++;
     }
+    pthread_mutex_unlock(&g_lock);
+    for (int i = 0; i < victims; i++) cam_mem_unmap(g_gc_victims[i].buf_fd, g_gc_victims[i].iova);
+done:
+    atomic_store(&g_gc_running, false);
 }
 
-static void unmap_all_pins_locked(void) {
-    for (int i = 0; i < MAX_PINS; i++) {
-        if (g_pins[i].buf_fd >= 0) pin_unmap_locked(&g_pins[i]);
+/*
+ * fd -> IOVA through /dev/camera-mem (same window as ISP/DIP/FDVT). The handle's
+ * fd is duplicated under g_lock; fstat and the map ioctl run without it.
+ */
+static int handle_get_iova(int client_fd, ion_user_handle_t id, unsigned long long* iova, size_t* len) {
+    char name[ION_MM_DBG_NAME_LEN];
+    pthread_mutex_lock(&g_lock);
+    struct shim_handle* h = find_handle_locked(client_fd, id);
+    if (h == NULL) {
+        pthread_mutex_unlock(&g_lock);
+        return -EINVAL;
     }
-}
-
-static void drop_handle_locked(struct shim_handle* h) {
-    if (h->buf_fd >= 0) close(h->buf_fd);
-    memset(h, 0, sizeof(*h));
-    h->buf_fd = -1;
-}
-
-/* fd -> IOVA through /dev/camera-mem (same window as ISP/DIP/FDVT). */
-static int cam_mem_map_locked(struct shim_handle* h, unsigned long long* iova) {
-    struct stat st;
-    if (fstat(h->buf_fd, &st) < 0) return -errno;
-    for (int i = 0; i < MAX_PINS; i++) {
-        struct shim_pin* p = &g_pins[i];
-        if (p->buf_fd >= 0 && p->ino == st.st_ino && p->dev == st.st_dev) {
-            *iova = p->iova;
-            return 0;
-        }
-    }
-    if (g_pin_count >= MAX_PINS) gc_pins_locked();
-    struct shim_pin* p = NULL;
-    for (int i = 0; i < MAX_PINS && p == NULL; i++) {
-        if (g_pins[i].buf_fd < 0) p = &g_pins[i];
-    }
-    if (p == NULL) {
-        ALOGE("too many mapped buffers");
-        return -ENOMEM;
-    }
+    size_t size = h->size;
+    strncpy(name, h->dbg_name[0] ? h->dbg_name : LOG_TAG, sizeof(name) - 1);
+    name[sizeof(name) - 1] = '\0';
     int pfd = fcntl(h->buf_fd, F_DUPFD_CLOEXEC, 0);
+    pthread_mutex_unlock(&g_lock);
     if (pfd < 0) return -errno;
+
+    struct stat st;
+    if (fstat(pfd, &st) < 0) {
+        int err = -errno;
+        close(pfd);
+        return err;
+    }
+    pthread_mutex_lock(&g_lock);
+    struct shim_pin* p = find_pin_locked(st.st_dev, st.st_ino);
+    if (p != NULL) {
+        p->last_use = ++g_use_tick;
+        *iova = p->iova;
+        pthread_mutex_unlock(&g_lock);
+        close(pfd);
+        *len = size;
+        return 0;
+    }
+    bool full = g_pin_free_top == 0;
+    pthread_mutex_unlock(&g_lock);
+    if (full) maybe_gc_pins(true);
+
     struct CAM_MEM_DEV_ION_NODE_STRUCT node;
     memset(&node, 0, sizeof(node));
     node.memID = pfd;
-    strncpy(node.username, h->dbg_name[0] ? h->dbg_name : LOG_TAG, sizeof(node.username) - 1);
+    strncpy(node.username, name, sizeof(node.username) - 1);
     if (ioctl(g_cam_mem_fd, CAM_MEM_ION_MAP_PA, &node) < 0) {
         int err = -errno;
         ALOGE("CAM_MEM_ION_MAP_PA fd %d failed: %d", pfd, err);
         close(pfd);
         return err;
     }
-    p->buf_fd = pfd;
-    p->dev = st.st_dev;
-    p->ino = st.st_ino;
-    p->iova = node.dma_pa;
-    g_pin_count++;
-    *iova = p->iova;
+
+    pthread_mutex_lock(&g_lock);
+    p = find_pin_locked(st.st_dev, st.st_ino);
+    if (p != NULL) {
+        /* Another thread mapped the same buffer meanwhile: keep its pin. */
+        p->last_use = ++g_use_tick;
+        *iova = p->iova;
+        pthread_mutex_unlock(&g_lock);
+        cam_mem_unmap(pfd, node.dma_pa);
+        *len = size;
+        return 0;
+    }
+    p = add_pin_locked(pfd, st.st_dev, st.st_ino, node.dma_pa);
+    pthread_mutex_unlock(&g_lock);
+    if (p == NULL) {
+        ALOGE("too many mapped buffers");
+        cam_mem_unmap(pfd, node.dma_pa);
+        return -ENOMEM;
+    }
+    *iova = node.dma_pa;
+    *len = size;
+    maybe_gc_pins(false);
     return 0;
+}
+
+/* Duplicates a handle's dma-buf fd under g_lock so it can be used without it. */
+static int dup_handle_fd(int fd, ion_user_handle_t handle) {
+    pthread_mutex_lock(&g_lock);
+    struct shim_handle* h = find_handle_locked(fd, handle);
+    int ret = -EINVAL;
+    if (h != NULL) {
+        ret = fcntl(h->buf_fd, F_DUPFD_CLOEXEC, 0);
+        if (ret < 0) ret = -errno;
+    }
+    pthread_mutex_unlock(&g_lock);
+    return ret;
 }
 
 static int sync_buf(int buf_fd, SyncType type) {
@@ -542,6 +756,7 @@ static int open_client(const char* name) {
             goto out;
         }
         g_clients[i].fd = fd;
+        set_client_fd_locked(fd, true);
         memset(g_clients[i].name, 0, sizeof(g_clients[i].name));
         if (name) strncpy(g_clients[i].name, name, sizeof(g_clients[i].name) - 1);
         ret = fd;
@@ -560,8 +775,12 @@ static int close_client(int fd) {
         pthread_mutex_unlock(&g_lock);
         return -1; /* stub result for non-shim fds */
     }
+    set_client_fd_locked(fd, false);
     for (int i = 0; i < MAX_HANDLES; i++) {
-        if (g_handles[i].id != 0 && g_handles[i].client_fd == fd) drop_handle_locked(&g_handles[i]);
+        if (g_handles[i].id != 0 && g_handles[i].client_fd == fd) {
+            int buf_fd = drop_handle_locked(&g_handles[i]);
+            if (buf_fd >= 0) close(buf_fd);
+        }
     }
     c->fd = -1;
     int ret = close(fd) < 0 ? -errno : 0;
@@ -630,20 +849,18 @@ EXPORT int ion_alloc(int fd, size_t len, size_t align, unsigned int heap_mask, u
     (void)align; /* dma-heap buffers are page aligned */
     if (!is_client(fd)) return -1;
     if (handle == NULL) return -EINVAL;
-    pthread_mutex_lock(&g_lock);
     int buf = alloc_buf(len, heap_mask, flags);
-    int ret = buf;
-    if (buf >= 0) {
-        ret = add_handle_locked(fd, buf);
-        if (ret < 0) {
-            close(buf);
-        } else {
-            *handle = ret;
-            ret = 0;
-        }
-    }
+    if (buf < 0) return buf;
+    size_t size = buf_size(buf);
+    pthread_mutex_lock(&g_lock);
+    int ret = add_handle_locked(fd, buf, size);
     pthread_mutex_unlock(&g_lock);
-    return ret;
+    if (ret < 0) {
+        close(buf);
+        return ret;
+    }
+    *handle = ret;
+    return 0;
 }
 
 EXPORT int ion_alloc_fd(int fd, size_t len, size_t align, unsigned int heap_mask, unsigned int flags,
@@ -651,9 +868,7 @@ EXPORT int ion_alloc_fd(int fd, size_t len, size_t align, unsigned int heap_mask
     (void)align;
     if (!is_client(fd)) return -1;
     if (handle_fd == NULL) return -EINVAL;
-    pthread_mutex_lock(&g_lock);
     int buf = alloc_buf(len, heap_mask, flags);
-    pthread_mutex_unlock(&g_lock);
     if (buf < 0) return buf;
     *handle_fd = buf;
     return 0;
@@ -668,26 +883,12 @@ EXPORT int ion_free(int fd, ion_user_handle_t handle) {
     if (!is_client(fd)) return -1;
     pthread_mutex_lock(&g_lock);
     struct shim_handle* h = find_handle_locked(fd, handle);
-    int ret = -EINVAL;
-    if (h != NULL) {
-        drop_handle_locked(h);
-        ret = 0;
-        if (++g_gc_tick % GC_EVERY == 0) gc_pins_locked();
-    }
+    int buf_fd = h != NULL ? drop_handle_locked(h) : -1;
     pthread_mutex_unlock(&g_lock);
-    return ret;
-}
-
-static int dup_handle_fd(int fd, ion_user_handle_t handle) {
-    pthread_mutex_lock(&g_lock);
-    struct shim_handle* h = find_handle_locked(fd, handle);
-    int ret = -EINVAL;
-    if (h != NULL) {
-        ret = fcntl(h->buf_fd, F_DUPFD_CLOEXEC, 0);
-        if (ret < 0) ret = -errno;
-    }
-    pthread_mutex_unlock(&g_lock);
-    return ret;
+    if (h == NULL) return -EINVAL;
+    if (buf_fd >= 0) close(buf_fd);
+    maybe_gc_pins(false);
+    return 0;
 }
 
 EXPORT int ion_map(int fd, ion_user_handle_t handle, size_t length, int prot, int flags, off_t offset,
@@ -721,8 +922,9 @@ EXPORT int ion_import(int fd, int share_fd, ion_user_handle_t* handle) {
     if (handle == NULL || share_fd < 0) return -EINVAL;
     int buf = fcntl(share_fd, F_DUPFD_CLOEXEC, 0);
     if (buf < 0) return -errno;
+    size_t size = buf_size(buf);
     pthread_mutex_lock(&g_lock);
-    int ret = add_handle_locked(fd, buf);
+    int ret = add_handle_locked(fd, buf, size);
     pthread_mutex_unlock(&g_lock);
     if (ret < 0) {
         close(buf);
@@ -874,6 +1076,19 @@ static int handle_fd_locked(int fd, int id, struct shim_handle** out) {
 static int mm_cmd(int fd, struct ion_mm_data* d) {
     struct shim_handle* h = NULL;
     int ret;
+    int name_fd = -1;
+    char name[ION_MM_DBG_NAME_LEN];
+    if (d->mm_cmd == ION_MM_GET_IOVA || d->mm_cmd == ION_MM_GET_IOVA_EXT) {
+        /* Legacy module_id (M4U port) has no meaning here. */
+        unsigned long long iova = 0;
+        size_t len = 0;
+        ret = handle_get_iova(fd, d->get_phys_param.h.handle, &iova, &len);
+        if (ret == 0) {
+            d->get_phys_param.phy_addr = iova;
+            d->get_phys_param.len = len;
+        }
+        return ret;
+    }
     pthread_mutex_lock(&g_lock);
     switch (d->mm_cmd) {
         case ION_MM_CONFIG_BUFFER:
@@ -891,7 +1106,8 @@ static int mm_cmd(int fd, struct ion_mm_data* d) {
                 h->dbg_value[1] = d->buf_debug_info_param.value2;
                 h->dbg_value[2] = d->buf_debug_info_param.value3;
                 h->dbg_value[3] = d->buf_debug_info_param.value4;
-                DmabufSetName(g_allocator, (unsigned int)h->buf_fd, h->dbg_name);
+                memcpy(name, h->dbg_name, sizeof(name));
+                name_fd = fcntl(h->buf_fd, F_DUPFD_CLOEXEC, 0);
             }
             break;
         case ION_MM_GET_DEBUG_INFO:
@@ -912,19 +1128,6 @@ static int mm_cmd(int fd, struct ion_mm_data* d) {
             ret = handle_fd_locked(fd, d->sf_buf_info_param.h.handle, &h);
             if (ret == 0) memcpy(d->sf_buf_info_param.info, h->sf_info, sizeof(h->sf_info));
             break;
-        case ION_MM_GET_IOVA:
-        case ION_MM_GET_IOVA_EXT:
-            ret = handle_fd_locked(fd, d->get_phys_param.h.handle, &h);
-            if (ret == 0) {
-                unsigned long long iova = 0;
-                /* Legacy module_id (M4U port) has no meaning here. */
-                ret = cam_mem_map_locked(h, &iova);
-                if (ret == 0) {
-                    d->get_phys_param.phy_addr = iova;
-                    d->get_phys_param.len = h->size;
-                }
-            }
-            break;
         default:
             /* ACQ/QRY_CACHE_POOL: no dma-heap counterpart, not supported. */
             ALOGE("ION_CMD_MULTIMEDIA cmd %d not supported", d->mm_cmd);
@@ -932,6 +1135,10 @@ static int mm_cmd(int fd, struct ion_mm_data* d) {
             break;
     }
     pthread_mutex_unlock(&g_lock);
+    if (name_fd >= 0) {
+        DmabufSetName(g_allocator, (unsigned int)name_fd, name);
+        close(name_fd);
+    }
     return ret;
 }
 
@@ -966,13 +1173,24 @@ static int sys_cmd(int fd, struct ion_sys_data* d) {
     int ret;
     int buf_fd = -1;
     SyncType type = kSyncReadWrite;
+    if (d->sys_cmd == ION_SYS_GET_PHYS) {
+        unsigned long long iova = 0;
+        size_t len = 0;
+        ret = handle_get_iova(fd, d->get_phys_param.h.handle, &iova, &len);
+        if (ret == 0) {
+            d->get_phys_param.phy_addr = (unsigned long)iova;
+            d->get_phys_param.len = len;
+        }
+        return ret;
+    }
     pthread_mutex_lock(&g_lock);
     switch (d->sys_cmd) {
         case ION_SYS_CACHE_SYNC:
             /* dma-buf sync is whole-buffer; va/size are not honoured. */
             ret = handle_fd_locked(fd, d->cache_sync_param.h.handle, &h);
             if (ret == 0) {
-                buf_fd = h->buf_fd;
+                buf_fd = fcntl(h->buf_fd, F_DUPFD_CLOEXEC, 0);
+                if (buf_fd < 0) ret = -errno;
                 type = cache_sync_type(d->cache_sync_param.sync_type);
             }
             break;
@@ -983,22 +1201,12 @@ static int sys_cmd(int fd, struct ion_sys_data* d) {
             }
             ret = handle_fd_locked(fd, d->dma_param.h.handle, &h);
             if (ret == 0) {
-                buf_fd = h->buf_fd;
+                buf_fd = fcntl(h->buf_fd, F_DUPFD_CLOEXEC, 0);
+                if (buf_fd < 0) ret = -errno;
                 type = (d->dma_param.dma_type == ION_DMA_FLUSH_BY_RANGE ||
                         d->dma_param.dma_type == ION_DMA_FLUSH_BY_RANGE_USE_VA)
                                ? kSyncReadWrite
                                : dma_dir_type(d->dma_param.dma_dir);
-            }
-            break;
-        case ION_SYS_GET_PHYS:
-            ret = handle_fd_locked(fd, d->get_phys_param.h.handle, &h);
-            if (ret == 0) {
-                unsigned long long iova = 0;
-                ret = cam_mem_map_locked(h, &iova);
-                if (ret == 0) {
-                    d->get_phys_param.phy_addr = (unsigned long)iova;
-                    d->get_phys_param.len = h->size;
-                }
             }
             break;
         case ION_SYS_GET_CLIENT:
@@ -1022,9 +1230,12 @@ static int sys_cmd(int fd, struct ion_sys_data* d) {
             ret = -EINVAL;
             break;
     }
-    /* Sync under the lock so a concurrent ion_free cannot close buf_fd. */
-    if (ret == 0 && buf_fd >= 0) ret = sync_buf(buf_fd, type);
     pthread_mutex_unlock(&g_lock);
+    /* buf_fd is our own dup, so a concurrent ion_free cannot close it under the sync. */
+    if (buf_fd >= 0) {
+        if (ret == 0) ret = sync_buf(buf_fd, type);
+        close(buf_fd);
+    }
     return ret;
 }
 
