@@ -73,11 +73,6 @@ PRODUCT_COPY_FILES += \
     vendor/xiaomi/chopin/proprietary/vendor/firmware/novatek_nt36672c_k10a_fw01.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/novatek_nt36672c_k10a_fw01.bin \
     vendor/xiaomi/chopin/proprietary/vendor/firmware/novatek_nt36672c_k10a_fw02.bin:$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/novatek_nt36672c_k10a_fw02.bin
 
-# Recovery kernel modules
-# Takes precedence over the mt6893-common list, which names the modules of a different kernel.
-PRODUCT_COPY_FILES += \
-    device/xiaomi/chopin-kernels/6.12/vendor_ramdisk.modules.load.recovery:$(TARGET_COPY_OUT_RECOVERY)/root/lib/modules/modules.load.recovery
-
 # Inherit from mt6893-common
 $(call inherit-product, device/xiaomi/mt6893-common/mt6893.mk)
 
