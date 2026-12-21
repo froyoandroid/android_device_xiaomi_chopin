@@ -5,13 +5,7 @@
 <resources>
     <string name="device_settings_app_name">Xiaomi Parts</string>
 
-    <!-- Display features -->
-    <string name="display_settings_title">Ekran özellikleri</string>
-    <string name="display_settings_summary">Yüksek parlaklık</string>
-
     <!-- High brightness -->
-    <string name="high_brightness_title">Yüksek parlaklığa zorla</string>
-    <string name="high_brightness_summary">Güneşte okunabilmesi için normal sınırı aşar. Yalnızca tam parlaklıkta çalışır, pili daha hızlı tüketir.</string>
     <string name="high_brightness_tile">Yüksek parlaklık</string>
 
     <!-- Thermal Profiles -->

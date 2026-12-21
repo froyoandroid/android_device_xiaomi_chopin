@@ -5,13 +5,7 @@
 <resources>
     <string name="device_settings_app_name">Xiaomi Parts</string>
 
-    <!-- Display features -->
-    <string name="display_settings_title">Display features</string>
-    <string name="display_settings_summary">High brightness</string>
-
     <!-- High brightness -->
-    <string name="high_brightness_title">Force high brightness</string>
-    <string name="high_brightness_summary">Go past the normal limit to be readable in the sun. Only works at full brightness and uses more battery.</string>
     <string name="high_brightness_tile">High brightness</string>
 
     <!-- Thermal Profiles -->
