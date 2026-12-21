@@ -90,6 +90,14 @@ typedef int ion_user_handle_t;
 
 enum ION_CMDS { ION_CMD_SYSTEM, ION_CMD_MULTIMEDIA, ION_CMD_MULTIMEDIA_SEC };
 
+/* drivers/staging/android/uapi/ion.h (4.14): ION_IOC_IMPORT. libJpgEncPipe issues it
+ * as a raw ioctl(); its two call sites are pointed at ion_custom_ioctl() instead. */
+struct ion_fd_data {
+    ion_user_handle_t handle;
+    int fd;
+};
+#define ION_IOC_IMPORT _IOWR('I', 5, struct ion_fd_data)
+
 enum ION_MM_CMDS {
     ION_MM_CONFIG_BUFFER,
     ION_MM_SET_DEBUG_INFO,
@@ -288,6 +296,8 @@ _Static_assert(sizeof(struct ion_mm_get_iova_param) == 48, "get_iova size");
 _Static_assert(offsetof(struct ion_mm_buf_debug_info, dbg_name) == 8, "dbg_name");
 _Static_assert(sizeof(struct ion_mm_buf_debug_info) == 72, "dbg info size");
 _Static_assert(sizeof(struct ion_sys_data) == 120, "ion_sys_data");
+_Static_assert(sizeof(struct ion_fd_data) == 8, "ion_fd_data");
+_Static_assert(ION_IOC_IMPORT == 0xc0084905, "ION_IOC_IMPORT");
 _Static_assert(offsetof(struct ion_sys_cache_sync_param, size) == 16, "cache_sync size");
 _Static_assert(offsetof(struct ion_sys_cache_sync_param, sync_type) == 20, "cache_sync type");
 _Static_assert(offsetof(struct ion_sys_get_phys_param, phy_addr) == 8, "get_phys phy_addr");
@@ -305,7 +315,7 @@ _Static_assert(CAM_MEM_ION_UNMAP_PA == 0x40584901, "CAM_MEM_ION_UNMAP_PA");
 static const char* const kAllowedCallers[] = {
         "libcamdrv_imem.so",          "libdip_imem.so",       "libmtkcam_3rdparty.customer.so",
         "libmtkcam_fdvt.so",          "libSuperSensor.so",    "libmialgo_ie_capture.so",
-        "libmialgo_video_enhance.so", "libmtkcam_imgbuf.so",
+        "libmialgo_video_enhance.so", "libmtkcam_imgbuf.so",  "libJpgEncPipe.so",
 };
 
 static const char* caller_base(const void* ret_addr) {
@@ -1247,6 +1257,10 @@ EXPORT int ion_custom_ioctl(int fd, unsigned int cmd, void* arg) {
             return mm_cmd(fd, (struct ion_mm_data*)arg);
         case ION_CMD_SYSTEM:
             return sys_cmd(fd, (struct ion_sys_data*)arg);
+        case ION_IOC_IMPORT: {
+            struct ion_fd_data* d = (struct ion_fd_data*)arg;
+            return ion_import(fd, d->fd, &d->handle);
+        }
         default:
             /* ION_CMD_MULTIMEDIA_SEC: secure camera is not supported. */
             ALOGE("ion_custom_ioctl cmd %u not supported", cmd);
