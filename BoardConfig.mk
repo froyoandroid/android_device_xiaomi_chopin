@@ -46,6 +46,12 @@ BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(filter %.ko,$(shell cat $(TARGET_KERNEL_DI
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(filter %.ko,$(shell cat $(TARGET_KERNEL_DIR)/vendor_dlkm.modules.load))
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(filter %.ko,$(shell cat $(TARGET_KERNEL_DIR)/vendor_ramdisk.modules.load))
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(filter %.ko,$(shell cat $(TARGET_KERNEL_DIR)/vendor_ramdisk.modules.load.recovery))
+
+# irq_monitor is only built by the userdebug and eng kernel configs.
+ifeq ($(TARGET_BUILD_VARIANT),user)
+BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(filter-out irq_monitor.ko,$(BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD))
+BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(filter-out irq_monitor.ko,$(BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD))
+endif
 BOARD_RECOVERY_KERNEL_MODULES_LOAD :=
 BOOT_KERNEL_MODULES :=
 RECOVERY_KERNEL_MODULES :=
