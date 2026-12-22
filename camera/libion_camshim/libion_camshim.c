@@ -690,7 +690,13 @@ static int handle_get_iova(int client_fd, ion_user_handle_t id, unsigned long lo
     memset(&node, 0, sizeof(node));
     node.memID = pfd;
     strncpy(node.username, name, sizeof(node.username) - 1);
-    if (ioctl(g_cam_mem_fd, CAM_MEM_ION_MAP_PA, &node) < 0) {
+    int ret = ioctl(g_cam_mem_fd, CAM_MEM_ION_MAP_PA, &node);
+    if (ret < 0 && errno == ENOMEM) {
+        /* Buffers the HAL already freed still hold their IOVA through their pins. */
+        maybe_gc_pins(true);
+        ret = ioctl(g_cam_mem_fd, CAM_MEM_ION_MAP_PA, &node);
+    }
+    if (ret < 0) {
         int err = -errno;
         ALOGE("CAM_MEM_ION_MAP_PA fd %d failed: %d", pfd, err);
         close(pfd);
