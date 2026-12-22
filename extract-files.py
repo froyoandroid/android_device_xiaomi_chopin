@@ -93,11 +93,22 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libcamdrv_imem.so',
         'vendor/lib64/libdip_imem.so',
         'vendor/lib64/libSuperSensor.so',
+    ): blob_fixup()
+        .replace_needed('libion_mtk.so', 'libion_camshim.so')
+        .remove_needed('libion.so'),
+    # The camera algorithms pass the NeuroPilot 4 QoSOptions; the runtime
+    # takes the NeuroPilot 5 layout. libneuron_qoscomp converts it and hands
+    # every other symbol through to the runtime.
+    (
         'vendor/lib64/libmialgo_ie_capture.so',
         'vendor/lib64/libmialgo_video_enhance.so',
     ): blob_fixup()
         .replace_needed('libion_mtk.so', 'libion_camshim.so')
-        .remove_needed('libion.so'),
+        .remove_needed('libion.so')
+        .replace_needed('libneuron_runtime.so', 'libneuron_qoscomp.so'),
+    ('vendor/lib64/libcamalgo.ainr.so', 'vendor/lib64/libcamalgo.aihdr.so'): blob_fixup()
+        .binary_regex_replace(b'/vendor/lib64/libneuron_runtime.so',
+                              b'/vendor/lib64/libneuron_qoscomp.so'),
     'vendor/lib64/libmtkcam_fdvt.so': blob_fixup()
         .replace_needed('libion_mtk.so', 'libion_camshim.so')
         .remove_needed('libion.so')

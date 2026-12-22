@@ -36,6 +36,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     XiaomiParts
 
+# Neuron
+PRODUCT_PACKAGES += \
+    libneuron_qoscomp
+
 PRODUCT_ENFORCE_RRO_TARGETS := *
 
 # Soong

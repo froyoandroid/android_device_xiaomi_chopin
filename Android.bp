@@ -4,6 +4,9 @@
 //
 
 soong_namespace {
+    imports: [
+        "vendor/xiaomi/mt6893-common",
+    ],
 }
 
 // libfocus (object tracking in video) writes the OpenCL kernels it builds back
