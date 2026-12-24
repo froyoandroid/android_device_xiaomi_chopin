@@ -364,6 +364,9 @@ struct shim_handle {
     ion_user_handle_t id; /* 0 = free slot */
     int client_fd;
     int buf_fd; /* dma-buf fd owned by the shim */
+    int refs;   /* 4.14 ion_handle kref: ion_import of a held buffer takes one more */
+    dev_t dev;  /* dma-buf identity, for ion_import lookups */
+    ino_t ino;
     size_t size;
     int module_id;
     char dbg_name[ION_MM_DBG_NAME_LEN];
@@ -469,7 +472,22 @@ static size_t buf_size(int buf_fd) {
     return end > 0 ? (size_t)end : 0;
 }
 
-static ion_user_handle_t add_handle_locked(int client_fd, int buf_fd, size_t size) {
+/*
+ * 4.14 ion_import_dma_buf(): a client that already holds a handle for the buffer gets
+ * that same handle back with one more reference. libdip_imem (freeVirtBuf) and
+ * libmtkcam_fdvt (FDVT_special_buffer_free) rely on it: import(memID) -> free -> ...
+ * -> free, the second free dropping the ion_alloc() reference.
+ */
+static struct shim_handle* find_handle_by_buf_locked(int client_fd, dev_t dev, ino_t ino) {
+    for (int i = 0; i < MAX_HANDLES; i++) {
+        struct shim_handle* h = &g_handles[i];
+        if (h->id != 0 && h->client_fd == client_fd && h->ino == ino && h->dev == dev) return h;
+    }
+    return NULL;
+}
+
+static ion_user_handle_t add_handle_locked(int client_fd, int buf_fd, size_t size, dev_t dev,
+                                           ino_t ino) {
     if (g_handle_free_top == 0) return -ENOMEM;
     int slot = g_handle_free[--g_handle_free_top];
     unsigned int gen = (g_handle_gen[slot] + 1) & HANDLE_GEN_MASK;
@@ -480,6 +498,9 @@ static ion_user_handle_t add_handle_locked(int client_fd, int buf_fd, size_t siz
     h->id = (ion_user_handle_t)((gen << HANDLE_SLOT_BITS) | (unsigned int)slot);
     h->client_fd = client_fd;
     h->buf_fd = buf_fd;
+    h->refs = 1;
+    h->dev = dev;
+    h->ino = ino;
     h->size = size;
     return h->id;
 }
@@ -867,9 +888,15 @@ EXPORT int ion_alloc(int fd, size_t len, size_t align, unsigned int heap_mask, u
     if (handle == NULL) return -EINVAL;
     int buf = alloc_buf(len, heap_mask, flags);
     if (buf < 0) return buf;
+    struct stat st;
+    if (fstat(buf, &st) < 0) {
+        int err = -errno;
+        close(buf);
+        return err;
+    }
     size_t size = buf_size(buf);
     pthread_mutex_lock(&g_lock);
-    int ret = add_handle_locked(fd, buf, size);
+    int ret = add_handle_locked(fd, buf, size, st.st_dev, st.st_ino);
     pthread_mutex_unlock(&g_lock);
     if (ret < 0) {
         close(buf);
@@ -899,7 +926,7 @@ EXPORT int ion_free(int fd, ion_user_handle_t handle) {
     if (!is_client(fd)) return -1;
     pthread_mutex_lock(&g_lock);
     struct shim_handle* h = find_handle_locked(fd, handle);
-    int buf_fd = h != NULL ? drop_handle_locked(h) : -1;
+    int buf_fd = (h != NULL && --h->refs <= 0) ? drop_handle_locked(h) : -1;
     pthread_mutex_unlock(&g_lock);
     if (h == NULL) return -EINVAL;
     if (buf_fd >= 0) close(buf_fd);
@@ -936,11 +963,22 @@ EXPORT int ion_share(int fd, ion_user_handle_t handle, int* share_fd) {
 EXPORT int ion_import(int fd, int share_fd, ion_user_handle_t* handle) {
     if (!is_client(fd)) return -1;
     if (handle == NULL || share_fd < 0) return -EINVAL;
+    struct stat st;
+    if (fstat(share_fd, &st) < 0) return -errno;
+    pthread_mutex_lock(&g_lock);
+    struct shim_handle* held = find_handle_by_buf_locked(fd, st.st_dev, st.st_ino);
+    if (held != NULL) {
+        held->refs++;
+        *handle = held->id;
+        pthread_mutex_unlock(&g_lock);
+        return 0;
+    }
+    pthread_mutex_unlock(&g_lock);
     int buf = fcntl(share_fd, F_DUPFD_CLOEXEC, 0);
     if (buf < 0) return -errno;
     size_t size = buf_size(buf);
     pthread_mutex_lock(&g_lock);
-    int ret = add_handle_locked(fd, buf, size);
+    int ret = add_handle_locked(fd, buf, size, st.st_dev, st.st_ino);
     pthread_mutex_unlock(&g_lock);
     if (ret < 0) {
         close(buf);
