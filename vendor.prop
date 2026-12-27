@@ -6,9 +6,9 @@ ro.product.property_source_order=odm,vendor,product,system
 import /vendor/${ro.boot.product.hardware.sku}.build.prop
 
 # Camera
-# AI AWB/scene (AISA, AIGA) and PD on VPU run through the 64-bit libapusys/libvpu
-# built here. AF assist stays off.
-vendor.debug.af.assist.ai.enable=0
+# AI AWB/scene (AISA, AIGA), AI AF assist and PD on VPU run through the 64-bit
+# libapusys/libvpu built in mt6893-common.
+vendor.debug.af.assist.ai.enable=1
 vendor.debug.aiga.disable=0
 vendor.debug.aisa.disable=0
 vendor.debug.pd.vpu.enable=1
