@@ -2,8 +2,8 @@
 // SPDX-FileCopyrightText: 2026 The LineageOS Project
 // SPDX-License-Identifier: Apache-2.0
 //
-// NeuroPilot 4 QoSOptions for the camera algorithms on the NeuroPilot 5
-// runtime. extract-files.py points the camera blobs at it.
+// NeuronRuntime_setQoSOption shim for the camera algorithms, which
+// extract-files.py points at it instead of libneuron_runtime.
 
 cc_library_shared {
     name: "libneuron_qoscomp",
