@@ -861,13 +861,17 @@ EXPORT int ion_close(int fd) {
  * path (ion_query_heap_cnt on the dead fd). Answer 1 for it so it takes mt_ion_open and the
  * legacy ion_alloc/ion_share/ion_mmap calls this shim serves. libcamdrv_imem keeps its own
  * DmaBuf path and must still see 0.
+ *
+ * Stock libion caches the ION version process-wide, so libdip_imem gets 1 whatever fd it
+ * passes. freeVirtBuf asks with IMEM_BUF_INFO's ion fd field, which the legacy allocVirtBuf
+ * path never fills (usually 0): a per-fd answer of 0 there sends it down the modular free
+ * path, which skips ion_import/ion_free/ion_share_close and leaks every DIP buffer (share fd,
+ * mapping and camera IOVA) until the client is closed.
  */
 EXPORT int ion_is_legacy(int fd) {
     if (is_client(fd)) return 1;
-    if (fd < 0) {
-        const char* base = caller_base(__builtin_return_address(0));
-        if (base != NULL && strcmp(base, "libdip_imem.so") == 0) return 1;
-    }
+    const char* base = caller_base(__builtin_return_address(0));
+    if (base != NULL && strcmp(base, "libdip_imem.so") == 0) return 1;
     return 0;
 }
 
