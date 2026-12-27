@@ -19,6 +19,7 @@ from extract_utils.main import (
 
 namespace_imports = [
     'device/xiaomi/chopin',
+    'device/xiaomi/mt6893-common',
     'hardware/mediatek',
     'hardware/xiaomi',
     'vendor/xiaomi/mt6893-common',
