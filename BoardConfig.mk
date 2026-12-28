@@ -40,6 +40,8 @@ BOARD_MKBOOTIMG_ARGS := \
 BOARD_KERNEL_CMDLINE += sysctl.kernel.sched_pelt_multiplier=4
 BOARD_KERNEL_CMDLINE += androidboot.bootdevice=11270000.ufshci
 BOARD_KERNEL_CMDLINE += log_buf_len=512K
+BOARD_KERNEL_CMDLINE += workqueue.power_efficient=1
+BOARD_KERNEL_CMDLINE += kfence.deferrable=1
 
 # Lists may carry comments: keep only the module names.
 BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(filter %.ko,$(shell cat $(TARGET_KERNEL_DIR)/system_dlkm.modules.load))
